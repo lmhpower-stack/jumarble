@@ -814,9 +814,10 @@ function cardView(m) {
       try { buzz([120, 60, 120]); } catch (e) {}
       box.append(
         h('div', { class: 'disp', style: 'font-size:28px;margin-bottom:6px' }, '💣 내 손에 폭탄이!! 빨리 넘기세요!'),
-        h('div', { class: 'choice' }, (S.teams || []).filter((t) => TB.teams.includes(t.i) && t.i !== me.team).map((t) =>
+        TB.ok || !TB.q ? h('div', { class: 'choice' }, (S.teams || []).filter((t) => TB.teams.includes(t.i) && t.i !== me.team).map((t) =>
           h('button', { class: 'btn', style: 'background:#fff;color:#1d2b33;border:0', onclick: () => send({ op: 'passbomb', to: t.i }) }, `💣 ${t.name}에게 던지기`)
-        ))
+        )) : h('div', {}, h('div', { class: 'disp', style: 'font-size:34px;margin:6px 0' }, `🧮 ${TB.q} = ?`), TB.lock ? h('div', { class: 'small', style: 'font-weight:800' }, '땡! 잠깐만…') : null,
+          h('div', { class: 'choice' }, (TB.opts || []).map((v, i) => h('button', { class: 'btn', disabled: !!TB.lock, style: 'background:#fff;color:#1d2b33;border:0;font-size:24px', onclick: () => send({ op: 'bombans', i }) }, String(v)))))
       );
     } else {
       const hTeam = S.teams && S.teams[TB.holder];

@@ -357,6 +357,7 @@ function run(c) {
     case 'minority': { if (team == null) break; const b = $('mBox'); if (b.__minority && b.dataset.minority) b.__minority(c.pid, +team, +c.v); break; }
     // 💣 시한폭탄: 폭탄을 든 팀 폰만 던질 수 있어요
     case 'passbomb': { if (team == null) break; const b = $('mBox'); const T = jsonOr(b.dataset.timebomb, null); if (b.__passBomb && T && T.holder === +team) b.__passBomb(+c.to); break; }
+    case 'bombans': { if (team == null) break; const b = $('mBox'); const T = jsonOr(b.dataset.timebomb, null); if (b.__bombAns && T && T.holder === +team) b.__bombAns(+c.i); break; }
     // 🔐 릴레이: 팀장 폰이 4자리 입력
     case 'relay': { if (team == null || (relaySeats()[tag(c.pid)] || [1])[0] !== 0) break; /* 암호 입력 담당 폰만 */ const b = $('mBox'); if (b.__relay && b.dataset.relay) b.__relay(+team, String(c.code || '')); break; }
     // 🔮 승자 촉 (대결 안 하는 팀)
