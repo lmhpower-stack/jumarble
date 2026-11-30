@@ -894,6 +894,7 @@ function cardView(m) {
 
   if (m.sw && canTeamAct() && canPlayerControl) { p.append(stopwatchView(+m.sw, +m.swh || 0)); acted = true; }
   else if (m.sw) p.append(h('p', { class: 'wait' }, `⏱️ ${otherMemberSelected ? otherMemberSelected + ' 선수' : '선수'}가 폰으로 재는 중! 게임판을 보세요`));
+  else if (m.pour && !isHost() && m.pour.t === me.team && canPlayerControl) { p.append(pourView(m.pour)); acted = true; }
   else if (m.react2 && !isHost() && (() => { const R2 = parseJsonSafe(m.react2); return R2 && Array.isArray(R2.t) && R2.t.includes(me.team); })() && canPlayerControl) { p.append(react2View(parseJsonSafe(m.react2))); acted = true; }
   else if (m.react) {
     const RX = parseJsonSafe(m.react);
@@ -1068,6 +1069,25 @@ function askShake() { try { DeviceMotionEvent.requestPermission().then((r) => { 
 if (typeof DeviceMotionEvent !== 'undefined') { if (typeof DeviceMotionEvent.requestPermission === 'function') shakeAsk = true; else startShake(); }
 
 let r2 = null;
+// 🍺 술잔 채우기: 폰이 직접 시간을 재요 (화면이 뜬 순간부터 누른 순간까지 → 통신 지연 없음)
+let pourS = null;
+function pourView(P) {
+  const key = P.seq + ':' + P.r + ':' + P.t;
+  if (pourS && pourS.key === key) return pourS.el;
+  if (pourS && pourS.raf) cancelAnimationFrame(pourS.raf);
+  const g = h('div', { class: 'pourg' }), f = h('i', { class: 'pourf' }), ln = h('b', { class: 'pourl', style: `bottom:${+P.tg || 70}%` });
+  g.append(f, ln);
+  const pct = h('div', { class: 'disp', style: 'font-size:34px;text-align:center' }, '0%');
+  const btn = h('button', { class: 'big', style: 'width:100%;min-height:120px;font-size:34px;background:#e2571e;color:#fff;touch-action:none' }, '✋ 멈춰!');
+  const el = h('div', { class: 'panel', style: 'text-align:center' }, h('p', { class: 'sec' }, `🍺 목표선 ${P.tg}%에서 멈춰요! (넘치면 꽝)`), g, pct, btn);
+  const S2 = { key, el, t0: performance.now(), sent: false, raf: 0 }; pourS = S2;
+  const dur = +P.dur || 2600;
+  const tick = () => { if (S2.sent || pourS !== S2) return; const e = performance.now() - S2.t0, v = Math.min(130, e / dur * 100); f.style.height = Math.min(100, v) + '%'; pct.textContent = v > 100 ? '💦' : Math.round(v) + '%'; if (e > dur * 1.3) { stopIt(); return; } S2.raf = requestAnimationFrame(tick); };
+  const stopIt = () => { if (S2.sent) return; S2.sent = true; cancelAnimationFrame(S2.raf); const ms = Math.round(performance.now() - S2.t0); const v = Math.round(ms / dur * 1000) / 10; pct.textContent = v > 100 ? '💦 넘쳤어요!' : v + '%'; btn.disabled = true; btn.textContent = '기록 보냄! 게임판을 봐요'; send({ op: 'pour', ms, r: P.r }); try { buzz(40); } catch (e) {} };
+  btn.addEventListener('pointerdown', (e) => { e.preventDefault(); stopIt(); });
+  tick();
+  return el;
+}
 function react2View(R) {
   const key = R.seq + ':' + R.r;
   if (!r2 || r2.key !== key) {

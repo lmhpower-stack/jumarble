@@ -438,7 +438,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .rerollP{display:block;margin:4px auto 0;font-size:13px!important;padding:5px 12px!important}
 /* 순발력 대결 */
 .react-st{font-family:"Black Han Sans",sans-serif;font-size:26px;margin:6px 0 10px;padding:10px;border-radius:14px;background:var(--center)}
-.react-st.wait{background:#ffdede;color:#b3261e}.react-st.go{background:#c9f5d9;color:#0b7a3b;font-size:34px}.react-st.bad{background:#ffe6c7;color:#9a4b00}
+.react-st.wait{background:#ffdede;color:#b3261e}.react-st.fake{background:#2b6ce0;color:#fff}.react-st.go{background:#c9f5d9;color:#0b7a3b;font-size:34px}.react-st.bad{background:#ffe6c7;color:#9a4b00}
 .react-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .react-pad{height:120px;border-radius:18px;border:4px solid #fff;background:var(--c);color:#fff;font-family:"Black Han Sans",sans-serif;font-size:22px;box-shadow:0 6px 0 rgba(0,0,0,.25);touch-action:manipulation}
 .react-pad:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
@@ -509,6 +509,7 @@ body.final .stage3d{animation:finalGlow 1.6s ease-in-out infinite}
   #modal #mT{font-size:42px}#modal #mD{font-size:25px;line-height:1.45}#modal #mX{font-size:23px}#modal #mWho{font-size:20px}
   #modal .mbox .cap,#modal .mbox .res,#modal .oxq{font-size:23px}#modal .recrow .rn{font-size:19px}#modal .recb button{font-size:17px}
   .pick .box{max-width:600px}#pickT{font-size:28px}
+#pickT{background:rgba(20,24,40,.82);color:#fff;border-radius:16px;padding:10px 16px;text-shadow:none;box-shadow:0 8px 20px rgba(0,0,0,.3)} /* 뒤 패널 글씨와 겹쳐 안 보이던 것 */
   .setup{max-width:760px;margin-left:auto;margin-right:auto}
 }
 /* 말 머리 글자 (색약 대비) */
@@ -784,7 +785,7 @@ body.bigtv #chips{zoom:1.2}
 .raceB .rc{flex:0 0 auto;min-width:2.4em;font:400 clamp(26px,3vw,48px)/1 "Black Han Sans",sans-serif;color:#fff;text-shadow:0 3px 0 var(--c),0 6px 14px rgba(0,0,0,.4);text-align:right}
 .raceB .rtt{font:400 clamp(30px,4vw,64px)/1 "Black Han Sans",sans-serif;color:#fff;text-shadow:0 4px 0 #e2571e,0 10px 20px rgba(0,0,0,.35)}
 .spop.flash .se{animation:spFlash .9s ease-out both}.spop.flash .st{animation:spFlash .9s ease-out both}
-@keyframes spFlash{0%{opacity:0;transform:scale(2)}15%{opacity:1;transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:scale(1.1)}}
+@keyframes spFlash{0%{opacity:0;transform:scale(1.18)}15%{opacity:1;transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:scale(1.04)}} /* 2배에서 시작하면 첫 순간 양옆이 잘려 보였어요 */
 .spop.boom .se{animation:spBoom 1.4s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes spBoom{0%{opacity:0;transform:scale(.2)}20%{opacity:1;transform:scale(1.6)}35%{transform:scale(1.2)}85%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
 body.bshake #board{animation:bshake .5s ease}
@@ -947,6 +948,18 @@ body.bigtv .intro .in-box{zoom:1.25}
 #board .toks:has(.tok:nth-child(4)) .tok{width:clamp(14px,4vw,24px)!important;height:clamp(21px,6vw,36px)!important;margin:0 -4px!important}
 #board .toks:has(.tok:nth-child(7)) .tok{width:clamp(11px,3vw,18px)!important;height:clamp(16px,4.5vw,27px)!important;margin:0 -3px!important}
 
+
+/* 🔤 칸 이름표: 네 변 모두 같은 길이 (세로로 긴 칸은 너무 작고, 가로로 긴 칸은 옆 칸에 가려 잘리던 것) · 살짝 띄워서 옆 칸에 안 가려요 */
+#board .cell:not(.corner) .sign{width:var(--sw,96%)!important;transform:translate(-50%,-50%) translateZ(2px) rotate(-45deg) scaleY(1.36) translateX(var(--shift,0px))!important}
+#board .cell.side-l:not(.corner) .sign,#board .cell.side-r:not(.corner) .sign{--sw:96%}
+#board .cell.side-b:not(.corner) .sign,#board .cell.side-t:not(.corner) .sign{--sw:202%}
+#board .cell .toks{transform:translateZ(4px)}
+
+/* 🍺 술잔 채우기 · 🎴 짝 맞추기 */
+.pourg{position:relative;width:120px;height:170px;margin:6px auto;border:5px solid #cfd8e3;border-top:none;border-radius:0 0 22px 22px;background:#ffffffaa;overflow:hidden}
+.pourg .pourf{position:absolute;left:0;right:0;bottom:0;height:0;background:#f2b705;opacity:.9}
+.pourg .pourl{position:absolute;left:-4px;right:-4px;height:0;border-top:4px dashed #e2571e}
+.pairgrid{grid-template-columns:repeat(6,1fr)!important}.pairgrid button{font-size:26px;min-height:54px}.pairgrid button.up{background:#fff6d6}.pairgrid button:disabled{opacity:.45}
 </style>
 </head>
 <body>
@@ -978,6 +991,8 @@ body.bigtv .intro .in-box{zoom:1.25}
       <div class="opt" id="lostOpt"><span>한도에 닿은 팀은</span><div class="seg" id="lostSeg"></div></div>
       <div class="opt"><span>라운드 건배</span><div class="seg" id="toastSeg"></div></div>
       <div class="opt" id="chatOpt"><span>관전자 글씨</span><div class="seg" id="chatSeg"></div></div>
+      <div class="opt" id="mixOpt"><span>칸 미션</span><div class="seg" id="mixSeg"></div></div>
+      <div class="opt" id="passOpt"><span>면제권 보유</span><div class="seg" id="passSeg"></div></div>
       <div class="opt" id="facOpt"><span>파벌 고유 능력</span><div class="seg" id="facSeg"></div></div>
       <div class="opt" id="descOpt"><span>미션 설명</span><div class="seg" id="descSeg"></div></div>
       <button class="big disp" id="setClose">닫기</button>
@@ -1079,15 +1094,15 @@ const getFaction = (id) => FACTIONS.find(f => f.id === id) || null;
 const COLORS=['#E2571E','#2B6CE0','#F2B705','#13A36B','#8E44C9','#E83F8A','#0FA3B1','#8B5E34','#5B6B7A','#C2185B'];
 const LETTERS='ABCDEF';
 const CELLS=[
- {e:'🏁',t:'출발',d:'한 바퀴 돈 팀에 박수! 딱 멈췄다면 우리 팀 면제권 하나 획득.',k:'start'},
+ {e:'🏁',t:'출발',d:'한 바퀴 돈 팀에 박수! 딱 멈췄다면 우리 팀 🧩 방패 조각 +2.',k:'start'},
  {e:'⭕',t:'OX 퀴즈',d:'OX 한 문제! 10초 안에 팀 폰으로 O/X. 틀리거나 못 고른 팀은 걸린 사람 원샷.',k:'ox'},
  {e:'🃏',t:'황금카드',k:'gold'},
  {e:'⚔️',t:'랜덤 결투',d:'{me} vs {them}! 👆연타 · ⚡순발력 · 🎲주사위 · 🔢업다운 · 🎯근접 중 하나가 랜덤으로 나와요. 진 쪽은 원샷 + 1칸 뒤로 (이긴 팀은 제자리).',k:'duel'},
  {e:'🎡',t:'룰렛',d:'아래 버튼을 누르면 앱이 아무 팀이나 하나 뽑아요. 당첨된 팀 원샷!',k:'roulette'},
  {e:'🃏',t:'황금카드',k:'gold'},
  {e:'🏝️',t:'무인도',d:'무인도 표류! 다음 차례에 [🎲 더블 탈출 도전] 또는 [🥃 1잔 마시고 즉시 탈출] 중 선택해요. 더블 실패 시 1잔 후 대기(최대 2턴).',k:'island'},
- {e:'💣',t:'전원 시한폭탄',d:'전원 참가! 폭탄을 받은 사람은 다른 사람을 눌러 폭탄을 던지세요. 마지막 3초 암전 후 폭발 시 보유 팀 원샷!',k:'timebomb'},
- {e:'🤝',t:'합동',d:'우리 팀 + {vsTeam} 합동 미션! 합동 업다운 · 합동 주사위 · 합동 연타 · 숫자 텔레파시 · 합동 하이로우 중 하나가 랜덤으로 나와요. 성공하면 두 팀 모두 면제권, 실패하면 두 팀 각각 걸린 사람 원샷.',k:'joint'},
+ {e:'💣',t:'전원 시한폭탄',d:'전원 참가! 폭탄을 받은 팀은 다른 팀을 눌러 폭탄을 던지세요 (터지면 그 팀에서 앱이 고른 사람이 마셔요). 마지막 3초 암전 후 폭발 시 보유 팀 원샷!',k:'timebomb'},
+ {e:'🤝',t:'합동',d:'우리 팀 + {vsTeam} 합동 미션! 💞 이심전심(주제와 보기 4개 중 두 팀 선수가 몰래 같은 걸 고르면 성공, 기회 2번) 또는 👆 합동 연타(두 팀이 5초 함께 연타해 목표 넘기기) 중 하나. 성공하면 두 팀 모두 🧩 방패 조각 +1, 실패하면 두 팀 각각 걸린 사람 원샷.',k:'joint'},
  {e:'🃏',t:'황금카드',k:'gold'},
  {e:'⚡',t:'순발력 대결',d:'{me} vs {them}! 각자 자기 팀 폰(폰이 없으면 게임판 버튼)에 손가락 준비. 🟢초록으로 바뀌는 순간 더 빨리 누르는 쪽이 이겨요! 초록 전에 누르면 부정출발! 3판 2선승, 진 사람이 원샷 + 1칸 뒤로.',k:'react'},
  {e:'🎲',t:'주사위 서바이벌',d:'모든 팀 참가! 팀마다 자기 폰으로 주사위를 굴려요. 가장 낮은 팀은 걸린 사람 원샷 + 2칸 뒤로. 꼴찌가 여럿이면 그 팀들끼리 다시 굴려요.',k:'diceall'},
@@ -1105,7 +1120,7 @@ const CELLS=[
  {e:'💣',t:'숫자 폭탄',d:'숫자판(팀 수 × 4칸, 최대 20) 중 하나에 폭탄이 숨어 있어요! 우리 팀부터 팀마다 돌아가며 폰으로 숫자를 하나씩 골라요. 폭탄을 고른 팀은 걸린 사람 원샷.',k:'nbomb'}
 ];
 const GOLD=[
- {e:'🛡️',t:'면제권',d:'우리 팀 면제권 1개 획득! 한 잔 막을 때 써요. 남으면 끝날 때 2개마다 한 잔 −1.',pass:true},
+ {e:'🧩',t:'방패 조각 꾸러미',d:'우리 팀 🧩 방패 조각 +2! (4개 모이면 🛡️ 면제권)',pass:true},
  {e:'🔙',t:'3칸 뒤로',d:'3칸 뒤로 이동! 도착한 칸 미션도 진행해요.',mv:-3},
  {e:'🏁',t:'출발로',d:'출발 칸으로 바로 이동. 바퀴 수는 그대로예요.',to:0},
  {e:'⏩',t:'2칸 앞으로',d:'2칸 앞으로 이동! 도착한 칸 미션도 진행해요.',mv:2},
@@ -1114,31 +1129,31 @@ const GOLD=[
  {e:'🛡️',t:'방패 조각 대방출',d:'모두에게 행운을! 살아있는 모든 팀에게 🧩 방패 조각 +2개씩 지급! (4개 모이면 🛡️ 면제권 합체)',k:'shardrain'},
  {e:'🎰',t:'개인 잭팟 룰렛',d:'이번 선수 혼자 돌리는 하이리스크 하이리턴 룰렛! [대박: 🛡️면제권+1 & 🧩+2] vs [중박: 🧩+2] vs [꽝: 나 혼자 원샷!]',k:'solojackpot'},
  {e:'🧲',t:'전원 소환',d:'모든 팀의 말을 지금 내 칸으로 끌어당깁니다! 다 같이 모여 건배!',k:'magnet'},
- {e:'🎁',t:'떠넘기기',d:'우리 팀 원샷 기록 하나를 원하는 팀에 넘겨요! 그 팀 걸린 사람이 지금 원샷, 우리 팀 기록은 −1. 넘길 기록이 없으면 대신 면제권 하나.',k:'handoff'},
+ {e:'🎁',t:'떠넘기기',d:'우리 팀 원샷 기록 하나를 원하는 팀에 넘겨요! 그 팀 걸린 사람이 지금 원샷, 우리 팀 기록은 −1. 넘길 기록이 없으면 대신 🧩 방패 조각 +1.',k:'handoff'},
  {e:'🍻',t:'우리 빼고',d:'우리 팀 빼고 다른 팀마다 걸린 사람 원샷!'},
  {e:'🧩',t:'주류 상식 초성',d:'12초 안에 초성 맞히기! 💡힌트 있음 · 여러 번 입력 OK. 맞히면 🛡️ 면제권 · 못 맞히면 우리 팀 걸린 사람 원샷.',k:'chosung'},
  {e:'🐌',t:'2칸 뒤로',d:'2칸 뒤로 이동! 도착한 칸 미션도 진행해요.',mv:-2},
  {e:'🤝',t:'동맹 혹은 배신',d:'상대: {vsTeam}. 두 팀 대표가 각자 몰래 🤝협력 또는 🗡️배신을 골라요. 둘 다 협력 → 두 팀 모두 통과 / 한쪽만 배신 → 배신한 팀 🛡️ 면제권, 당한 팀 걸린 사람 원샷 + 1칸 뒤로 / 둘 다 배신 → 두 팀 모두 걸린 사람 원샷.',k:'pd'},
- {e:'🎲',t:'하이로우',d:'주사위 2개의 합이 7보다 높을지(8↑) 낮을지(6↓) 정확히 7일지 맞혀요! 8↑·6↓를 맞히면 통과, 7을 맞히면 🛡️ 면제권, 틀리면 우리 팀 걸린 사람 원샷.',k:'hilo'},
+ {e:'🎲',t:'하이로우',d:'주사위 2개의 합이 7보다 높을지(8↑) 낮을지(6↓) 정확히 7일지 맞혀요! 8↑·6↓를 맞히면 통과, 7을 맞히면 🧩 방패 조각 +2, 틀리면 우리 팀 걸린 사람 원샷.',k:'hilo'},
  {e:'🔮',t:'운명의 홀짝',d:'홀/짝 하나 고르기! 맞히면 통과 · 틀리면 우리 팀 걸린 사람 원샷.',k:'fate'},
  {e:'🎯',t:'저격',d:'우리 팀 혜택! 원샷 기록이 가장 적은 팀(우리 팀 제외)의 걸린 사람 원샷!',k:'leader'},
  {e:'🍀',t:'행운',d:'우리 팀 원샷 기록 −1!',k:'luck'},
- {e:'🤗',t:'꼴찌 응원',d:'지금 제일 많이 마신 팀(꼴찌)에게 🛡️ 면제권 하나! 우리 팀이 꼴찌면 우리 팀이 받아요.',k:'underdog'},
+ {e:'🤗',t:'꼴찌 응원',d:'지금 제일 많이 마신 팀(꼴찌)을 응원해요! 꼴찌 팀은 🧩 방패 조각 +1, 그리고 꼴찌를 뺀 팀 중 룰렛에 걸린 팀이 응원주 한 잔!',k:'underdog'},
  {e:'🚀',t:'4칸 앞으로',d:'4칸 앞으로 이동! 도착한 칸 미션도 진행해요.',mv:4},
  {e:'🎲',t:'보너스 주사위',d:'주사위를 한 번 더 굴려요!',k:'again2'},
  {e:'⏱️',t:'5초 멈춰',d:'선수 {me}: 시작을 누르고 숫자를 보면서 정확히 5.00초에 멈추기! 시작 전에 방식을 골라요: 👀 보고 하기 성공(±0.12초) 🧩 방패 조각 +2 · 🙈 숫자가 사라지는 눈 감고 하기 성공 🛡️ 면제권. 실패하면 우리 팀 걸린 사람 원샷.',k:'stopwatch5'},
  {e:'👆',t:'연타 레이스',d:'모든 팀 참가! 팀마다 앱이 고른 한 명이 3·2·1 뒤 5초 동안 팀 폰 버튼을 최대한 많이 눌러요. 누른 횟수가 게임판에서 경주해요. 꼴찌 팀은 걸린 사람 원샷.',k:'tap'},
  {e:'🧠',t:'주류 퀴즈',d:'우리 팀만 푸는 보너스 OX! ‘문제 공개’를 누르면 10초 동안 O/X를 골라요. 시간이 끝나면 정답 공개. 맞히면 통과, 틀리거나 못 고르면 우리 팀 걸린 사람 원샷.',k:'soloox'},
  {e:'💣',t:'숫자 폭탄',d:'숫자판(팀 수 × 4칸, 최대 20) 중 하나에 폭탄이 숨어 있어요! 우리 팀부터 팀마다 돌아가며 폰으로 숫자를 하나씩 골라요. 폭탄을 고른 팀은 걸린 사람 원샷.',k:'nbomb'},
- {e:'🎰',t:'잭팟',d:'주사위 2개를 굴려요! 더블이거나 합이 10 이상이면 면제권 1개, 8~9는 통과, 7 이하면 우리 팀 걸린 사람 원샷.',k:'jackpot'},
- {e:'💣',t:'전원 시한폭탄',d:'전원 참가! 폭탄을 받은 사람은 다른 사람을 눌러 폭탄을 던지세요. 마지막 3초 암전 후 폭발 시 보유 팀 원샷!',k:'timebomb'},
+ {e:'🎰',t:'잭팟',d:'주사위 2개를 굴려요! 더블이면 🧩 방패 조각 +2, 합 10 이상은 🧩 +1, 8~9는 통과, 7 이하면 우리 팀 걸린 사람 원샷.',k:'jackpot'},
+ {e:'💣',t:'전원 시한폭탄',d:'전원 참가! 폭탄을 받은 팀은 다른 팀을 눌러 폭탄을 던지세요 (터지면 그 팀에서 앱이 고른 사람이 마셔요). 마지막 3초 암전 후 폭발 시 보유 팀 원샷!',k:'timebomb'},
  {e:'🔐',t:'릴레이 암호 해독',d:'팀 협동! 팀원 각자 폰에 뜬 숫자를 팀장에게 살짝 알려주면(귓속말 OK) 팀장이 4자리 암호를 입력! 1등은 🧩 방패 조각 +2, 꼴찌 팀 원샷!',k:'relay'},
  {e:'👑',t:'독재자의 건배',d:'나 빼고 모두 원샷!! 뽑은 팀만 살아남고 나머지 모든 팀 걸린 사람 원샷! (지진 연출)',k:'dictator'},
  {e:'💀',t:'나 혼자 독박 원샷',d:'이런 꽝이!! 나 혼자만 2잔 연속 원샷! (면제권으로 1잔씩 방어 가능)',k:'solo_curse'},
  {e:'🌪️',t:'대혼돈 자리 섞기',d:'판 뒤집기! 살아있는 모든 팀의 말 자리를 무작위로 섞어요 (바퀴 수는 그대로)',k:'chaos_swap'},
  {e:'💸',t:'면제권 세금 징수',d:'나 빼고 모두 면제권 1개씩 압수! 다른 팀이 가진 면제권 1개씩을 뺏어 우리 팀이 가져와요 (최대 2개, 넘치면 🧩 조각 · 뺏을 게 없으면 🧩 +2)',k:'tax_shield'},
  {e:'🪙',t:'동전 내기',d:'앞? 뒤? 우리 팀이 고르면 앱이 동전을 던져요. 맞히면 원하는 팀 하나를 지목해 그 팀 걸린 사람 원샷, 틀리면 우리 팀 걸린 사람 원샷!',k:'coinbet'},
- {e:'🍻',t:'다 같이 짠',d:'모든 팀 걸린 사람이 다 같이 한 잔씩 짠! (모든 팀 기록 +1 · 무인도 팀은 빼고)',k:'all_cheers'},
+ {e:'🍻',t:'다 같이 짠',d:'모든 팀 걸린 사람이 다 같이 한 잔씩 짠! (모든 팀 기록 +1)',k:'all_cheers'},
  {e:'✂️',t:'반토막',d:'상대 팀의 다음 주사위 이동 칸수를 절반(내림, 최소 1칸)으로 반토막 내요!',k:'half_roll'},
 ];
 const OX=[
@@ -1248,7 +1263,7 @@ function drawWho(t,k){if(!t||!t.members||!t.members.length)return [];const pool=
   return out}
 function notePd(t,names){t.pd=t.pd||{};names.forEach(m=>{t.pd[m]=(t.pd[m]||0)+1})}
 function rotNext(t){}
-function rotText(idx,who0){const ts=(idx&&idx.length?idx.map(i=>S.teams[i]):S.teams.filter(o=>!onIsland(o)&&!lostT(o))).filter(Boolean);
+function rotText(idx,who0){const ts=(idx&&idx.length?idx.map(i=>S.teams[i]):S.teams.filter(o=>!isleEx(o)&&!lostT(o))).filter(Boolean);
   const W=who0||{};if(Object.keys(W).length){const ns=ts.map(o=>W[S.teams.indexOf(o)]?`${o.name} ${W[S.teams.indexOf(o)]}`:null).filter(Boolean);if(ns.length)return ns.join(' · ')+' (직접 한 사람이 마셔요)'}
   const named=ts.filter(rotWho);if(!named.length)return null;
   const rest=ts.length>named.length?` · 그 밖의 팀: ${PICK[Math.floor(Math.random()*PICK.length)]}`:'';
@@ -1277,7 +1292,7 @@ function hardWin(t,r,msg){if(true){r.textContent=msg+' 🛡️ 면제권 획득'
     const j=S.teams.indexOf(o);if(recSel){if(recSel.only&&!recSel.only.includes(j))recSel.only.push(j)}
     r.textContent=`${msg} 🎯 ${o.name} 먹이기! ${o.name} 걸린 사람 ${amt('원샷')}`;markRec(o);try{spotTeams([j]);stagePop('🎯',`${o.name} 먹이기!`,o.color,'res',1800)}catch(e){}};
   row.append(mbtn('🛡️ 면제권 받기',()=>fin(null)),mbtn(SOLO()?'🎯 다른 사람 먹이기':'🎯 다른 팀 먹이기',()=>{row.remove();tg.append(mk('p','cap','🎯 누구를 먹일까요?'));
-    S.teams.forEach(o=>{if(o===t||onIsland(o)||lostT(o))return;const b=mbtn(o.name,()=>fin(o));b.style.background=o.color;b.style.color=onColor(o.color);tg.appendChild(b)});r.after(tg);if(tg.children.length<2)fin(null)}));
+    S.teams.forEach(o=>{if(o===t||isleEx(o)||lostT(o))return;const b=mbtn(o.name,()=>fin(o));b.style.background=o.color;b.style.color=onColor(o.color);tg.appendChild(b)});r.after(tg);if(tg.children.length<2)fin(null)}));
   _ST(()=>{try{seeIt(row);stagePop('🎯','보상을 고르세요!',t.color,'res',1600)}catch(e){}},350);
   setTimeout(()=>fin(null),20000)}
 function playerBand(m,allIn){try{document.querySelectorAll('.plband').forEach(e=>e.remove());const o=document.createElement('div');o.className='plband';
@@ -1297,6 +1312,7 @@ function pickMember(t,ex,avoidSet){
   t.cnt[i]=(t.cnt[i]||0)+1;return t.members[i];
 }
 // 무인도: 6번 칸에서 미션으로 갇혔을 때만 유효 (다른 칸으로 이동하면 즉시 해제)
+const isleEx=o=>false; /* 🏝️ 무인도에 있어도 미션·대결·마시기에서 빠지지 않아요 (보통 마블처럼 갇혀만 있어요) */
 const onIsland=o=>{if(!o)return false;if(o.pos!==6&&o.isle){o.isle=false;o.isleTry=false;o.skip=0}return !!(o.pos===6&&o.isle)};
 // 다 같이 하는 게임(주사위 서바이벌·연타·숫자 폭탄·룰렛)인데 같이 할 팀이 없으면 혼자 꼴찌가 되지 않게 쉬어가요
 // 🥃 위스키 숫자 퀴즈 (정답이 정해진 사실만): 근접 서바이벌 칸에서 써요
@@ -1471,19 +1487,22 @@ const teamAllPhones = (i) => {
   return memLen > 0 ? cnt >= memLen : cnt >= 2;
 };
 // ⚡👆 순발력·연타는 폰이 없는 팀도 게임판의 팀 색 버튼으로 할 수 있어서 늘 그대로 나와요 (예전엔 팀원 전원이 폰이 있어야만 나오고, 아니면 주사위·업다운으로 바뀌었어요)
-const hasPersonalPhones = () => true;
+// 📱 폰 미션(연타·순발력)을 할 수 있나: 접속한 팀 폰으로 판단 (게임판만 쓰면 업다운·주사위 결투로 바뀌어요)
+//   팀을 주면 그 팀들 모두 폰이 있어야, 안 주면 폰 있는 팀이 2팀 이상이어야 해요
+const hasPersonalPhones=(arr)=>{try{if(typeof window.__teamPhoneCount!=='function'||!S.teams)return false;const has=o=>o&&window.__teamPhoneCount(S.teams.indexOf(o))>0;
+  if(arr&&arr.filter(Boolean).length)return arr.filter(Boolean).every(has);return S.teams.filter(has).length>=2}catch(e){return false}};
 
-const alone=(k,t)=>['diceall','nearall','tap','nbomb','roulette','minority','timebomb'].includes(k)&&!S.teams.some(o=>o!==t&&!lostT(o)&&!o.fin);
+const alone=(k,t)=>['diceall','nearall','tap','nbomb','roulette','minority','timebomb'].includes(k)&&!S.teams.some(o=>o!==t&&!lostT(o)&&!o.fin&&!isleEx(o)); // 🏝️ 무인도 팀도 상대가 아니에요 (미션 참가자에서 빠지니까 혼자 하게 되던 문제: 폭탄을 던질 데가 없어 무조건 터짐 등)
 function fill(s,t,ctx={}){
   s=soloText(s);if(JURU()&&/\{first\}|\{last\}/.test(s)){const f=juruFirst(),z=juruLast();s=s.split('{first}').join(f?f.name:'1등').split('{last}').join(z?z.name:'꼴찌')}s=s.split('{left}').join(nb(t,-1).name).split('{right}').join(nb(t,1).name).split('{next}').join(nb(t,1).name);
-  let others=S.teams.filter(o=>o!==t&&!onIsland(o)&&!lostT(o)&&!o.fin);if(!others.length)others=S.teams.filter(o=>o!==t&&!onIsland(o)&&!o.fin);
+  let others=S.teams.filter(o=>o!==t&&!isleEx(o)&&!lostT(o)&&!o.fin);if(!others.length)others=S.teams.filter(o=>o!==t&&!isleEx(o)&&!o.fin);
   if(!others.length){others=S.teams.filter(o=>o!==t);if(/\{vsTeam\}|\{them\}/.test(s))ctx.noVs=true}
   if(/\{vsTeam\}|\{them\}/.test(s))ctx.vs=others[Math.floor(Math.random()*others.length)];
   const me=/\{me\}/.test(s)?(pickMember(t)||`${t.name} 대표`):'';
   const mate=/\{mate\}/.test(s)?(pickMember(t,me)||'팀원 한 명'):'';
   const them=/\{them\}/.test(s)?(ctx.vs?(pickMember(ctx.vs)||ctx.vs.name+' 대표'):'상대 팀 대표'):'';
   if(me&&t.members&&t.members.includes(me))ctx.meName=me;if(them&&ctx.vs&&ctx.vs.members&&ctx.vs.members.includes(them))ctx.themName=them;
-  const all=/\{all\}/.test(s)?S.teams.filter(o=>o===t||!onIsland(o)).map(o=>SOLO()?o.name:`${o.name} ${pickMember(o)||'한 명'}`).join(', '):'';
+  const all=/\{all\}/.test(s)?S.teams.filter(o=>o===t||!isleEx(o)).map(o=>SOLO()?o.name:`${o.name} ${pickMember(o)||'한 명'}`).join(', '):'';
   return s.split('{me}').join(me).split('{mate}').join(mate).split('{them}').join(them)
     .split('{vsTeam}').join(ctx.vs?ctx.vs.name:'').split('{all}').join(all).replace('{q}',pickQ())
     .replace('{point}',pick(TP().point)).replace('{hand}',pick(HAND)).replace('{fact}',pick(FACT));
@@ -1572,6 +1591,8 @@ function _clinkFx(){pushFx('cheers','🥂 짠! 다 같이 건배','#e2a400');if(
 function ansFlash(box,text,before){const el=mk('div','ansPop',text);if(before&&before.parentNode===box)box.insertBefore(el,before);else box.appendChild(el);try{sfx('flip')}catch(e){}return el}
 // ⏰ 마지막 5초: 숫자가 빨갛게 두근거리고 째깍 소리
 // ⬆️⬇️ 업다운 힌트: 큰 화살표가 튀어나와요
+function udHit(n){try{stagePop('🎯',`${n} 정답!`,'#13A36B','win',1800);confetti(40)}catch(e){}}
+function udMiss(secret){try{stagePop('😵',`정답은 ${secret}`,'#d62828','boom',1600)}catch(e){}}
 function udShow(el,n,dir){try{stagePop(dir>0?'⬆️':'⬇️',`${n}보다 ${dir>0?'UP':'DOWN'}`,dir>0?'#2B6CE0':'#E2571E','flash',1000)}catch(e){}
 el.textContent=dir>0?`${n}보다 ⬆️ UP`:`${n}보다 ⬇️ DOWN`;el.classList.remove('udU','udD');void el.offsetWidth;el.classList.add(dir>0?'udU':'udD');try{sfx('tick')}catch(e){}}
 function urgentCd(cd,left){if(left<=5&&left>0){cd.classList.add('urgent');try{sfx('tick')}catch(e){}}else cd.classList.remove('urgent')}
@@ -1600,7 +1621,7 @@ function timedFound(box,sec,label,judges,onEnd,judgeTeams){
     timedTextGuess(box,sec,v=>{found=v;return true},label,ok=>{
       if(!ok)return onEnd(false);
       const shown=mk('div','oxq',`🔎 “${found}”`);box.appendChild(shown);
-      const jt=(judgeTeams||[]).filter(o=>!onIsland(o)&&!lostT(o));
+      const jt=(judgeTeams||[]).filter(o=>!isleEx(o)&&!lostT(o));
       if(!jt.length){const cap=mk('p','cap',`${judges} 판정: 손을 들어 과반이 인정하면 ✅ (동수면 인정). “사람이다”, “숨 쉰다” 같은 당연한 건 불인정`);
         const r=mk('div','row2');r.dataset.teams='host';box.append(cap,r);
         r.append(mbtn('✅ 인정',()=>{r.remove();cap.remove();onEnd(true)}),mbtn('❌ 불인정',()=>{r.remove();cap.remove();onEnd(false,true)}));return}
@@ -1627,9 +1648,103 @@ function groupLose(tm){if(JURU())markLuck(tm);else markRec(tm); /* 🍻 많이 �
 // 받침에 맞는 조사 (팀과/팀이, 지수와/지수가)
 function hasB(w){const c=(w||'').trim().slice(-1).charCodeAt(0)-0xAC00;return c>=0&&c<=11171&&c%28!==0}
 const JWA=w=>w+(hasB(w)?'과':'와'),JGA=w=>w+(hasB(w)?'이':'가');
-const JEUN=w=>w+(hasB(w)?'은':'는');
+const JEUN=w=>w+(hasB(w)?'은':'는'),JUL=w=>w+(hasB(w)?'을':'를');
 function backN(tm,n){mDone();if(n){if(tm.isle){tm.skip=0;tm.isleTry=false}tm.isle=false;tm.lastDir=-1}tm.back=(tm.back||0)+n;for(let k=0;k<n;k++){if(tm.pos===0){if(tm.laps>0){tm.laps--;tm.pos=23}else break}else tm.pos--}}
+
+// ⚔️ 새 결투 4종 (게임판만으로도 · 폰이 있으면 폰으로) — 승패는 모두 앱이 판정. done(이긴 팀, 진 팀, 한 줄 설명)
+const vsR6=()=>1+Math.floor(Math.random()*6);
+const vsPh=o=>typeof window.__teamAlive==='function'&&window.__teamAlive(S.teams.indexOf(o));
+const VS_NEW={
+  // 🃏 주사위 블랙잭 21: 주사위 2개로 시작 → 한 개씩 더 굴릴지 멈출지. 21 넘으면 버스트
+  bj(box,A,B,done,cap){cap.textContent='🃏 주사위 2개로 시작! 하나 더 굴릴지 멈출지 골라 21에 가깝게 (넘으면 버스트)';
+    const P=[A,B],sc=new Map(),bust=new Set();let ti=0,sum=0,rolls=[],over=false;const s0=MSEQ;
+    const big=mk('div','big-num','🃏');const who=mk('div','oxq','');const row=mk('div','row2');const log=mk('p','cap','');box.append(who,big,row,log);
+    const show=()=>{big.textContent=`${sum}${sum>21?' 💥':''}`;log.textContent=`${P[ti].name}: ${rolls.join(' + ')} = ${sum}`};
+    const turn=async()=>{const tm=P[ti];row.innerHTML='';who.textContent=`🃏 ${tm.name} 차례${ti?` · ${P[0].name} ${bust.has(P[0])?'버스트':sc.get(P[0])+'점'}`:''}`;who.style.color=inkOf(tm.color);
+      rolls=[vsR6(),vsR6()];sum=rolls[0]+rolls[1];show();try{sfx('roll')}catch(e){}await sleep(reduce?100:500);if(MSEQ!==s0)return;
+      const more=mbtn('🎲 하나 더',()=>{if(over)return;const n=vsR6();rolls.push(n);sum+=n;show();try{sfx('flip')}catch(e){}
+        if(sum>21){bust.add(tm);sc.set(tm,sum);try{stagePop('💥',`${tm.name} ${sum} 버스트!`,'#d62828','boom',1300)}catch(e){}next()}
+        else if(sum===21){sc.set(tm,21);try{stagePop('🃏',`${tm.name} 21!`,'#13A36B','win',1300)}catch(e){}next()}
+        else try{stagePop('🎲',`${tm.name} ${sum}`,tm.color,'flash',700)}catch(e){}});
+      const stop=mbtn('✋ 여기서 멈춤',()=>{if(over)return;sc.set(tm,sum);try{stagePop('✋',`${tm.name} ${sum}에서 멈춤`,tm.color,'flash',900)}catch(e){}next()});
+      [more,stop].forEach(b=>{b.dataset.teams=String(S.teams.indexOf(tm));row.appendChild(b)})};
+    const next=async()=>{row.innerHTML='';if(ti===0){ti=1;await sleep(reduce?100:1200);if(MSEQ!==s0)return;return turn()}
+      over=true;const a=sc.get(A),b=sc.get(B),ba=bust.has(A),bb=bust.has(B);let w=null;
+      if(ba&&bb)w=a<b?A:b<a?B:null;else if(ba)w=B;else if(bb)w=A;else w=a>b?A:b>a?B:null;
+      if(!w){log.textContent=`🤝 ${a} : ${b} 동점! 다시`;over=false;ti=0;sc.clear();bust.clear();await sleep(reduce?100:1400);if(MSEQ!==s0)return;return turn()}
+      const l=w===A?B:A;who.textContent=`🃏 ${A.name} ${ba?'💥'+a:a} : ${bb?'💥'+b:b} ${B.name}`;done(w,l,`🃏 ${A.name} ${ba?'버스트':a} vs ${B.name} ${bb?'버스트':b}`)};
+    turn()},
+  // 🍺 타이밍 술잔 채우기: 차오르는 술잔을 목표선에서 멈춰요 (넘치면 꽝) · 폰은 폰이 직접 시간을 재요
+  pour(box,A,B,done,cap){const tgt=55+Math.floor(Math.random()*36),DUR=2600;cap.textContent=`🍺 목표선 ${tgt}%! 차오르는 술잔을 목표선에서 멈춰요 (넘치면 꽝)`;
+    const P=[A,B],sc=new Map();let ti=0,t0=0,raf=0,live=false,round=0;const s0=MSEQ;
+    const who=mk('div','oxq','');const g=mk('div','pourg');const f=mk('i','pourf');const ln=mk('b','pourl');ln.style.bottom=tgt+'%';g.append(f,ln);const pct=mk('div','big-num','0%');
+    const go=mbtn('▶ 따르기 시작',null,'btn fill');go.style.cssText='width:100%;font-size:20px';const stop=mbtn('✋ 멈춰!',null,'btn fill');stop.dataset.teams='board';stop.style.cssText='width:100%;font-size:24px';stop.hidden=true;const log=mk('p','cap','');
+    box.append(who,g,pct,go,stop,log);
+    const setTurn=()=>{const tm=P[ti];who.textContent=`🍺 ${tm.name} 차례`;who.style.color=inkOf(tm.color);f.style.height='0%';f.style.background=tm.color;pct.textContent='0%';go.textContent=`▶ ${tm.name} 따르기 시작`;go.hidden=false};
+    const finish=(ms)=>{if(!live)return;live=false;cancelAnimationFrame(raf);delete box.dataset.pour;stop.hidden=true;const tm=P[ti];const v=Math.round(Math.max(0,ms)/DUR*1000)/10;
+      f.style.height=Math.min(100,v)+'%';const spill=v>100;pct.textContent=spill?'💦 넘쳤어요!':`${v}%`;sc.set(tm,spill?999:Math.abs(v-tgt));
+      try{stagePop(spill?'💦':'🍺',spill?`${tm.name} 넘쳤다!`:`${tm.name} ${v}% (목표 ${tgt}%)`,spill?'#2b7fd0':tm.color,spill?'boom':'flash',1100)}catch(e){}
+      log.textContent=P.filter(o=>sc.has(o)).map(o=>`${o.name} ${sc.get(o)>=999?'넘침':'차이 '+sc.get(o).toFixed(1)}`).join(' · ');
+      _ST(()=>{if(MSEQ!==s0)return;if(ti===0){ti=1;setTurn();return}
+        const a=sc.get(A),b=sc.get(B);if(a===b){sc.clear();ti=0;log.textContent='🤝 똑같아요! 다시';setTurn();return}
+        const w=a<b?A:B,l=w===A?B:A;done(w,l,`🍺 목표 ${tgt}% · ${A.name} ${a>=999?'넘침':'차이 '+a.toFixed(1)} / ${B.name} ${b>=999?'넘침':'차이 '+b.toFixed(1)}`)},reduce?200:1400)};
+    box.__pour=(team,ms,r)=>{if(!live||r!==round||team!==S.teams.indexOf(P[ti]))return;finish(+ms)};
+    stop.onclick=()=>{if(live)finish(performance.now()-t0)};
+    go.onclick=async()=>{if(live)return;go.hidden=true;await bigCount(['3','2','1','따라!']);if(MSEQ!==s0)return;round++;live=true;t0=performance.now();const tm=P[ti];
+      box.dataset.pour=JSON.stringify({seq:MSEQ,r:round,t:S.teams.indexOf(tm),tg:tgt,dur:DUR});stop.hidden=vsPh(tm);if(vsPh(tm))log.textContent=`📱 ${tm.name} 폰에서 멈춰요!`;
+      const tick=()=>{if(!live)return;const e=performance.now()-t0;const v=Math.min(130,e/DUR*100);f.style.height=Math.min(100,v)+'%';pct.textContent=v>100?'💦':`${Math.round(v)}%`;if(e>DUR*1.3){finish(e);return}raf=requestAnimationFrame(tick)};tick()};
+    setTurn()},
+  // 🧮 암산 스피드: 문제를 먼저 맞히는 팀이 1점, 2점 먼저 내면 승리 (틀리면 2초 쉬기)
+  math(box,A,B,done,cap){cap.textContent='🧮 화면의 문제를 먼저 맞히면 1점! 2점 먼저 내면 승리 (틀리면 2초 쉬기)';
+    const P=[A,B],pt=new Map([[A,0],[B,0]]),lock=new Map();let ans=0,open=false,qn=0;const s0=MSEQ;
+    const q=mk('div','big-num','🧮');const sb=mk('div','oxq','');const rows=mk('div');const cd=mk('div','cd','');box.append(sb,q,cd,rows);
+    const mkQ=()=>{const k=Math.random();let a,b,t;if(k<.4){a=11+Math.floor(Math.random()*39);b=11+Math.floor(Math.random()*39);ans=a+b;t=`${a} + ${b}`}else if(k<.7){a=30+Math.floor(Math.random()*60);b=11+Math.floor(Math.random()*(a-11));ans=a-b;t=`${a} − ${b}`}else{a=3+Math.floor(Math.random()*7);b=3+Math.floor(Math.random()*7);ans=a*b;t=`${a} × ${b}`}return t};
+    const draw=()=>{sb.textContent=`🧮 ${A.name} ${pt.get(A)} : ${pt.get(B)} ${B.name}`};
+    const inputs=new Map();P.forEach(tm=>{const w=mk('div');w.dataset.teams=String(S.teams.indexOf(tm));const lab=mk('div','cap',tm.name);lab.style.color=inkOf(tm.color);const inp=mk('input');inp.placeholder=`${tm.name} 답`;inp.inputMode='numeric';
+      const sub=mbtn('입력',()=>tryIt(tm),'btn fill');inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)tryIt(tm)};w.append(lab,inp,sub);rows.appendChild(w);inputs.set(tm,inp)});
+    const tryIt=tm=>{const inp=inputs.get(tm);const v=parseInt(String(inp.value).replace(/[^0-9-]/g,''),10);inp.value='';if(!open||isNaN(v))return;if((lock.get(tm)||0)>Date.now()){return}
+      if(v===ans){open=false;pt.set(tm,pt.get(tm)+1);draw();q.textContent=`✅ ${ans}`;try{stagePop('🧮',`${tm.name} 정답! ${ans}`,tm.color,'win',1100)}catch(e){}
+        if(pt.get(tm)>=2){const l=tm===A?B:A;return done(tm,l,`🧮 ${A.name} ${pt.get(A)} : ${pt.get(B)} ${B.name}`)}_ST(()=>{if(MSEQ===s0)ask()},reduce?200:1500)}
+      else{lock.set(tm,Date.now()+2000);try{stagePop('❌',`${tm.name} ${v} 땡!`,'#d62828','flash',700)}catch(e){}}};
+    const ask=async()=>{qn++;q.textContent='…';await sleep(reduce?100:700);if(MSEQ!==s0)return;q.textContent=mkQ();open=true;try{sfx('go')}catch(e){}let left=20;cd.textContent=String(left);const myQ=qn;
+      while(open&&left>0&&MSEQ===s0&&myQ===qn){await sleep(1000);left--;cd.textContent=String(left);try{urgentCd(cd,left)}catch(e){}}
+      if(open&&MSEQ===s0&&myQ===qn){open=false;q.textContent=`⏰ ${ans}`;if(qn>=7){const w=pt.get(A)>=pt.get(B)?A:B;return done(w,w===A?B:A,'🧮 시간 끝')}_ST(()=>{if(MSEQ===s0)ask()},1200)}};
+    draw();ask()},
+  // 🎴 카드 짝 맞추기: 12장(6쌍)을 번갈아 2장씩. 짝이면 한 번 더, 짝이 많은 팀 승 (같으면 마지막 짝 찾은 팀)
+  pairs(box,A,B,done,cap){cap.textContent='🎴 번갈아 카드 2장씩 뒤집어 짝 찾기! 짝이면 한 번 더 · 짝 많은 팀 승리';
+    const E=shuffle(['🥃','🥃','🍺','🍺','🍷','🍷','🍶','🍶','🍸','🍸','🍹','🍹']);const P=[A,B],pt=new Map([[A,0],[B,0]]);let ti=0,open=[],busyP=false,last=null;const s0=MSEQ;
+    const sb=mk('div','oxq','');const grid=mk('div','numgrid pairgrid');box.append(sb,grid);const bs=[];
+    const draw=()=>{const tm=P[ti];sb.textContent=`🎴 ${A.name} ${pt.get(A)} : ${pt.get(B)} ${B.name} · 👉 ${tm.name} 차례`;grid.dataset.teams=String(S.teams.indexOf(tm))};
+    E.forEach((e,i)=>{const b=mk('button',null,'🎴');bs.push(b);grid.appendChild(b);b.onclick=async()=>{if(busyP||b.disabled||open.includes(i))return;b.textContent=e;b.classList.add('up');open.push(i);try{sfx('flip')}catch(x){}
+      if(open.length<2)return;busyP=true;const [x,y]=open;open=[];
+      if(E[x]===E[y]){const tm=P[ti];pt.set(tm,pt.get(tm)+1);last=tm;bs[x].disabled=bs[y].disabled=true;try{stagePop(E[x],`${tm.name} 짝!`,tm.color,'flash',800)}catch(z){}busyP=false;draw();
+        if(bs.every(c=>c.disabled)){const a=pt.get(A),b2=pt.get(B);const w=a>b2?A:b2>a?B:last;return done(w,w===A?B:A,`🎴 ${A.name} ${a} : ${b2} ${B.name}${a===b2?' (마지막 짝을 찾은 팀 승)':''}`)}return}
+      await sleep(reduce?200:1100);if(MSEQ!==s0)return;bs[x].textContent=bs[y].textContent='🎴';bs[x].classList.remove('up');bs[y].classList.remove('up');ti=1-ti;busyP=false;draw()}});
+    draw()}};
+
+// 🆕 새 결투 칸 (칸 미션 뽑기에서 나와요)
+const VS_DEFS=[
+ {e:'🃏',t:'블랙잭 21',k:'vs_bj',d:'{me} vs {them}! 주사위 2개로 시작해 하나씩 더 굴릴지 멈출지 골라 21에 가깝게 (넘으면 버스트). 진 쪽은 원샷 + 1칸 뒤로.'},
+ {e:'🍺',t:'술잔 채우기',k:'vs_pour',d:'{me} vs {them}! 차오르는 술잔을 목표선에서 멈추기 (넘치면 꽝). 더 가까운 쪽 승리, 진 쪽은 원샷 + 1칸 뒤로.'},
+ {e:'🧮',t:'암산 스피드',k:'vs_math',d:'{me} vs {them}! 화면 문제를 먼저 맞히면 1점, 2점 먼저 내면 승리 (틀리면 2초 쉬기). 진 쪽은 원샷 + 1칸 뒤로.'},
+ {e:'🎴',t:'짝 맞추기',k:'vs_pairs',d:'{me} vs {them}! 술 그림 카드 12장을 번갈아 2장씩 뒤집어 짝 찾기 (짝이면 한 번 더). 짝 많은 쪽 승리, 진 쪽은 원샷 + 1칸 뒤로.'}];
+const vsDef=d=>JURU()?Object.assign({},d,{d:d.d.replace('진 쪽은 원샷 + 1칸 뒤로.','이긴 팀이 한 잔, 진 쪽은 2칸 뒤로.')}):d;
+// 🔄 칸 미션 뽑기: 누가 칸에 멈추면 그 칸 미션이 같은 분류(상대 팀과·우리 팀·모든 팀) 다른 미션으로 바뀌어요 (판 위 이름도)
+function cellPool(){const fromC=k=>(JURU()?JURU_CELLS:CELLS).find(c=>c.k===k),fromG=k=>(JURU()?JURU_GOLD:GOLD).find(c=>c.k===k);
+  const ks=JURU()?['duel','react','timebomb','tap','diceall','ox','pdj']:['duel','react','memory','joint','ox','roulette','timebomb','diceall','tap','nearall','nbomb','chosung','stopwatch','relay'];
+  const L=ks.map(fromC).filter(Boolean);
+  if(!JURU())['stopwatch5','soloox','hilo'].map(fromG).filter(Boolean).forEach(c=>L.push(c));
+  if(!JURU())L.push({e:'🔢',t:'업다운',d:'1~50 숨은 숫자를 4번 안에 맞혀요! 맞히면 🛡️ 면제권, 실패하면 걸린 사람 원샷.',k:'updown'});
+  VS_DEFS.forEach(d=>L.push(vsDef(d)));return L}
+function rerollCell(i){try{if([0,6,12,18].includes(i))return;const cur=cellAt(i);if(!cur||cur.k==='gold'||cur.k==='taxi'||cur.k==='start')return;const cat=catOf(cur);
+  const onBoard=new Set([...Array(24).keys()].filter(j=>j!==i).map(j=>cellAt(j).t));
+  const cand=cellPool().filter(c=>catOf(c)===cat&&c.t!==cur.t&&!onBoard.has(c.t)&&!(c.k==='tap'&&!hasPersonalPhones())&&!(c.k==='react'&&!hasPersonalPhones()));
+  let cc=cand;if(!cc.length)cc=cellPool().filter(c=>catOf(c)===cat&&c.t!==cur.t&&!(c.k==='tap'&&!hasPersonalPhones())&&!(c.k==='react'&&!hasPersonalPhones())); /* 같은 분류가 이미 판에 다 깔렸으면 겹쳐도 바꿔요 */
+  if(!cc.length)return;const nx=cc[Math.floor(Math.random()*cc.length)];S.cellMix=S.cellMix||{};S.cellMix[i]=nx;return [cur.t,nx.t]}catch(e){}}
 function makeAct(k,t,ctx){window.__lastMissionKind=k;
+  if(/^vs_/.test(k)&&VS_NEW[k.slice(3)])return{custom:box=>{const A=t,B=ctx.vs;if(!B)return;const cap=mk('p','cap','');box.appendChild(cap);renderPersonalBetBox(box,A,B);
+    const W=w=>JURU()?`🏆 ${w.name} 승리! 🍻 한 잔`:`🏆 ${w.name} 승리!`,L=l=>JURU()?`😵 ${l.name} 패배 + ${LOSE_STEP()}칸 뒤로`:`${l.name} 걸린 사람 원샷 + ${LOSE_STEP()}칸 뒤로`;
+    VS_NEW[k.slice(3)](box,A,B,(w,l,why)=>{const r=mk('div','res',`${why?why+'\n':''}${W(w)} · ${L(l)}`);r.style.whiteSpace='pre-line';box.appendChild(r);duelResult(w,l)},cap)}};
   const r6=()=>1+Math.floor(Math.random()*6);
   if(k==='solojackpot')return{custom:box=>{
     const pnm=(recSel&&recSel.who&&recSel.who[S.teams.indexOf(t)])||t.name;
@@ -1674,8 +1789,8 @@ function makeAct(k,t,ctx){window.__lastMissionKind=k;
     confetti(35);sfx('win');mDone();
     box.appendChild(mk('div','res',`🛡️ 살아있는 모든 팀(${alive.map(o=>o.name).join('·')})에게 🧩 방패 조각 +2개 지급!`))}};
   if(k==='pickduel')return{custom:box=>{
-    const others=S.teams.filter(o=>o!==t&&!onIsland(o)&&!lostT(o)&&!o.fin);
-    if(!others.length){grantPass(t);box.appendChild(mk('div','res','대결할 상대 팀이 없어 대신 🛡️ 면제권 1개 획득!'));return}
+    const others=S.teams.filter(o=>o!==t&&!isleEx(o)&&!lostT(o)&&!o.fin);
+    if(!others.length){shardOr(t,1);box.appendChild(mk('div','res','대결할 상대 팀이 없어 대신 🧩 방패 조각 +1'));return}
     const cap=mk('p','cap',`🎯 ${t.name}, 1:1 결투할 상대 팀을 지목하세요!`);
     const row=mk('div','row2');row.dataset.teams=String(S.teams.indexOf(t));
     box.append(cap,row);
@@ -1717,7 +1832,7 @@ function makeAct(k,t,ctx){window.__lastMissionKind=k;
     box.appendChild(mk('div','res',`🍻 술왕 ${top.name} 추격! ${t.name} ${gain}잔 연속 기록 (+${gain})!`))}};
     if(k==='minority')return{custom:box=>{
     // 🤫 소수결 눈치 게임: 10초 비밀 투표 [1, 2, 3] (화면 버튼 + 폰 투표 모두 지원)
-    const pool=S.teams.filter(o=>!lostT(o)&&!o.fin&&(o===t||!onIsland(o)));const votes=new Map();let done=false;const s0=MSEQ;
+    const pool=S.teams.filter(o=>!lostT(o)&&!o.fin&&(o===t||!isleEx(o)));const votes=new Map();let done=false;const s0=MSEQ;
     const cap=mk('p','cap','🤫 10초 안에 [1 · 2 · 3] 중 하나! 팀 폰으로 몰래 고르면 안 들켜요. 가장 많이 몰린 숫자를 고른 팀이 원샷!');
     const cd=mk('div','cd','10');const st=mk('p','cap','투표 대기 중…');
     const picksWrap=mk('div');
@@ -1784,7 +1899,7 @@ function makeAct(k,t,ctx){window.__lastMissionKind=k;
   }};
   if(k==='timebomb')return{custom:box=>{
     // 💣 전원 참여 디지털 시한폭탄 (15~25초 랜덤, 마지막 3초 암전) — 화면 버튼 + 폰 모두 지원
-    let pool=S.teams.filter(o=>!lostT(o)&&!o.fin&&(o===t||!onIsland(o)));if(pool.length<2)pool=S.teams.filter(o=>!lostT(o)&&(o===t||!onIsland(o)));const dur=15000+Math.floor(Math.random()*10000);
+    let pool=S.teams.filter(o=>!lostT(o)&&!o.fin&&(o===t||!isleEx(o)));if(pool.length<2)pool=S.teams.filter(o=>!lostT(o)&&(o===t||!isleEx(o)));const dur=15000+Math.floor(Math.random()*10000);
     const t0=performance.now();let holder=pool[Math.floor(Math.random()*pool.length)],done=false;const s0=MSEQ;
     const em=mk('div','big-num','💣');em.style.fontSize='74px';const who=mk('div','oxq','');const cap=mk('p','cap','폭탄을 든 팀이 다른 팀에게 던져요! (폰은 폭탄이 있을 때 던지기 버튼이 떠요)');
     const passRow=mk('div','row2');
@@ -1810,10 +1925,11 @@ function makeAct(k,t,ctx){window.__lastMissionKind=k;
   }};
   if(k==='relay')return{custom:box=>{
     // 🔐 릴레이 암호 해독 (팀 협동 타임어택) — 최소 2팀 이상이 폰 2대 이상 접속 중일 때만 실행
-    const pool0=S.teams.filter(o=>!lostT(o)&&!o.fin&&(o===t||!onIsland(o)));
+    const pool0=S.teams.filter(o=>!lostT(o)&&!o.fin&&(o===t||!isleEx(o)));
     const readyTeams=typeof window.__teamPhoneCount==='function'?pool0.filter(o=>window.__teamPhoneCount(S.teams.indexOf(o))>=2):[];
     if(SOLO()||pool0.length<2||readyTeams.length<2){ // 📱 폰 2대 이상인 팀이 2팀이 안 되면 초성 퀴즈로 바꾸고 제목·설명도 바꿔요
       try{$('mT').textContent=JURU()?'🔐→🧩 초성 퀴즈로 변경':'🔐→🧩 주류 상식 초성으로 변경';$('mD').textContent='📱 폰이 2대 이상인 팀이 2팀 이상이어야 릴레이를 해요. 이번엔 초성 퀴즈로 바꿨어요!';$('mD').dataset.full=$('mD').textContent}catch(e){}
+      window.__lastMissionKind='chosung';window.__onlyOverride=[S.teams.indexOf(t)]; /* 🏠 초성 퀴즈는 우리 팀만: 선수·기록도 우리 팀만 (다른 팀 선수가 뽑히던 것) */
       return makeAct('chosung',t,ctx).custom(box)}
     const pool=readyTeams; // 폰 2대 이상인 팀만 참가
     const codes={};pool.forEach(o=>{codes[S.teams.indexOf(o)]=String(1000+Math.floor(Math.random()*9000))});
@@ -1839,8 +1955,8 @@ function makeAct(k,t,ctx){window.__lastMissionKind=k;
   if(k==='jackpot')return{custom:box=>{const go=mbtn('🎰 레버 당기기',null,'btn fill');go.style.cssText='width:100%;font-size:20px';const stage=mk('div','stage');const rr=mk('div','res');rr.style.minHeight='3em';box.append(go,stage,rr);
     go.onclick=async()=>{go.remove();const a=r6(),b=r6();const dw=mk('div','mdice');const d1=mk('div','die3'),d2=mk('div','die3');dw.append(d1,d2);stage.appendChild(dw);
       [d1,d2].forEach(d=>{buildDie(d);setDie(d,r6())});sfx('roll');await sleep(40);setDie(d1,a,true);setDie(d2,b,true);await sleep(reduce?100:1200);
-      if(a===b){hardWin(t,rr,`🎰 ${a}·${b} 더블 잭팟!`);confetti(50);sfx('win')}
-      else if(a+b>=10){rr.textContent=`🎰 ${a}+${b}=${a+b}! 🛡️ 면제권 획득`;grantPass(t);sfx('win')}
+      if(a===b){if(JURU())hardWin(t,rr,`🎰 ${a}·${b} 더블 잭팟!`);else{rr.textContent=`🎰 ${a}·${b} 더블 잭팟! 🧩 방패 조각 +2`;shardOr(t,2)}confetti(50);sfx('win')} /* 운이라 면제권 대신 조각 */
+      else if(a+b>=10){if(JURU()){rr.textContent=`🎰 ${a}+${b}=${a+b}! 🛡️ 면제권 획득`;grantPass(t)}else{rr.textContent=`🎰 ${a}+${b}=${a+b}! 🧩 방패 조각 +1`;shardOr(t,1)}sfx('win')} /* 🎰 레버만 당겨서 28%로 면제권은 너무 쉬워서: 면제권은 더블(17%)만 */
       else if(a+b>=(JURU()?7:8)){rr.textContent=`🎰 ${a}+${b}=${a+b} · 아슬아슬 통과! 이번엔 아무도 안 마셔요`;mDone();sfx('tick')}
       else{rr.textContent=`🎰 ${a}+${b}=${a+b}… 꽝! 걸린 사람 원샷`;markRec(t)}}}};
   if(k==='soloox')return{custom:box=>{
@@ -1853,7 +1969,7 @@ function makeAct(k,t,ctx){window.__lastMissionKind=k;
   }};
   if(k==='oddeven')return{custom:box=>oddevenUI(box,t,(win,n,res,r)=>{if(win&&!JURU()){r.textContent=`🎲 ${n} → ${res}! 맞혔어요 🎉 통과 (쉬운 50:50이라 면제권은 없어요)`;mDone();return}r.textContent=`🎲 ${n} → ${res}! ${win?'맞혔어요 🎉':'틀렸어요… 걸린 사람 '+amt('원샷')}`;if(!win)markRec(t);else markWin(t)})};
   if(k==='all_cheers')return{custom:box=>{ // 🍻 다 같이 짠: 모든 팀 걸린 사람 한 잔 (걸린 게 없는 건배는 빼기로 해서 기록도 +1)
-    const al=S.teams.filter(o=>!onIsland(o)&&!lostT(o)&&!o.fin);box.appendChild(mk('div','res',`🍻 ${al.map(o=>o.name).join('·')} 걸린 사람 다 같이 한 잔!`));mDone()}}; /* 기록은 recFor에서 모든 팀 미리 체크 */
+    const al=S.teams.filter(o=>!isleEx(o)&&!lostT(o)&&!o.fin);box.appendChild(mk('div','res',`🍻 ${al.map(o=>o.name).join('·')} 걸린 사람 다 같이 한 잔!`));mDone()}}; /* 기록은 recFor에서 모든 팀 미리 체크 */
   if(k==='coinbet')return{custom:box=>{
     // 🪙 동전 내기: 앞/뒤 고르기 → 맞히면 남 먹이기, 틀리면 우리가 원샷 (누군가는 꼭 마셔요)
     const ti=S.teams.indexOf(t);const cap=mk('p','cap',`🪙 ${t.name}, 앞? 뒤?`);const row=mk('div','row2');row.dataset.teams=String(ti);const coin=mk('div','duelslot','🪙');const rr=mk('div','res');box.append(cap,coin,row,rr);
@@ -1862,7 +1978,7 @@ function makeAct(k,t,ctx){window.__lastMissionKind=k;
       coin.textContent=res==='앞'?'🌕 앞':'🌑 뒤';coin.classList.add('on');
       if(pick!==res){cap.textContent=`${res}! 틀렸어요`;if(JURU()){rr.textContent=`🪙 ${res}! 틀렸어요 · 이번엔 통과`;mDone()}else{rr.textContent=`🪙 ${res}! 틀렸어요… ${t.name} 걸린 사람 ${amt('원샷')}`;markRec(t)}return}
       if(JURU()){cap.textContent=`${res}! 맞혔어요`;rr.textContent=`🪙 ${res}! 맞혔어요 · 🍻 상으로 한 잔`;markWin(t);return}
-      const tg=S.teams.filter(o=>o!==t&&!onIsland(o)&&!lostT(o));if(!tg.length){rr.textContent=`🪙 ${res}! 맞혔어요 · 지목할 팀이 없어 통과`;mDone();return}
+      const tg=S.teams.filter(o=>o!==t&&!isleEx(o)&&!lostT(o));if(!tg.length){rr.textContent=`🪙 ${res}! 맞혔어요 · 지목할 팀이 없어 통과`;mDone();return}
       cap.textContent=`🎯 ${res}! 맞혔어요! 원샷 시킬 팀을 고르세요`;const r2=mk('div','row2');r2.dataset.teams=String(ti);box.insertBefore(r2,rr);
       tg.forEach(o=>{const b=mbtn(o.name,()=>{r2.remove();cap.remove();rr.textContent=`🎯 ${o.name} 걸린 사람 ${amt('원샷')}!`;spotTeams([S.teams.indexOf(o)]);markRec(o)});b.style.borderColor=o.color;r2.appendChild(b)})};
     ['앞','뒤'].forEach(v=>{const b=mbtn(v==='앞'?'🌕 앞':'🌑 뒤',()=>go(v),'btn fill');b.style.flex='1';row.appendChild(b)})
@@ -1902,8 +2018,8 @@ if(dv0<=0.03&&!JURU()){toast(`🎯 칼박 신기록! ${pnm}(${t.name}) 오차 ${
       const dw=mk('div','mdice');const d1=mk('div','die3'),d2=mk('div','die3');dw.append(d1,d2);stage.appendChild(dw);
       [d1,d2].forEach(d=>{buildDie(d);setDie(d,1+Math.floor(Math.random()*6))});await sleep(40);setDie(d1,a,true);setDie(d2,b,true);await sleep(reduce?100:1200);
       const real=sum>7?'hi':sum<7?'lo':'seven',win=real===v;const r=rr;
-      if(win&&!JURU()&&v!=='seven'){r.textContent=`🎲 ${a}+${b}=${sum} 적중! 통과 (정확히 7만 어려운 적중으로 면제권)`;mDone()}
-      else if(win&&!JURU()){hardWin(t,r,`🎲 ${a}+${b}=${sum} 7 적중!`)} /* 면제권은 1개만 (팀·개인 둘 다 주던 것 정리) */
+      if(win&&!JURU()&&v!=='seven'){r.textContent=`🎲 ${a}+${b}=${sum} 적중! 통과 (정확히 7은 🧩 조각 +2)`;mDone()}
+      else if(win&&!JURU()){r.textContent=`🎲 ${a}+${b}=${sum} 7 적중! 🧩 방패 조각 +2`;shardOr(t,2)} /* 면제권은 1개만 (팀·개인 둘 다 주던 것 정리) */
       else if(win){r.textContent=`🎲 ${a}+${b}=${sum} 적중! 🛡️ 면제권 ${v==='seven'?'2개':''} 획득`;grantPass(t);if(v==='seven')grantPass(t)}
       else{r.textContent=`🎲 ${a}+${b}=${sum} 틀렸어요 · 걸린 사람 원샷`;markRec(t)}})));
   }};
@@ -1914,19 +2030,19 @@ if(dv0<=0.03&&!JURU()){toast(`🎯 칼박 신기록! ${pnm}(${t.name}) 오차 ${
       const iv=setInterval(()=>{em.style.transform=on?'scale(1.12) rotate(-6deg)':'scale(1) rotate(4deg)';on=!on},250);
       setTimeout(()=>{clearInterval(iv);em.style.transform='scale(1.4)';em.textContent='💥';cap.textContent='';sfx('boom');
         const r=mk('div','res','펑! 폰을 들고 있던 팀은?');box.appendChild(r);const row=mk('div','row2');box.appendChild(row);
-        S.teams.filter(o=>!onIsland(o)).forEach(o=>{const b=mbtn(o.name,()=>{row.remove();r.textContent=`💥 ${o.name} 걸린 사람 원샷 + ${BACK}칸 뒤로`;groupLose(o)});b.style.borderColor=o.color;row.appendChild(b)});try{navigator.vibrate&&navigator.vibrate([200,80,300])}catch(e){}},fuse)};
+        S.teams.filter(o=>!isleEx(o)).forEach(o=>{const b=mbtn(o.name,()=>{row.remove();r.textContent=`💥 ${o.name} 걸린 사람 원샷 + ${BACK}칸 뒤로`;groupLose(o)});b.style.borderColor=o.color;row.appendChild(b)});try{navigator.vibrate&&navigator.vibrate([200,80,300])}catch(e){}},fuse)};
   }};
 
   if(k==='updown')return{custom:box=>{
     // 🔢 업다운: 적게 마시기는 1~50에 4번 (반씩 좁혀도 성공률 30%) · 맞히면 🛡️, 못 맞히면 원샷
     const UMAX=JURU()?20:50;const secret=1+Math.floor(Math.random()*UMAX);let tries=4,lo=1,hi=UMAX;const cap=mk('p','cap',`🔢 1~${UMAX} 숨은 숫자를 4번 안에! 남은 기회 ❤️❤️❤️❤️`);const hint=mk('div','big-num','?');hint.style.fontSize='40px';
-    const grid=mk('div','numgrid');grid.dataset.teams=S.teams.indexOf(t);const res=mk('div','res');box.append(hint,cap,grid,res);const bs=[];
+    const grid=mk('div','numgrid');grid.dataset.teams=S.teams.indexOf(t);const res=mk('div','res');const band=mk('div','oxq',`🔢 ${lo} ~ ${hi} · ❤️❤️❤️❤️`);box.append(band,hint,cap,grid,res);const bs=[]; /* 📺 범위·기회는 게임판 위 큰 띠로 */
     const end=()=>bs.forEach(b=>b.disabled=true);
     for(let n=1;n<=UMAX;n++){const b=mk('button',null,String(n));bs.push(b);grid.appendChild(b);
-      b.onclick=()=>{tries--;if(n===secret){hint.textContent=`🎯 ${n}`;end();if(JURU()){res.textContent='정답! 🍻 상으로 한 잔';grantPass(t)}else hardWin(t,res,'정답!');return}
+      b.onclick=()=>{tries--;if(n===secret){hint.textContent=`🎯 ${n}`;band.textContent=`🎯 ${n} 정답!`;udHit(n);end();if(JURU()){res.textContent='정답! 🍻 상으로 한 잔';grantPass(t)}else hardWin(t,res,'정답!');return}
         if(n<secret){lo=n+1;udShow(hint,n,1)}else{hi=n-1;udShow(hint,n,-1)}
-        bs.forEach((x,ix)=>x.disabled=ix+1<lo||ix+1>hi);cap.textContent=`남은 기회 ${'❤️'.repeat(tries)}${'🤍'.repeat(Math.max(0,4-tries))} · 범위 ${lo}~${hi}`;
-        if(!tries){end();if(JURU()){res.textContent=`😵 정답은 ${secret}! 이번엔 통과`;mDone()}else{res.textContent=`😵 정답은 ${secret}! 걸린 사람 ${amt('원샷')}`;markRec(t)}}}}
+        bs.forEach((x,ix)=>x.disabled=ix+1<lo||ix+1>hi);cap.textContent=`남은 기회 ${'❤️'.repeat(tries)}${'🤍'.repeat(Math.max(0,4-tries))} · 범위 ${lo}~${hi}`;band.textContent=`🔢 ${lo} ~ ${hi} · ${'❤️'.repeat(tries)}${'🤍'.repeat(Math.max(0,4-tries))}`;
+        if(!tries){end();band.textContent=`😵 정답은 ${secret}`;_ST(()=>udMiss(secret),1100);if(JURU()){res.textContent=`😵 정답은 ${secret}! 이번엔 통과`;mDone()}else{res.textContent=`😵 정답은 ${secret}! 걸린 사람 ${amt('원샷')}`;markRec(t)}}}}
   }};
   if(k==='handbet')return{custom:box=>{
     // ① 예상 = 파란색, ② 실제 손 든 사람 수 = 주황색
@@ -1960,7 +2076,7 @@ if(dv0<=0.03&&!JURU()){toast(`🎯 칼박 신기록! ${pnm}(${t.name}) 오차 ${
         if(ok){if(S.facOn!==false&&t.fac==='trad'){const oth=shuffle(S.teams.filter(o=>o!==t&&!lostT(o)&&!o.fin));if(oth.length>=2){const s1=oth[0],s2=oth[1];swapPos(s1,s2);renderBoard();toast(`🏮 ${t.name}(누룩 곰팡이단) 야바위 발동! ${s1.name} ↔ ${s2.name} 칸 자리 스왑!`)}}hardWin(t,r,`정답! ${w} ·`)}else{r.textContent=`시간 끝! 정답은 ${w} · 걸린 사람 원샷`;markRec(t)}})};
   }};
   if(k==='group')return{custom:box=>{const cap=mk('p','cap','끝까지 진 팀은?');const row=mk('div','row2');row.dataset.teams='host';box.append(cap,row);
-    S.teams.filter(o=>o===t||!onIsland(o)).forEach(o=>{const b=mbtn(o.name,()=>{row.remove();cap.remove();box.appendChild(mk('div','res',`💥 ${o.name} 원샷 + ${BACK}칸 뒤로`));groupLose(o)});b.style.borderColor=o.color;row.appendChild(b)})}};
+    S.teams.filter(o=>o===t||!isleEx(o)).forEach(o=>{const b=mbtn(o.name,()=>{row.remove();cap.remove();box.appendChild(mk('div','res',`💥 ${o.name} 원샷 + ${BACK}칸 뒤로`));groupLose(o)});b.style.borderColor=o.color;row.appendChild(b)})}};
   if(k==='pd')return{custom:box=>{
     const A=t,B=ctx.vs,pick={};const cap=mk('p','cap capPred',`🤫 ${A.name} 대표만 보세요! (다른 사람은 눈 감기)`);const row=mk('div','row2');box.append(cap,row);
     const ask=(tm,next)=>{row.innerHTML='';row.dataset.teams=S.teams.indexOf(tm);cap.textContent=`🤫 ${tm.name} 대표만 보세요! (다른 사람은 눈 감기)`;
@@ -1976,17 +2092,17 @@ if(dv0<=0.03&&!JURU()){toast(`🎯 칼박 신기록! ${pnm}(${t.name}) 오차 ${
     go.style.cssText='width:100%;font-size:20px';row.appendChild(go);cap.textContent='두 팀 대표를 정하고 시작!';
   }};
   // 개인전: 사람을 직접 고르지 않게 앱이 랜덤으로 뽑아요 (지목 강요 없음)
-  if((k==='buddy'||k==='point1'||(k==='start'&&JURU()))&&(SOLO()||JURU()))return{label:'🎲 앱이 랜덤으로 뽑기',run:b=>{b.disabled=true;let n=0;const pool=S.teams.filter(o=>o!==t&&!onIsland(o)&&!lostT(o)).length?S.teams.filter(o=>o!==t&&!onIsland(o)&&!lostT(o)):S.teams.filter(o=>o!==t);
+  if((k==='buddy'||k==='point1'||(k==='start'&&JURU()))&&(SOLO()||JURU()))return{label:'🎲 앱이 랜덤으로 뽑기',run:b=>{b.disabled=true;let n=0;const pool=S.teams.filter(o=>o!==t&&!isleEx(o)&&!lostT(o)).length?S.teams.filter(o=>o!==t&&!isleEx(o)&&!lostT(o)):S.teams.filter(o=>o!==t);
     const iv=setInterval(()=>{const o=pool[Math.floor(Math.random()*pool.length)];b.textContent=`🎲 ${o.name}`;if(++n<14)return;clearInterval(iv);
       if(k==='buddy'){markLuck(t);markLuck(o);b.textContent=JURU()?`🍻 ${t.name} + ${o.name} 같이 한 잔!`:`🍻 ${t.name} + ${o.name} 같이 원샷`}
       else{markLuck(o);b.textContent=JURU()?`🎯 ${o.name} 🍻 한 잔!`:`🎯 ${o.name} 원샷`}},90)}};
   if(k==='buddy'||k==='point1'||(k==='start'&&JURU()))return{custom:box=>{const cap=mk('p','cap',k==='buddy'?'같이 마실 짝꿍은?':'누구를 지목할까요?');const row=mk('div','row2');row.dataset.teams=S.teams.indexOf(t);box.append(cap,row);
-    S.teams.filter(o=>o!==t&&!onIsland(o)).forEach(o=>{const b=mbtn(o.name,()=>{row.remove();cap.remove();
+    S.teams.filter(o=>o!==t&&!isleEx(o)).forEach(o=>{const b=mbtn(o.name,()=>{row.remove();cap.remove();
       if(k==='buddy'){spotTeams([S.teams.indexOf(t),S.teams.indexOf(o)]);clinkFx();markLuck(t);markLuck(o);box.appendChild(mk('div','res',JURU()?`🍻 ${t.name} + ${o.name} 같이 한 잔!`:`🍻 ${t.name} + ${o.name} 같이 원샷`))}
       else{spotTeams([S.teams.indexOf(o)]);sfx('boom');stagePop('🎯',`${o.name} 지목 당첨!`,o.color,'res',1600);markLuck(o);box.appendChild(mk('div','res',JURU()?`🎯 ${o.name} 🍻 한 잔!`:`🎯 ${o.name} 원샷`))}});b.style.borderColor=o.color;row.appendChild(b)})}};
   if(k==='handoff')return{custom:box=>{
-    const tg=S.teams.filter(o=>o!==t&&!onIsland(o)&&!lostT(o)&&(o.drinks||0)<CAP()-0);
-    if(!((t.drinks||0)>0)||!tg.length){grantPass(t);box.appendChild(mk('div','res',(t.drinks||0)>0?'넘길 팀이 없어서 대신 🛡️ 면제권 하나':'넘길 기록이 없어서 대신 🛡️ 면제권 하나'));return}
+    const tg=S.teams.filter(o=>o!==t&&!isleEx(o)&&!lostT(o)&&(o.drinks||0)<CAP()-0);
+    if(!((t.drinks||0)>0)||!tg.length){shardOr(t,1);box.appendChild(mk('div','res',(t.drinks||0)>0?'넘길 팀이 없어서 대신 🧩 방패 조각 +1':'넘길 기록이 없어서 대신 🧩 방패 조각 +1'));return}
     const cap=mk('p','cap','한 잔 떠넘길 팀은?');const row=mk('div','row2');row.dataset.teams=S.teams.indexOf(t);box.append(cap,row);
     tg.forEach(o=>{const b=mbtn(o.name,()=>{row.remove();cap.remove();mDone();t.drinks=Math.max(0,(t.drinks||0)-1);t.gl=Math.max(0,(t.gl||0)-1);const wn=SOLO()?[]:drawWho(o,rotK(o));const who=wn.length?(wn.length>=o.members.length&&wn.length>1?'전원':wn.join('·')):null;const kk=SOLO()?1:(wn.length||rotK(o));addDrink(S.teams.indexOf(o),false,kk);notePd(o,wn);save();renderBoard();
       sfx('flip');spotTeams([S.teams.indexOf(o)]);cutIn(`🎁 ${t.name} → ${o.name} 한 잔 떠넘기기!`,o.color);
@@ -1996,7 +2112,7 @@ if(dv0<=0.03&&!JURU()){toast(`🎯 칼박 신기록! ${pnm}(${t.name}) 오차 ${
     r.textContent=`🎲 ${n} → ${res}! 틀렸어요… 통과`;mDone();})};
   if(k==='fatej_old')return{custom:box=>oddevenUI(box,t,(win,n,res,r)=>{if(!win){r.textContent='';return}
     r.textContent=`🎲 ${n} → ${res}! 맞혔어요! 지목할 팀은?`;const row=mk('div','row2');box.appendChild(row);
-    S.teams.filter(o=>o!==t&&!onIsland(o)).forEach(o=>{const b=mbtn(o.name,()=>{row.remove();r.textContent=`🎯 ${o.name} 한 잔!`;markLuck(o)});b.style.borderColor=o.color;row.appendChild(b)})})};
+    S.teams.filter(o=>o!==t&&!isleEx(o)).forEach(o=>{const b=mbtn(o.name,()=>{row.remove();r.textContent=`🎯 ${o.name} 한 잔!`;markLuck(o)});b.style.borderColor=o.color;row.appendChild(b)})})};
   if(k==='pdj')return{custom:box=>{
     const A=t,B=ctx.vs,pick={};const cap=mk('p','cap capPred','두 팀 대표를 정하고 시작! 고를 때는 다른 사람은 눈 감기');const row=mk('div','row2');box.append(cap,row);
     const ask=(tm,next)=>{row.innerHTML='';row.dataset.teams=S.teams.indexOf(tm);cap.textContent=`🤫 ${tm.name} 대표만 보세요!`;[['🤝 협력','c'],['🗡️ 배신','b']].forEach(([l,v])=>row.appendChild(mbtn(l,()=>{pick[tm.name]=v;next()})))};
@@ -2010,7 +2126,7 @@ if(dv0<=0.03&&!JURU()){toast(`🎯 칼박 신기록! ${pnm}(${t.name}) 오차 ${
     const go=mbtn('▶ 시작',()=>{go.remove();row.remove();cap.textContent='🤫 두 팀 대표가 각자 몰래 골라요 (게임판에서 고를 땐 다른 사람은 눈 감기)';[A,B].forEach(tm=>{const lab=mk('p','cap',tm.name);const r=mk('div','row2');r.dataset.teams=S.teams.indexOf(tm);[['🤝 협력','c'],['🗡️ 배신','b']].forEach(([l,v])=>r.appendChild(mbtn(l,()=>{pick[tm.name]=v;r.innerHTML='';r.appendChild(mk('div','cap',`🔒 ${tm.name} 골랐어요`));if(pick[A.name]&&pick[B.name])reveal()})));box.append(lab,r)})},'btn fill');
     go.style.cssText='width:100%;font-size:20px';row.appendChild(go)}};
   if(k==='lasthand')return{custom:box=>{const cap=mk('p','cap','제일 늦게 손 든 팀은?');const row=mk('div','row2');row.dataset.teams='host';box.append(cap,row);
-    S.teams.filter(o=>o===t||!onIsland(o)).forEach(o=>{const b=mbtn(o.name,()=>{row.remove();cap.remove();box.appendChild(mk('div','res',JURU()?`✋ ${o.name} 꼴찌! 나머지 모두 🍻 한 잔`:`✋ ${o.name} 한 잔!`));markRec(o)});b.style.borderColor=o.color;row.appendChild(b)})}};
+    S.teams.filter(o=>o===t||!isleEx(o)).forEach(o=>{const b=mbtn(o.name,()=>{row.remove();cap.remove();box.appendChild(mk('div','res',JURU()?`✋ ${o.name} 꼴찌! 나머지 모두 🍻 한 잔`:`✋ ${o.name} 한 잔!`));markRec(o)});b.style.borderColor=o.color;row.appendChild(b)})}};
   if(k==='rps')return{custom:box=>{const cap=mk('p','cap','참참참! 진 쪽은?');const row=mk('div','row2');row.dataset.teams='host';box.append(cap,row);
     [t,ctx.vs].forEach(o=>{const b=mbtn(`${o.name} 졌어요`,()=>{row.remove();cap.remove();const w=o===t?ctx.vs:t;box.appendChild(mk('div','res',JURU()?`🏆 ${w.name} 승리! 🍻 한 잔 · ${o.name} ${LOSE_STEP()}칸 뒤로`:`🏆 ${w.name} 승리! · ${o.name}${MULTI()?' 걸린 사람':'(진 사람)'} 원샷 + ${LOSE_STEP()}칸 뒤로`));duelResult(w,o)});b.style.borderColor=o.color;row.appendChild(b)})}};
   if(k==='react'&&!hasPersonalPhones([t,ctx.vs]))return makeAct('dicebattle',t,ctx);
@@ -2047,26 +2163,40 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
       const fake=Math.random()<0.35?(1000+Math.floor(Math.random()*1200)):0;
       box.dataset.react2=JSON.stringify({r:round,d,fake,t:[ix(A),ix(B)],seq:MSEQ});
       pd.forEach((b,k)=>b.disabled=hasPh(P[k]));st.textContent=`${round}판 · 🔴 기다리세요… (함정 주의!)`;st.className='react-st wait';
-      if(fake)setTimeout(()=>{if(MSEQ!==s0||phase!=='wait')return;st.textContent='🔵 파랑! 누르지 마세요!';try{sfx('tick')}catch(e){}},fake);
+      if(fake)setTimeout(()=>{if(MSEQ!==s0||phase!=='wait')return;st.textContent='🔵 파랑! 누르지 마세요!';st.className='react-st fake';try{sfx('tick');stagePop('🔵','파랑! 누르지 마!','#2b6ce0','flash',800)}catch(e){}},fake); /* 글씨는 파랑인데 배경이 빨강이던 것 */
       tm=setTimeout(()=>{if(MSEQ!==s0)return;phase='go';t0=performance.now();st.textContent='🟢 지금!';st.className='react-st go';try{sfx('go')}catch(e){}},d);
       lim=setTimeout(()=>{if(MSEQ===s0)judge()},d+5000)};
   }};
   if(k==='joint')return{custom:box=>{
     // 합동 미션: 4가지 중 하나가 랜덤으로 나와요
-    const A=t,B=ctx.vs,win=()=>{grantPass(A);grantPass(B)},lose=()=>{markRec(A);markRec(B)};
-    const res=(ok,msg)=>{const r=mk('div','res',`${msg} ${ok?'🛡️ 두 팀 모두 면제권':'두 팀 각각 걸린 사람 원샷'}`);box.appendChild(r);ok?win():lose()};
-    const VL=hasPersonalPhones([A,B])?['updown','dice','jtap','tele','hilo']:['updown','dice','tele','hilo'];const V=VL[Math.floor(Math.random()*VL.length)];
+    const A=t,B=ctx.vs,win=()=>{shardOr(A,1);shardOr(B,1)},lose=()=>{markRec(A);markRec(B)}; /* 성공해도 면제권은 안 줘요 (🧩 조각) */
+    const res=(ok,msg)=>{const r=mk('div','res',`${msg} ${ok?(JURU()?'🍻 두 팀 모두 한 잔':'🧩 두 팀 모두 방패 조각 +1'):'두 팀 각각 걸린 사람 원샷'}`);box.appendChild(r);ok?win():lose()};
+    const VL=hasPersonalPhones([A,B])?['mind2','jtap']:['mind2'];const V=VL[Math.floor(Math.random()*VL.length)]; /* 💞 합동 = 이심전심 · 👆 합동 연타 (폰 있을 때) — 운 게임은 뺐어요 */
     const head=t2=>box.appendChild(mk('div','oxq',t2));
+    if(V==='mind2'){
+      const TOP=MIND2[S.pack||'drinks']||MIND2.drinks;const used=new Set();let round=1,opts=[];const pick=new Map();
+      head(`💞 이심전심: ${A.name}·${B.name} 선수가 상의 없이 몰래 같은 걸 고르면 성공! 기회 2번`);
+      const q=mk('div','oxq');const cap=mk('p','cap');const wrap=mk('div','duel');box.append(q,cap,wrap);
+      const draw=()=>{wrap.innerHTML='';[A,B].forEach(tm=>{const col=mk('div');col.dataset.teams=String(S.teams.indexOf(tm));const lab=mk('div','cap',tm.name);lab.style.color=inkOf(tm.color);col.appendChild(lab);
+        if(pick.has(tm)){lab.textContent=`${tm.name} · 🔒 골랐어요`}else{const row=mk('div','row2');opts.forEach((o,i)=>row.appendChild(mbtn(o,()=>choose(tm,i))));col.appendChild(row)}wrap.appendChild(col)})};
+      const newQ=()=>{let k,n=0;do{k=Math.floor(Math.random()*TOP.length)}while(used.has(k)&&n++<30);used.add(k);const tp=TOP[k];
+        opts=tp[1]==='TEAMS'?S.teams.filter(o=>!lostT(o)).slice(0,4).map(o=>o.name):tp[1].slice();q.textContent=`💞 ${tp[0]}`;cap.textContent=`${round}번째 · 상의 없이 각자 몰래 골라요 (같으면 성공)`;pick.clear();draw()};
+      const choose=async(tm,i)=>{if(pick.has(tm))return;pick.set(tm,i);draw();if(pick.size<2)return;const a=pick.get(A),b=pick.get(B);await sleep(reduce?100:300);wrap.innerHTML='';
+        await flipReveal(wrap,[{label:A.name,color:A.color,face:opts[a]},{label:B.name,color:B.color,face:opts[b]}],{fx:a===b?`💞 ${opts[a]} 통했다!`:`💔 ${opts[a]} vs ${opts[b]}`,fxTeams:[A,B]});
+        if(a===b){try{stagePop('💞','이심전심!','#e83f8a','win',1800);confetti(50)}catch(e){}return res(true,`💞 ${round}번째에 통했다! (${opts[a]})`)}
+        try{stagePop('💔',`${opts[a]} vs ${opts[b]}`,'#6b7280','flash',1200)}catch(e){}
+        if(round>=2)return res(false,'💔 두 번 다 엇갈렸어요!');round++;await sleep(reduce?100:1600);newQ()};
+      newQ();return}
     if(V==='common'){head('🔗 공통점 찾기: 15초 동안 두 팀 모두의 공통점을 찾아 입력! 나머지 팀이 인정하면 성공');
       timedFound(box,15,'찾은 공통점 입력 (예: 둘 다 고양이파)','나머지 팀',(ok,rej)=>res(ok,ok?'인정!':rej?'불인정!':'시간 끝!'),S.teams.filter(o=>o!==A&&o!==B));return}
     if(V==='updown'){head(`🔢 합동 업다운: 1~40 숨은 숫자를 ${A.name}·${JGA(B.name)} 번갈아 한 번씩, 총 5번 안에 맞히기`);
       const secret=1+Math.floor(Math.random()*40);let tries=5,lo=1,hi=40,turn=0;const cap=mk('p','cap',`${A.name} 차례 · 남은 기회 5번`);const hint=mk('div','big-num','?');hint.style.fontSize='38px';
-      const grid=mk('div','numgrid');grid.dataset.teams=String(S.teams.indexOf(A));box.append(hint,cap,grid);const bs=[];
+      const grid=mk('div','numgrid');grid.dataset.teams=String(S.teams.indexOf(A));const band=mk('div','oxq',`🔢 1 ~ 40 · 남은 기회 5번`);box.append(band,hint,cap,grid);const bs=[];
       for(let n=1;n<=40;n++){const b=mk('button',null,String(n));bs.push(b);grid.appendChild(b);
-        b.onclick=()=>{tries--;turn++;if(n===secret){hint.textContent=`🎯 ${n}`;bs.forEach(x=>x.disabled=true);return res(true,'정답!')}
+        b.onclick=()=>{tries--;turn++;if(n===secret){hint.textContent=`🎯 ${n}`;band.textContent=`🎯 ${n} 정답!`;udHit(n);bs.forEach(x=>x.disabled=true);return res(true,'정답!')}
           if(n<secret){lo=n+1;udShow(hint,n,1)}else{hi=n-1;udShow(hint,n,-1)}
-          bs.forEach((x,ix)=>x.disabled=ix+1<lo||ix+1>hi);cap.textContent=`${(turn%2?B:A).name} 차례 · 남은 기회 ${tries}번`;grid.dataset.teams=String(S.teams.indexOf(turn%2?B:A));
-          if(!tries){bs.forEach(x=>x.disabled=true);res(false,`정답은 ${secret}!`)}}}
+          bs.forEach((x,ix)=>x.disabled=ix+1<lo||ix+1>hi);cap.textContent=`${(turn%2?B:A).name} 차례 · 남은 기회 ${tries}번`;grid.dataset.teams=String(S.teams.indexOf(turn%2?B:A));band.textContent=`🔢 ${lo} ~ ${hi} · 남은 기회 ${tries}번`;
+          if(!tries){bs.forEach(x=>x.disabled=true);band.textContent=`😵 정답은 ${secret}`;_ST(()=>udMiss(secret),1100);res(false,`정답은 ${secret}!`)}}}
       return}
     if(V==='jtap'){
       // 👆 합동 연타: 두 팀이 5초 동안 누른 횟수를 더해서 목표를 넘기면 성공
@@ -2127,21 +2257,26 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
     if(ok){if(JURU()){r.textContent='인정! 🍻 상으로 한 잔';markWin(t)}else{r.textContent='인정! 통과 (면제권은 어려운 미션에서만)';mDone()}}else{r.textContent=(rej?'불인정!':'시간 끝!')+' 걸린 사람 원샷';markRec(t)}},S.teams.filter(o=>o!==t))};
   if(k==='duel')return{custom:box=>{
     // ⚔️ 랜덤 결투: 연타·순발력·주사위·업다운·근접 중 하나를 앱이 뽑아요 (승패는 전부 앱이 판정)
-    const A=t,B=ctx.vs,G=hasPersonalPhones([A,B])?[['tap','👆 연타 결투'],['react','⚡ 순발력 결투'],['dice','🎲 주사위 결투'],['updown','🔢 업다운 결투'],['near','🎯 근접 결투']]:[['dice','🎲 주사위 결투'],['updown','🔢 업다운 결투'],['near','🎯 근접 결투']],gi=Math.floor(Math.random()*G.length);
+    const NEWV=[['bj','🃏 블랙잭 21'],['pour','🍺 술잔 채우기'],['math','🧮 암산 스피드'],['pairs','🎴 짝 맞추기']];
+    const A=t,B=ctx.vs,G=(hasPersonalPhones([A,B])?[['tap','👆 연타 결투'],['react','⚡ 순발력 결투'],['dice','🎲 주사위 결투'],['updown','🔢 업다운 결투'],['near','🎯 근접 결투']]:[['dice','🎲 주사위 결투'],['updown','🔢 업다운 결투'],['near','🎯 근접 결투']]).concat(NEWV);
+    /* 🔁 방금 나온 게임(업다운 등)은 피해서 골라요 — 업다운 뒤에 또 업다운이 자주 나오던 것 */
+    const recent=new Set([...(S._duelHist||[]).slice(-2),...(S._gHist||[]).slice(-2)]);const G2=G.filter(g=>!recent.has(g[0]));const GG=G2.length?G2:G;const gi=G.indexOf(GG[Math.floor(Math.random()*GG.length)]);
+    S._duelHist=(S._duelHist||[]).concat(G[gi][0]).slice(-4);S._gHist=(S._gHist||[]).concat(G[gi][0]).slice(-10);
     const slot=mk('div','duelslot','❔');const cap=mk('p','cap',`${A.name} vs ${B.name} · 어떤 결투가 나올까?`);box.append(slot,cap);renderPersonalBetBox(box,A,B);const s0=MSEQ;
     (async()=>{for(let i=0;i<(reduce?1:15);i++){slot.textContent=G[i%G.length][1];try{sfx('tick')}catch(e){}await sleep(55+i*14)}if(MSEQ!==s0)return;
       slot.textContent=G[gi][1];slot.classList.add('on');try{sfx('go')}catch(e){}
       const W=w=>JURU()?`🏆 ${w.name} 승리! 🍻 한 잔`:`🏆 ${w.name} 승리!`,L=l=>JURU()?`😵 ${l.name} 패배 + ${LOSE_STEP()}칸 뒤로`:`${l.name} 걸린 사람 원샷 + ${LOSE_STEP()}칸 뒤로`;
+      if(VS_NEW[G[gi][0]]){VS_NEW[G[gi][0]](box,A,B,(w,l,why)=>{const r=mk('div','res',`${why?why+'\n':''}${W(w)} · ${L(l)}`);r.style.whiteSpace='pre-line';box.appendChild(r);duelResult(w,l)},cap);return}
       if(G[gi][0]==='updown'){
         // 🔢 업다운 결투: 1~50 숨은 숫자를 두 팀이 번갈아 하나씩. 먼저 맞히는 팀이 승리
         const secret=1+Math.floor(Math.random()*50);let lo=1,hi=50,turn=Math.random()<.5?0:1;const P=[A,B];
         cap.textContent='1~50 숨은 숫자! 번갈아 하나씩 골라요. UP/DOWN 힌트를 보고 먼저 맞히는 팀이 이겨요';
-        const hint=mk('div','big-num','?');hint.style.fontSize='38px';const who=mk('p','cap','');const grid=mk('div','numgrid');const rr=mk('div','res');box.append(hint,who,grid,rr);const bs=[];
+        const hint=mk('div','big-num','?');hint.style.fontSize='38px';const who=mk('p','cap','');const grid=mk('div','numgrid');const rr=mk('div','res');const band=mk('div','oxq','🔢 1 ~ 50');box.append(band,hint,who,grid,rr);const bs=[];
         const setTurn=()=>{const tm=P[turn];who.textContent=`👉 ${tm.name} 차례`;who.style.color=inkOf(tm.color);grid.dataset.teams=String(S.teams.indexOf(tm))};
         for(let n=1;n<=50;n++){const b=mk('button',null,String(n));bs.push(b);grid.appendChild(b);
-          b.onclick=()=>{const tm=P[turn];if(n===secret){hint.textContent=`🎯 ${n}`;bs.forEach(x=>x.disabled=true);who.textContent='';const l=tm===A?B:A;rr.textContent=`${W(tm)} · ${L(l)}`;return duelResult(tm,l)}
+          b.onclick=()=>{const tm=P[turn];if(n===secret){hint.textContent=`🎯 ${n}`;band.textContent=`🎯 ${tm.name} ${n} 정답!`;udHit(n);bs.forEach(x=>x.disabled=true);who.textContent='';const l=tm===A?B:A;rr.textContent=`${W(tm)} · ${L(l)}`;return duelResult(tm,l)}
             if(n<secret){lo=n+1;udShow(hint,n,1)}else{hi=n-1;udShow(hint,n,-1)}
-            bs.forEach((x,ix)=>x.disabled=ix+1<lo||ix+1>hi);turn=1-turn;setTurn()}}
+            bs.forEach((x,ix)=>x.disabled=ix+1<lo||ix+1>hi);band.textContent=`🔢 ${lo} ~ ${hi}`;turn=1-turn;setTurn()}}
         setTurn();return}
       if(G[gi][0]==='near'){
         // 🎯 근접 결투: 앱이 1~100 숨은 숫자를 정하면, 두 팀이 각자 폰에 몰래 숫자 하나. 더 가까운 팀이 승리 (같으면 다시)
@@ -2186,7 +2321,7 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
         done=true;const w=a>b?A:B,l=w===A?B:A;rr.textContent=`${A.name} ${a} : ${b} ${B.name} → ${W(w)} · ${L(l)}`;duelResult(w,l)}})()}};
   if(k==='nearall')return{custom:box=>{
     // 🎯 근접 서바이벌 = 위스키 숫자 퀴즈: 앱이 정답이 정해진 숫자 문제를 내요. 정답에서 가장 먼 팀이 걸려요 (앱이 판정)
-    const pool=S.teams.filter(o=>o===t||(!onIsland(o)&&!lostT(o)&&!o.fin));const Q=TP().numq[Math.floor(Math.random()*TP().numq.length)];const ans=new Map();let judged=false;const s0=MSEQ;
+    const pool=S.teams.filter(o=>o===t||(!isleEx(o)&&!lostT(o)&&!o.fin));const Q=TP().numq[Math.floor(Math.random()*TP().numq.length)];const ans=new Map();let judged=false;const s0=MSEQ;
     const cap=mk('p','cap',`🥃 ${Q.q}`);cap.style.cssText='font-size:1.15em;font-weight:800';const sub0=mk('p','cap',`팀 폰에 몰래 숫자 하나 (${Q.lo}~${Q.hi}, 25초) · 정답에서 가장 먼 팀이 걸려요`);
     const cd=mk('div','cd','25');const area=mk('div');const rr=mk('div','res');rr.style.whiteSpace='pre-line';box.append(cap,sub0,cd,area,rr);
     const rows=pool.map(tm=>{const lab=mk('p','cap',tm.name);lab.style.color=inkOf(tm.color);const wrap=mk('div');wrap.dataset.teams=String(S.teams.indexOf(tm));
@@ -2208,7 +2343,7 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
   }};
   if(k==='diceall')return{custom:box=>{
     // 🎲 주사위 서바이벌: 모든 팀이 자기 폰으로 굴리고, 가장 낮은 팀이 걸려요 (꼴찌 동점이면 그 팀들끼리 다시)
-    let pool=S.teams.filter(o=>o===t||(!onIsland(o)&&!lostT(o)&&!o.fin));const cap=mk('p','cap','팀마다 자기 주사위를 굴려요! 가장 낮은 팀이 걸려요');const wrap=mk('div','duel diceall');const rr=mk('div','res');const pm=pickPlayers(pool);box.append(cap);if(pm)box.appendChild(playerChips(pm));box.append(wrap,rr);
+    let pool=S.teams.filter(o=>o===t||(!isleEx(o)&&!lostT(o)&&!o.fin));const cap=mk('p','cap','팀마다 자기 주사위를 굴려요! 가장 낮은 팀이 걸려요');const wrap=mk('div','duel diceall');const rr=mk('div','res');const pm=pickPlayers(pool);box.append(cap);if(pm)box.appendChild(playerChips(pm));box.append(wrap,rr);
     const build=()=>{wrap.innerHTML='';const rolls=new Map();
       pool.forEach(tm=>{const col=mk('div');const die=mk('div','die3');buildDie(die);setDie(die,1);const lab=mk('div','cap',tm.name);lab.style.color=inkOf(tm.color);
         const bt=mbtn(pool.length>3?'🎲 굴리기':`🎲 ${tm.name}`,async()=>{bt.disabled=true;seeIt(wrap);const n=r6();setDie(die,n,true);await sleep(reduce?100:1150);rolls.set(tm,n);lab.textContent=`${tm.name} · ${n}`;
@@ -2246,20 +2381,20 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
         duelResult(w,l)}}}};
   if(k==='nbomb')return{custom:box=>{
     // 💣 숫자 폭탄: 팀마다 돌아가며 자기 폰으로 숫자 하나씩. 폭탄을 고른 팀이 한 잔 (앱이 판정)
-    const ord=(()=>{const a=S.teams.filter(o=>o===t||(!onIsland(o)&&!lostT(o)&&!o.fin));const idx=a.indexOf(t);const k0=idx>=0?idx:0;return a.slice(k0).concat(a.slice(0,k0))})();
+    const ord=(()=>{const a=S.teams.filter(o=>o===t||(!isleEx(o)&&!lostT(o)&&!o.fin));const idx=a.indexOf(t);const k0=idx>=0?idx:0;return a.slice(k0).concat(a.slice(0,k0))})();
     const N=Math.min(20,Math.max(8,ord.length*4)),bomb=1+Math.floor(Math.random()*N);let turn=0,over=false; // 팀 수 × 4칸 (2팀 8 · 3팀 12 · 5팀 20)
     const cap=mk('p','cap');const grid=mk('div','numgrid bombgrid');const rr=mk('div','res');const pm=pickPlayers(ord);if(pm)box.appendChild(playerChips(pm));box.append(cap,grid,rr);
     const setTurn=()=>{const tm=ord[turn%ord.length];grid.dataset.teams=String(S.teams.indexOf(tm));cap.textContent=`💣 ${tm.name} 차례 · 숫자 하나 골라요 (남은 ${grid.querySelectorAll('button:not([disabled])').length}개)`;cap.style.color=inkOf(tm.color)};
     for(let n=1;n<=N;n++){const b=mk('button',null,String(n));grid.appendChild(b);b.onclick=()=>{if(over||b.disabled)return;const tm=ord[turn%ord.length];
-      if(n===bomb){over=true;b.textContent='💣';b.classList.add('boom');grid.querySelectorAll('button').forEach(x=>x.disabled=true);cap.textContent=`💥 펑! ${tm.name}`;
+      if(n===bomb){over=true;b.textContent='💣';b.classList.add('boom');grid.querySelectorAll('button').forEach(x=>x.disabled=true);cap.textContent=`💥 펑! ${tm.name}`;try{boomFx();stagePop('💥',`펑! ${tm.name} 폭탄!`,'#d62828','boom',1700)}catch(e){} /* 📺 게임판에도 크게 */
         rr.textContent=JURU()?`💥 ${tm.name} 폭탄! 아쉽지만 통과`:`💥 ${tm.name} 폭탄! ${pm&&pm[S.teams.indexOf(tm)]?pm[S.teams.indexOf(tm)]+' ':'걸린 사람 '}${amt('원샷')}`;JURU()?mDone():markRec(tm);return}
-      b.disabled=true;b.textContent='✅';sfx('tick');turn++;setTurn();
+      b.disabled=true;b.textContent='✅';sfx('tick');try{stagePop('✅',`${tm.name} ${n}번 안전!`,tm.color,'flash',900)}catch(e){}turn++;setTurn();
       const left=grid.querySelectorAll('button:not([disabled])').length;if(left<=4)grid.classList.add('tense')}}
     setTurn()}};
   if(k==='tap'&&!hasPersonalPhones())return makeAct('updown',t,ctx);
   if(k==='tap')return{custom:box=>{
     // 👆 연타 레이스: 5초 동안 각자 폰 버튼 연타 → 팀별 합계가 게임판에서 경주. 꼴찌 팀 원샷
-    const pool=S.teams.filter(o=>o===t||(!onIsland(o)&&!lostT(o)&&!o.fin));const cnt=new Map(pool.map(o=>[o,0]));let open=false,done=false;
+    const pool=S.teams.filter(o=>o===t||(!isleEx(o)&&!lostT(o)&&!o.fin));const cnt=new Map(pool.map(o=>[o,0]));let open=false,done=false;
     // 🎯 팀마다 연타할 사람을 앱이 돌아가며 골라요 (팀 폰은 한 대라서, 매번 팀장만 하지 않게)
     const pm=pickPlayers(pool);if(pm)box.appendChild(playerChips(pm));
     const lanes=mk('div','taplanes');const bars=new Map();
@@ -2279,9 +2414,20 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
       const lnm=o=>pm&&pm[S.teams.indexOf(o)]?`${o.name} ${pm[S.teams.indexOf(o)]}`:`${o.name} 걸린 사람`;
       rr.textContent=`🏆 ${win.map(o=>o.name).join('·')} 승리! · `+(JURU()?`🐢 ${losers.map(o=>o.name).join('·')} 꼴찌 · 나머지 모두 🍻 한 잔`:`🐢 ${losers.map(o=>o.name).join('·')} 꼴찌 → ${losers.map(lnm).join('·')} ${amt('원샷')}`);
       if(losers.length===pool.length&&pool.length>1){mDone();rr.textContent=mxv===0?'🤷 아무도 안 눌렀어요! 이번엔 넘어가요':'🤝 모두 동점! 이번엔 아무도 안 마셔요'}else losers.forEach(o=>markRec(o))}}};
+  if(k==='underdog')return{custom:box=>{
+    // 🤗 꼴찌 응원: 제일 많이 마신 팀에 🧩 조각 +1 → 꼴찌를 뺀 팀 중 룰렛 당첨 팀이 응원주 한 잔
+    const al=S.teams.filter(o=>!lostT(o)&&!isleEx(o)).sort((a,b)=>(b.drinks||0)-(a.drinks||0)||(a.laps*24+a.pos)-(b.laps*24+b.pos));const u=al[0]||t;
+    addShard(u,1);spotTeams([S.teams.indexOf(u)]);try{stagePop('🤗',`${u.name} 힘내라! 🧩 +1`,u.color,'win',1600)}catch(e){}
+    const pool=al.filter(o=>o!==u);const cap=mk('div','oxq',`🤗 꼴찌 ${u.name} 응원! 🧩 방패 조각 +1`);box.appendChild(cap);
+    if(!pool.length){box.appendChild(mk('div','res','룰렛을 돌릴 다른 팀이 없어요 · 응원만!'));mDone();return}
+    const W=makeWheel(pool);const go=mbtn('🎡 응원주 룰렛 돌리기',null,'btn fill');go.dataset.teams=String(S.teams.indexOf(t));go.style.cssText='width:100%;font-size:20px';const rr=mk('div','res');rr.style.minHeight='2.4em';
+    box.append(mk('p','cap',`${JUL(u.name)} 뺀 팀 중 한 팀이 응원주 한 잔!`),W.wrap,go,rr);
+    go.onclick=async()=>{go.onclick=null;go.classList.add('busy');go.textContent='🎡 돌아가는 중…';const w=Math.floor(Math.random()*pool.length),tm=pool[w];const s0=MSEQ;
+      await W.spin(w,reduce?400:4600);if(MSEQ!==s0)return;go.textContent=`🎡 ${tm.name} 당첨!`;go.disabled=true;
+      rr.textContent=`🍻 ${tm.name} 응원주 ${amt('원샷')}!`;markRec(tm);spotTeams([S.teams.indexOf(tm)]);pushFx('reveal',`🎡 ${tm.name} 응원주!`,tm.color,[tm])}}};
   if(k==='roulette')return{custom:box=>{
     // 🎡 진짜 돌림판: 팀 색으로 나눈 원판이 돌다가 째깍째깍 느려지며 멈춰요
-    let pool=S.teams.filter(o=>!onIsland(o)&&!lostT(o));if(!pool.length)pool=S.teams.filter(o=>!onIsland(o));if(!pool.length)pool=S.teams.slice();
+    let pool=S.teams.filter(o=>!isleEx(o)&&!lostT(o));if(!pool.length)pool=S.teams.filter(o=>!isleEx(o));if(!pool.length)pool=S.teams.slice();
     const W=makeWheel(pool);
     const go=mbtn('🎡 룰렛 돌리기',null,'btn fill');go.dataset.teams=String(S.teams.indexOf(t));go.style.cssText='width:100%;font-size:20px';const rr=mk('div','res');rr.style.minHeight='2.4em';
     box.append(W.wrap,go,rr);
@@ -2298,7 +2444,7 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
   if(k==='win')return{label:'✅ 성공! 통과하기',run:b=>{mDone();b.disabled=true;b.textContent='✅ 통과'}};
   if(k==='ox')return{custom:box=>{
     // OX 퀴즈: 한 문제를 모든 팀이 각자 풀어요. 틀리면 한 잔 (많이 마시기은 맞힌 팀이 한 잔)
-    const OXSEC=10,ROUNDS=1;let alive=S.teams.filter(o=>o===t||(!onIsland(o)&&!o.fin&&!lostT(o)));let round=0;const used=new Set();
+    const OXSEC=10,ROUNDS=1;let alive=S.teams.filter(o=>o===t||(!isleEx(o)&&!o.fin&&!lostT(o)));let round=0;const used=new Set();
     const board=mk('div','res');board.style.whiteSpace='pre-line';const log=[];
     const go=mbtn('❓ 문제 공개',null,'btn fill');go.dataset.teams='host';go.style.cssText='width:100%;font-size:20px';box.append(go,board);
     const pickQ=()=>{const oxList=TP().ox;let q;do{q=oxList[Math.floor(Math.random()*oxList.length)]}while(used.has(q)&&used.size<oxList.length);used.add(q);return q};
@@ -2383,7 +2529,8 @@ function seg(id,opts,val,set){
 }
 function setSub(){const e=$('subT');if(e)e.textContent=(SOLO()?'개인전 · ':'팀전 · ')+(JURU()?'🍻 많이 마시기 · 오늘의 술왕은 누구?':'적게 마신 '+(SOLO()?'사람이':'팀이')+' 이긴다')}
 // 한도에 닿은(탈락) 팀: 👻 유령으로 계속(장난 카드) 또는 ⏸️ 멈춤(차례 건너뜀)
-function drawDoseSeg(){const h=$('hitOpt');if(h){h.hidden=SOLO()||JURU();if(!h.hidden)seg('hitSeg',[['one','랜덤 한 명 (추천)'],['half','랜덤 절반'],['all','팀 전원']],S.hit||'one',v=>{S.hit=v;save()})}
+function drawDoseSeg(){seg('mixSeg',[[1,'멈출 때마다 바뀜 (추천)'],[0,'고정']],S.mixOn===false?0:1,v=>{S.mixOn=!!v;save()});{const po=$('passOpt');if(po){po.hidden=SOLO()||JURU();if(!po.hidden)seg('passSeg',[['team','팀 공동 (추천)'],['person','개인']],S.passOwn||'team',v=>{S.passOwn=v;save()})}} /* 🛡️ 면제권을 팀이 같이 쓸지, 미션한 사람이 가질지 */
+  const h=$('hitOpt');if(h){h.hidden=SOLO()||JURU();if(!h.hidden)seg('hitSeg',[['one','랜덤 한 명 (추천)'],['half','랜덤 절반'],['all','팀 전원']],S.hit||'one',v=>{S.hit=v;save()})}
   const o=$('doseOpt');if(!o)return;o.hidden=(SOLO()&&JURU())||(!SOLO()&&!JURU());o.querySelector('span').textContent=JURU()?'마시는 양':'주량 세팅';
   seg('doseSeg',[[2,'인당 2잔'],[3,'인당 3잔'],[4.5,'인당 4~5잔 추천']],DOSE(),v=>{S.dose=v;save()})}
 function drawLostSeg(){const o=$('lostOpt');if(!o)return;o.hidden=JURU();if(JURU())return;o.querySelector('span').textContent=SOLO()?'탈락(상한) 시':'유령 전환 시 (전원 쉬기·상한)';
@@ -2446,7 +2593,7 @@ function clearUndo(){undoSnap=null;try{_CT(undoT)}catch(e){}const b=$('undoBtn')
 function startGame(){
   clearUndo();leadPrev=null;window.__bets={};window.__spot=null;window.__drinkP=null;window.__fx=null;
   S.teams.forEach(t=>{const f=S.facOn!==false?getFaction(t.fac):null;t.pos=0;t.laps=0;t.skip=0;t.mi=0;t.drinks=0;t.pass=0;t.shards=f&&(f.id==='nonalc')?2:0;t.oakStack=0;t.smoked=0;t.curseStep=0;t.peatArmor=false;t.fin=false;t.streak=0;t.dw=0;t.best=0;t.back=0;t.rot=0;t.gl=0;t.isle=false;t.isleTry=false;t.isleTurns=0;t.offHits=0;t.capAt=0;t.viaTaxi=false;t.qz=0;t.pd={};t.pstats={};t.cnt=t.members.map(()=>0)});
-  S.gid=Date.now().toString(36);S.moves=[];S.dash=[];S.endRound=false;S.roundOver=false;S.pend=null;S._gHist=[];S.lastGhostTgt=null;
+  S.gid=Date.now().toString(36);S.cellMix={};S._landed=[];S.moves=[];S.dash=[];S.endRound=false;S.roundOver=false;S.pend=null;S._gHist=[];S.lastGhostTgt=null;
   S.final=false;S.turnNo=0;S.rnd=0;S.toastDue=false;S.toasts=0;S.deckG=null;S.deckJ=null;document.body.classList.remove('final');
   S.react={};S.mcLeft=3;S.cur=0;S.winner=-1;S.goal=S.goal||3;S.cap=S.cap==null?(JURU()?12:0):S.cap;S.level=S.level||1;S.rule='split';S.phase='play';
   S.boost=false;S.dash=[];
@@ -2535,7 +2682,14 @@ function fitLabels(){try{document.querySelectorAll('#board .cell .sign').forEach
   const cell=sg.closest('.cell'),bf=getComputedStyle(sg,'::before'),bw=bf.content&&bf.content!=='none'&&bf.content!=='normal'?parseFloat(bf.fontSize)*1.35+3:0;
   const room=sg.clientWidth;
   const avail=(col?room:room-ew-bw)-4;if(avail<=0)return;let fs=parseFloat(getComputedStyle(t).fontSize),n=0;
-  while(t.offsetWidth>avail&&fs>6&&n++<40){fs-=.5;t.style.setProperty('font-size',fs+'px','important')}})}catch(e){}}
+  while(t.offsetWidth>avail&&fs>6&&n++<40){fs-=.5;t.style.setProperty('font-size',fs+'px','important')}});
+  /* 🧭 모서리 칸 바로 옆 이름표: 모서리 타일 쪽으로 뻗어 가려지면 반대쪽으로 살짝 밀어요 (이름표는 판 대각선 방향이라 (dx−dy)로 방향을 봐요) */
+  const cs=[...document.querySelectorAll('#board .cell')];const ctr=c=>[c.offsetLeft+c.offsetWidth/2,c.offsetTop+c.offsetHeight/2];
+  cs.forEach((c,i)=>{const sg=c.querySelector('.sign');if(!sg||c.classList.contains('corner'))return;sg.style.removeProperty('--shift');
+    const nb=[cs[(i+1)%cs.length],cs[(i-1+cs.length)%cs.length]].find(o=>o&&o.classList.contains('corner'));if(!nb)return;
+    const [x,y]=ctr(c),[cx,cy]=ctr(nb),pr=((cx-x)-(cy-y))/Math.SQRT2,sh=Math.min(c.offsetWidth,c.offsetHeight);
+    if(pr<sh*.6)return; /* 화면 오른쪽(이름표가 뻗는 쪽)에 모서리가 있을 때만 — 왼쪽 모서리는 실제로 안 가려요 */const t=sg.querySelector('.t'),w=(t?t.offsetWidth:0)+((sg.querySelector('.e')||{}).offsetWidth||0);
+    const d=Math.max(0,Math.min(w*.5,w/2+8-(Math.abs(pr)-sh*1.05)));if(d>1)sg.style.setProperty('--shift',(pr>0?-d:d).toFixed(1)+'px')})}catch(e){}}
 addEventListener('resize',()=>requestAnimationFrame(fitLabels));try{document.fonts&&document.fonts.ready.then(()=>fitLabels())}catch(e){}
 function fitStage(){
   const st=document.querySelector('.stage3d'),bd=$('board');if(!st||!bd||!st.clientWidth)return;
@@ -2577,15 +2731,13 @@ function renderBoard(){{const bw=$('board').offsetWidth;if(bw&&window.__fitW!==b
   $('turn').querySelector('b').textContent=t.name;$('turn').classList.toggle('long',t.name.length>6); // 긴 팀 이름은 글씨를 줄여 '차/례'로 안 쪼개지게
   $('turn').style.background=t.color;$('turn').style.color=onColor(t.color);
   $('rep').textContent=!SOLO()&&t.members.length?'미션 선수는 앱이 골라요':'';
-  {const bb=$('boostBtn'),ib=$('isleBtn'),T=S.teams[S.cur];const can=S.phase==='play'&&T&&!busy&&!JURU()&&!lostT(T); /* 🌵 데킬라 파벌만 자진 1잔 부스트 · 🏝️ 무인도 차례엔 1잔 내고 탈출 */
-   if(bb){bb.hidden=!(can&&S.facOn!==false&&T.fac==='tequila'&&!T.isleTry);bb.disabled=!!S.boost;bb.textContent=S.boost?'🌵 슬래머 장전 완료! (이번 주사위 +2칸)':'🌵 데킬라 슬래머 (한 잔 마시고 이동 +2칸)'}
-   if(ib)ib.hidden=!(can&&T.isleTry&&T.isle)}
+  updTurnBtns();
   $('log').textContent=soloText(S.log||'');
   const ch=$('chips');ch.innerHTML='';ch.classList.toggle('many',S.teams.length>=5);ch.classList.toggle('crowd',S.teams.length>=7);ch.style.setProperty('--n',String(S.teams.length));
   S.teams.forEach((q,i)=>{
     const d=document.createElement('div');const qf=fireLv(q);d.className='tcard'+(spot.includes(i)?' spot':'')+(i===S.cur?' cur':'')+(lostT(q)?' lost':'')+(qf?' fire f'+qf:'')+(q.smoked>0?' smoked':'');d.style.setProperty('--c',q.color);
     const pass=q.pass||0;
-    d.innerHTML=`<div class="tn"></div><div class="ts"><span>🏁 ${q.laps}/${S.goal}바퀴</span><span>${JURU()?'🍻 '+(q.drinks||0)+'잔'+(S.cap?'/'+S.cap:'')+(qf?' <b class="flames">'+'🔥'.repeat(qf)+'</b>':''):allRest(q)?'👻 유령 (전원 쉬기)':(S.cap>0&&(q.drinks||0)>=CAP())?'👻 유령 (상한)':'🥃 한 잔 '+(q.drinks||0)+(S.cap?'/'+S.cap:'')}</span>${JURU()?'':`<span class="pass${pass?' has':''}">🛡️ ${pass}${q.shards?` (+🧩${q.shards}/4)`:''}</span>`}${isBounty(q)?'<span class="streak" style="background:#d62828">🚨현상수배</span>':''}${(q.streak||0)>=2?`<span class="streak">${JURU()?'⚡':'🔥'}${q.streak}연승</span>`:''}</div>${onIsland(q)?'<div class="tskip">🏝️ 무인도 · 미션 면제'+(q.skip?' · 한 번 쉬기':'')+'</div>':''}<div class="tmem"></div><button class="minus" aria-label="원샷 기록 하나 빼기">−</button>`;
+    d.innerHTML=`<div class="tn"></div><div class="ts"><span>🏁 ${q.laps}/${S.goal}바퀴</span><span>${JURU()?'🍻 '+(q.drinks||0)+'잔'+(S.cap?'/'+S.cap:'')+(qf?' <b class="flames">'+'🔥'.repeat(qf)+'</b>':''):allRest(q)?'👻 유령 (전원 쉬기)':(S.cap>0&&(q.drinks||0)>=CAP())?'👻 유령 (상한)':'🥃 한 잔 '+(q.drinks||0)+(S.cap?'/'+S.cap:'')}</span>${JURU()?'':`<span class="pass${pass?' has':''}">🛡️ ${pass}${q.shards?` (+🧩${q.shards}/4)`:''}</span>`}${isBounty(q)?'<span class="streak" style="background:#d62828">🚨현상수배</span>':''}${(q.streak||0)>=2?`<span class="streak">${JURU()?'⚡':'🔥'}${q.streak}연승</span>`:''}</div>${onIsland(q)?'<div class="tskip">🏝️ 무인도 · 더블이면 탈출 (실패하면 1잔 · 최대 2턴)</div>':''}<div class="tmem"></div><button class="minus" aria-label="원샷 기록 하나 빼기">−</button>`;
     {const f=getFaction(q.fac);const tn=d.querySelector('.tn');tn.textContent=(f?f.e+' ':'')+q.name;tn.title=f?`${f.name} (${f.nick})`:q.name;if(f){const fb=document.createElement('div');fb.className='fac-badge';let stTxt='';if(S.facOn!==false){if(f.id==='single')stTxt=` [숙성 ${q.oakStack||0}/3]`;if(f.id==='peat'&&q.peatArmor)stTxt=' [🔥연승방어 ON]';if(f.id==='beer'&&(q.drinks||0)>0)stTxt=` [🍺통풍 +${Math.min(4,q.drinks)}칸]`;}if(q.curseStep)stTxt+=` [🌿저주 ${q.curseStep}칸]`;fb.textContent=`🏷️ ${f.nick}`+(S.facOn!==false?` · ${f.passive}${stTxt}`:stTxt);tn.after(fb)}}
     // 👥 팀원 + 각자 몇 번 마셨는지 (게임판에서 누가 어느 팀인지 보이게)
     {const mm=d.querySelector('.tmem');const pd=q.pd||{};if(q.members&&q.members.length){mm.textContent='👥 '+q.members.map(n=>{const mp=(q.mpass&&q.mpass[n])||0,ms=(q.mshards&&q.mshards[n])||0;const tag=(mp?`🛡️${mp}`:'')+(ms?`🧩${ms}`:'');return (q.out&&q.out[n]?'😴':'')+(pd[n]?`${n} ${JURU()?'🍻':'🥃'}${pd[n]}`:n)+(tag?`(${tag})`:'')}).join(' · ')}else mm.remove()}
@@ -2615,10 +2767,10 @@ function drawRec(){
     const st=recSel.st[i]||0;
     const opts=[[0,'패스~'],[1,JURU()?'🍻 마심':'🥃 마심']];
     if(!JURU()&&passAll(tm)>=1)opts.push([2,'🛡️ 면제권']);
-    if(!JURU()&&passAll(tm)>=2&&S.teams.some((o,j)=>j!==i&&!onIsland(o)&&!lostT(o)))opts.push([3,'🔁 반사']);
+    if(!JURU()&&passAll(tm)>=2&&S.teams.some((o,j)=>j!==i&&!isleEx(o)&&!lostT(o)))opts.push([3,'🔁 반사']);
     opts.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.v=v;b.dataset.team=i;b.dataset.rid=`r${MSEQ}_${i}_${v}`;b.setAttribute('aria-pressed',String(st===v)); /* 📱 다시 그려도 같은 번호 → 그 순간 폰에서 누른 것도 안 사라져요 */
       b.onclick=()=>{if(!recSel)return;recSel.st[i]=v;
-        if(v===3&&recSel.tg[i]==null){const c=S.teams.findIndex((o,j)=>j!==i&&!onIsland(o)&&!lostT(o));recSel.tg[i]=c>=0?c:null}
+        if(v===3&&recSel.tg[i]==null){const c=S.teams.findIndex((o,j)=>j!==i&&!isleEx(o)&&!lostT(o));recSel.tg[i]=c>=0?c:null}
         mDone();drawRec()};row.appendChild(b)});
     const pw0=recSel.who&&recSel.who[i],pw=pw0&&!(tm.out&&tm.out[pw0])?pw0:null;if(!JURU()){const w0=pw||rotWho(tm);if(w0)row.dataset.who=w0}const who=!JURU()&&st===1?(pw||rotWho(tm)):null;if(who){const w=document.createElement('span');w.className='rw';w.textContent=`→ ${who}${!pw&&rotK(tm)>1?' 각자 한 잔':''}`;row.appendChild(w)}
     bb.appendChild(row);
@@ -2627,7 +2779,7 @@ function drawRec(){
   Object.keys(recSel.st).map(Number).filter(i=>recSel.st[i]===3).forEach(i=>{
     const row=document.createElement('div');row.className='tgt';
     const lab=document.createElement('span');lab.textContent=`${S.teams[i].name} 한 잔 떠넘길 팀:`;row.appendChild(lab);
-    S.teams.forEach((tm,j)=>{if(j===i||onIsland(tm)||lostT(tm))return;const b=document.createElement('button');b.style.setProperty('--c',tm.color);b.style.setProperty('--on',onColor(tm.color));
+    S.teams.forEach((tm,j)=>{if(j===i||isleEx(tm)||lostT(tm))return;const b=document.createElement('button');b.style.setProperty('--c',tm.color);b.style.setProperty('--on',onColor(tm.color));
       b.textContent=tm.name;b.dataset.team=i;b.dataset.v=3;b.dataset.rid=`t${MSEQ}_${i}_${j}`;b.setAttribute('aria-pressed',String(recSel.tg[i]===j));
       b.onclick=()=>{recSel.tg[i]=j;drawRec()};row.appendChild(b)});
     tr.appendChild(row);
@@ -2639,7 +2791,7 @@ function drawRec(){
       const row=document.createElement('div');row.className='re';row.dataset.from=String(fr);
       const lab=document.createElement('span');lab.textContent=`🔁 ${S.teams[fr].name}의 반사 → ${S.teams[jj].name}! 되받아칠까요? (면제권 2개)`;row.appendChild(lab);
       const no=document.createElement('button');no.textContent='🥃 그냥 마시기';no.dataset.team=jj;no.dataset.rid=`e${MSEQ}_${jj}_n`;no.setAttribute('aria-pressed',String(recSel.re[jj]==null));no.onclick=()=>{delete recSel.re[jj];drawRec()};row.appendChild(no);
-      S.teams.forEach((tm,k)=>{if(k===jj||onIsland(tm)||lostT(tm))return;const b=document.createElement('button');b.style.setProperty('--c',tm.color);b.style.setProperty('--on',onColor(tm.color));
+      S.teams.forEach((tm,k)=>{if(k===jj||isleEx(tm)||lostT(tm))return;const b=document.createElement('button');b.style.setProperty('--c',tm.color);b.style.setProperty('--on',onColor(tm.color));
         b.textContent=`🔁 ${tm.name}`;b.dataset.team=jj;b.dataset.rid=`e${MSEQ}_${jj}_${k}`;b.setAttribute('aria-pressed',String(recSel.re[jj]===k));b.onclick=()=>{recSel.re[jj]=k;drawRec()};row.appendChild(b)});
       tr.appendChild(row);if(recSel.re[jj]==null)break;from=jj;j=recSel.re[jj]}
   });
@@ -2652,8 +2804,8 @@ function commitRec(){
   // 🛡️ 면제권이 모자라거나 반사할 팀이 없으면 그냥 마시는 걸로 (아무도 안 마시고 지나가던 문제) — 개인 면제권을 옮기기 전에 확인
   if(recSel&&!JURU())S.teams.forEach((tm,i)=>{const st=recSel.st[i];
     if(st===2&&passAll(tm)<1)recSel.st[i]=1;
-    if(st===3){const j=recSel.tg[i];if(passAll(tm)<2||j==null||!S.teams[j]||j===i||onIsland(S.teams[j]))recSel.st[i]=1}});
-  if(recSel&&!JURU())S.teams.forEach((tm,i)=>{const st=recSel.st[i];if(st===2||st===3)takeMemPass(tm,st===2?1:2,recSel.payer&&recSel.payer[i])});
+    if(st===3){const j=recSel.tg[i];if(passAll(tm)<2||j==null||!S.teams[j]||j===i||isleEx(S.teams[j]))recSel.st[i]=1}});
+  if(recSel&&!JURU())S.teams.forEach((tm,i)=>{const st=recSel.st[i];if(st===2||st===3)takeMemPass(tm,st===2?1:2,(recSel.payer&&recSel.payer[i])||(recSel.who&&recSel.who[i]))});
   const passNeed=i=>{const v=recSel.st[i];return v===2?1:v===3?2:0}; // 이 팀이 자기 몫으로 쓸 면제권 (되받아치기에 같은 면제권을 또 쓰지 않게)
   // 기록 결과를 한 줄로 모아 알려요 (폰에도 그대로 떠요: 누가 마시는지 화면만 보고 알 수 있게)
   const msgs=[];
@@ -2666,11 +2818,11 @@ function commitRec(){
   const W=recSel.who||{};const fxs=[],dfx=[],dTi=[];const slots=[];const reflNotes=[]; // 🎰 앱이 랜덤으로 뽑은 이름은 마실 시간 창에서 슬롯처럼 돌다 멈춰요
   const noteSlot=(tm,nm,fixed)=>{if(!fixed&&nm&&nm.length&&!SOLO()&&ACT(tm).length>nm.length)slots.push({tm,names:nm})};
   const isGroupMission = ['roulette','timebomb','minority','diceall','tap','nbomb'].includes(window.__lastMissionKind||'');
-  const cocktailAlive = !JURU() && S.facOn!==false && S.teams.some((o,idx)=>o.fac==='cocktail'&&!lostT(o)&&!onIsland(o)&&(recSel.st[idx]||0)===0);
+  const cocktailAlive = !JURU() && S.facOn!==false && S.teams.some((o,idx)=>o.fac==='cocktail'&&!lostT(o)&&!isleEx(o)&&(recSel.st[idx]||0)===0);
   recSel.noDouble = recSel.noDouble || new Set();
   if(cocktailAlive && isGroupMission && Object.values(recSel.st).some(v=>v===1)){
     recSel.double = true;
-    const ck = S.teams.find((o,idx)=>o.fac==='cocktail'&&!lostT(o)&&!onIsland(o)&&(recSel.st[idx]||0)===0);
+    const ck = S.teams.find((o,idx)=>o.fac==='cocktail'&&!lostT(o)&&!isleEx(o)&&(recSel.st[idx]||0)===0);
     if(ck) toast(`🍸 ${ck.name}(칵슝좍) 생존 패시브! 당첨자 한 잔 2배(더블) 증폭!`);
   }
   for(const k in recSel.st){const i=+k,st=recSel.st[k],tm=S.teams[i];
@@ -2695,7 +2847,7 @@ function commitRec(){
         // ❄️ 마더 러시아: 마실 때 50% 확률로 다음 차례 팀에게 물귀신 1잔!
         if(!JURU()&&S.facOn!==false&&tm.fac==='vodka'&&Math.random()<0.5){
           const nxIdx=(i+1)%S.teams.length;const nxTm=S.teams[nxIdx];
-          if(nxTm&&nxIdx!==i&&!lostT(nxTm)&&!onIsland(nxTm)&&!nxTm.fin){
+          if(nxTm&&nxIdx!==i&&!lostT(nxTm)&&!isleEx(nxTm)&&!nxTm.fin){
             const vNm=whoNow(nxTm,null);noteSlot(nxTm,vNm,false);addDrink(nxIdx,false,vNm?vNm.length:1);if(vNm)notePd(nxTm,vNm);const vLn=`❄️ ${tm.name}(소독용 에탄올파) 러시안 룰렛 발동! ${nxTm.name}${vNm&&vNm.length?' '+vNm.join('·'):''} 물귀신 한 잔!`;msgs.push(vLn);dfx.push(vLn);dTi.push(nxIdx);
           }
         }
@@ -2715,7 +2867,7 @@ function commitRec(){
       tm.pass--;
       // 🧪 진 연금술사: 면제권 1개 사용 시 50% 확률로 즉시 반사 발동!
       const ginRef = !JURU()&&S.facOn!==false&&tm.fac==='gin'&&Math.random()<0.5;
-      const alTargets = S.teams.map((_,idx)=>idx).filter(idx=>idx!==i&&!onIsland(S.teams[idx])&&!lostT(S.teams[idx]));
+      const alTargets = S.teams.map((_,idx)=>idx).filter(idx=>idx!==i&&!isleEx(S.teams[idx])&&!lostT(S.teams[idx]));
       if(ginRef && alTargets.length){
         const j=alTargets[Math.floor(Math.random()*alTargets.length)];const o=S.teams[j];
         const oCap=CAP()>0&&(o.drinks||0)>=CAP();const nm=whoNow(o,null);noteSlot(o,nm,false);const pr=offTurnGuard(o,j);
@@ -2818,6 +2970,7 @@ function ensureMemWallet(tm){
 }
 function addPersonalShard(tm, pnm, n=1){
   if(!tm||!pnm||JURU()||lostT(tm))return;
+  if(!PERSON_PASS()&&!SOLO()){addShard(tm,n);return} /* 👥 팀 공동이면 개인 조각도 팀으로 */
   ensureMemWallet(tm);
   tm.mshards[pnm] = (tm.mshards[pnm]||0) + n;
   while(tm.mshards[pnm] >= 4){
@@ -2870,8 +3023,24 @@ function renderPersonalBetBox(box, teamA, teamB){
 }
 
 // 🛡️ 면제권 +1 (최대 2개 · 넘치면 🧩 조각) — 상한을 건너뛰지 않게 꼭 이걸로 더해요
-function passPlus(tm){if(!tm)return;if((tm.pass||0)<2)tm.pass=(tm.pass||0)+1;else addShard(tm,1)}
-function addShard(tm,n=1){if(!tm||JURU()||lostT(tm))return;tm.shards=(tm.shards||0)+n;while(tm.shards>=4){if((tm.pass||0)>=2){tm.shards=4;toast(`🛡️ ${tm.name} 면제권은 최대 2개까지 보유 가능해요!`);break}tm.shards-=4;tm.pass=(tm.pass||0)+1;toast(`✨ ${tm.name} 방패 조각 4개 합체! 🛡️ 면제권 +1 획득!`);gainFx(tm)}save();renderBoard()}
+// 💞 이심전심 주제 (테마 팩별) · 'TEAMS'면 보기 = 팀 이름
+const MIND2={
+  drinks:[['위스키에 곁들일 안주 하나!',['다크 초콜릿','치즈','육포','견과류']],['하이볼에 넣고 싶은 것',['레몬','진저에일','토닉워터','콜라']],['오늘 밤 마지막 한 잔은?',['위스키 니트','하이볼','맥주','소주']],
+    ['위스키 하면 떠오르는 나라',['스코틀랜드','일본','미국','아일랜드']],['해장 메뉴 하나!',['국밥','라면','콩나물국','해장 안 함']],['술자리 최고의 안주',['치킨','삼겹살','회','마른안주']],
+    ['숙성 통 하나 고르면?',['셰리','버번','와인','포트']],['첫 잔 건배사',['위하여!','짠!','건배!','원샷!']],['위스키 마시는 법',['니트','온더록','하이볼','물 몇 방울']],
+    ['술 마실 때 틀고 싶은 음악',['재즈','발라드','힙합','트로트']],['취하면 나오는 버릇',['노래','전화','잠','수다']],['오늘 제일 먼저 취할 것 같은 팀',"TEAMS"],['오늘 술값 낼 것 같은 팀',"TEAMS"]],
+  party:[['치킨은?',['후라이드','양념','간장','반반']],['여름 휴가지',['바다','산','해외','집']],['라면에 넣는 것',['계란','파','치즈','아무것도']],['최고의 간식',['떡볶이','붕어빵','아이스크림','과자']],
+    ['주말 아침',['늦잠','운동','브런치','게임']],['키우고 싶은 동물',['고양이','강아지','햄스터','앵무새']],['좋아하는 계절',['봄','여름','가을','겨울']],['여행 갈 때 꼭 챙기는 것',['충전기','선글라스','과자','책']],
+    ['오늘 게임 1등 할 것 같은 팀',"TEAMS"],['노래방 가면 제일 신날 것 같은 팀',"TEAMS"]],
+  hot:[['첫 데이트 장소',['영화관','카페','술집','공원']],['첫인상에서 보는 것',['웃음','목소리','옷차림','눈빛']],['연락 스타일',['바로 답장','몰아서','전화','읽씹']],['고백은 어디서?',['한강','술자리','카톡','편지']],
+    ['연애할 때 제일 중요한 것',['대화','외모','유머','배려']],['오늘 제일 인기 많을 것 같은 팀',"TEAMS"],['연애 제일 잘할 것 같은 팀',"TEAMS"]]};
+function shardOr(tm,n){if(JURU())grantPass(tm);else{mDone();addShard(tm,n)}} /* 🧩 공짜·운으로 받는 보상은 면제권 대신 방패 조각 (4개 = 면제권) */
+const PERSON_PASS=()=>S.passOwn==='person'&&!SOLO()&&!JURU();
+// 🙋 개인 보유일 때 받을 사람: 이번 미션 선수 → 없으면 팀에서 면제권이 가장 적은 사람
+function passHolder(tm){if(!tm||!tm.members||!tm.members.length)return null;const i=S.teams.indexOf(tm);const w=recSel&&recSel.who&&recSel.who[i];if(w&&tm.members.includes(w))return w;
+  const mp=tm.mpass||{},ms=tm.mshards||{};const A=(typeof ACT==='function'?ACT(tm):tm.members);const L=(A&&A.length?A:tm.members).slice();L.sort((a,b)=>((mp[a]||0)*4+(ms[a]||0))-((mp[b]||0)*4+(ms[b]||0)));return L[0]}
+function passPlus(tm){if(PERSON_PASS()){const h=passHolder(tm);if(h){grantPersonalPass(tm,h,1);return}}if(!tm)return;if((tm.pass||0)<2)tm.pass=(tm.pass||0)+1;else addShard(tm,1)}
+function addShard(tm,n=1){if(!tm||JURU()||lostT(tm))return;if(PERSON_PASS()){const h=passHolder(tm);if(h){addPersonalShard(tm,h,n);save();renderBoard();return}}tm.shards=(tm.shards||0)+n;while(tm.shards>=4){if((tm.pass||0)>=2){tm.shards=4;toast(`🛡️ ${tm.name} 면제권은 최대 2개까지 보유 가능해요!`);break}tm.shards-=4;tm.pass=(tm.pass||0)+1;toast(`✨ ${tm.name} 방패 조각 4개 합체! 🛡️ 면제권 +1 획득!`);gainFx(tm)}save();renderBoard()}
 function grantPass(tm){mDone();
   if(JURU()){const i=S.teams.indexOf(tm);
     if(recSel&&(!recSel.only||recSel.only.includes(i))){recSel.st[i]=1;drawRec();toast((tm.drinks||0)>=CAP()?`💧 ${tm.name} 성공! 술잔은 이미 다 채워서 물 한 잔`:`🍻 ${tm.name} 성공! 상으로 한 잔`);return}
@@ -2886,6 +3055,8 @@ function grantPass(tm){mDone();
     const minD=Math.min(...alive.map(o=>o.drinks||0));
     if((tm.drinks||0)===minD){gainP=2;toast(`🍇 ${tm.name}(포도즙 귀족님) 1등 노블레스! 면제권 2배 획득!`)}
   }
+  if(PERSON_PASS()){const h=passHolder(tm);if(h){ensureMemWallet(tm);const c=tm.mpass[h]||0;if(c>=2){addPersonalShard(tm,h,1);toast(`🛡️ ${h}(${tm.name}) 개인 면제권 최대(2개) · 대신 🧩 조각 +1`);save();return}
+    tm.mpass[h]=Math.min(2,c+gainP);toast(`🛡️ ${h}(${tm.name}) 개인 면제권 +${tm.mpass[h]-c}개 획득!`);save();renderBoard();gainFx(tm);return}}
   const curP=tm.pass||0;
   if(curP>=2){addShard(tm,1);toast(`🛡️ ${tm.name} 면제권 최대(2개) 보유 중 · 대신 🧩 조각 +1`);save();return}
   const actual=Math.min(2-curP,gainP);
@@ -3116,13 +3287,14 @@ function modal({who,e,t,d,x,gold,act,rec,free}){window.__mOpenAt=Date.now();PL_P
   const rr=$('mReroll');rr.hidden=rotUsed||!(x&&/🎯 (걸린 사람|걸리면 들이켤 사람|걸리면 들이킬 사람|지면 마실 사람): /.test(x));rr.onclick=()=>{const cur=$('mX').textContent;let p2;do{p2=PICK[Math.floor(Math.random()*PICK.length)]}while(cur.includes(p2));$('mX').textContent=cur.replace(/(🎯 (?:걸린 사람|걸리면 들이켤 사람|걸리면 들이킬 사람|지면 마실 사람): )[^\n]*/,'$1'+p2)};
   setTimerBtn(d,act);
   recSel=rec?{st:{},tg:{},re:{},payer:{},only:rec.only||null,double:!!rec.double,who:(rec.who||PL_PENDING)?Object.assign({},rec.who||{},PL_PENDING||{}):null}:null;PL_PENDING=null;
+  if(window.__onlyOverride){if(recSel){recSel.only=window.__onlyOverride;if(recSel.who)Object.keys(recSel.who).forEach(k=>{if(!recSel.only.includes(+k))delete recSel.who[k]})}window.__onlyOverride=null}
   /* 👤 모든 미션: 카드가 열리면 관련 팀마다 담당자를 먼저 정해요 → 그 사람이 게임하고, 지면 그 사람이 마셔요 (끝나고 뽑지 않아요) */
   if(recSel&&!SOLO()&&S.phase==='play'){const kind=window.__lastMissionKind||'';
     const personalOnly=['solojackpot','stopwatch','stopwatch5','solo_curse'].includes(kind);
     const teamOrGroupOnly=['relay','nbomb','joint','minority','timebomb','all_cheers','half_roll'].includes(kind);
     const candIds=teamOrGroupOnly?[]:personalOnly?[S.cur]:(recSel.only||S.teams.map((_,i)=>i));
     const pickedNames=new Set(Object.values(recSel.who||{}).filter(Boolean));
-    const ids=candIds.filter(i=>{const o=S.teams[i];return o&&o.members&&o.members.length&&!onIsland(o)&&!lostT(o)&&rotK(o)===1&&!(recSel.who&&recSel.who[i])});
+    const ids=candIds.filter(i=>{const o=S.teams[i];return o&&o.members&&o.members.length&&!isleEx(o)&&!lostT(o)&&rotK(o)===1&&!(recSel.who&&recSel.who[i])});
     const m={};ids.forEach(i=>{const n=pickMember(S.teams[i],null,pickedNames);if(n){m[i]=n;pickedNames.add(n)}});
     if(Object.keys(m).length){recSel.who=Object.assign(recSel.who||{},m);if(!document.querySelector('#card .vsban')&&!$('mBox').querySelector('.pchips')){const ch=playerChips(Object.assign({},recSel.who));ch.classList.add('auto');$('mX').after(ch)}}}
   /* 📺 게임판 가운데 큰 띠: ‘👤 이번 선수 · 피트파 민준’ (모든 팀이면 ‘👥 모든 팀 참여!’) · 1:1은 VS 띠가 대신 */
@@ -3224,7 +3396,7 @@ function makeWheel(pool){
   return {wrap,spin};
 }
 async function spinPick(target,self){
-  const pool=S.teams.filter(o=>o!==self&&!onIsland(o));
+  const pool=S.teams.filter(o=>o!==self&&!isleEx(o));
   if(!target||pool.length<2)return;
   const el=$('spin'),nm=$('spinName'),lb=$('spinLbl');
   el.classList.remove('done');el.classList.add('on');lb.textContent=SOLO()?'🎡 상대 고르는 중…':'🎡 상대 팀 고르는 중…';
@@ -3244,7 +3416,7 @@ function helpHTML(){
   const drink=SOLO()?`<h3>🥃 ${J?'한 잔':'한 잔'}</h3><ul><li>카드에 나온 사람이 자기 잔으로 한 잔 (양은 각자 알아서)</li><li>1:1 대결은 대결한 본인이 직접 ${J?'(이기면 한 잔)':'(진 사람이 한 잔)'}</li></ul>`:`<h3>🥃 ${J?'한 잔':'한 잔'}</h3><ul>${TOAST_EVERY()?`<li>🥂 <b>라운드 건배</b>: ${TOAST_EVERY()}라운드마다 모두 같이 자기 잔으로 한 잔 (순위에는 안 들어가요)</li>`:''}<li><b>걸린 사람</b>만 자기 잔으로 한 잔 (양은 각자 알아서). 잔은 절대 돌려 마시지 않아요</li>${J?'':'<li>‘한 잔 걸리면 마시는 사람’ 설정대로 마셔요 (기본: 앱이 랜덤으로 한 명 · 절반 · 전원 중에서 골라요)</li>'}<li>팀원 이름을 안 적은 팀은 팀 안에서 마실 사람을 정해요</li><li>1:1 대결은 대결한 본인이 직접 ${J?'(이기면 한 잔)':'(진 사람이 한 잔)'}</li></ul>`;
   const pass=J?'':`<h3>🛡️ 면제권 & 🧩 방패 조각</h3><ul><li>어려운 미션·황금카드에서 받거나, 1:1 결투 구경꾼 승자 예측 적중 시 <b>🧩 방패 조각 +1</b>을 얻어요</li><li>방패 조각 <b>4개</b>가 모이면 정식 <b>🛡️ 면제권 1개</b>로 자동 합체됩니다</li><li>한 잔을 기록할 때 ‘🛡️ 면제권’을 고르면 패스, 2개를 한 번에 쓰면 다른 팀에 반사 🔁</li><li>게임이 끝날 때 남은 면제권 <b>2개마다 원샷 기록 −1</b></li></ul>`;
   const corner=J?'🏁 출발(딱 멈추면 지목해서 한 잔) · 🏝️ 무인도(더블 탈출 도전) · 🍾 다 같이 한 잔 · 🚕 택시(앞쪽 8칸 안에서 이동)'
-    :'🏁 출발(딱 멈추면 면제권, 택시로 내린 건 제외) · 🏝️ 무인도(벌칙 존: 더블 탈출 실패 시 1잔, 또는 1잔 내고 즉시 탈출) · 🤫 소수결 눈치(전원 비밀 투표) · 🚕 택시(앞쪽 8칸 안에서 이동)';
+    :'🏁 출발(딱 멈추면 🧩 방패 조각 +2, 택시로 내린 건 제외) · 🏝️ 무인도(최대 2턴 갇혀요: 차례마다 더블이면 탈출, 실패하면 1잔 · 또는 1잔 내고 즉시 탈출 · 갇혀 있어도 다른 미션은 같이 해요) · 🤫 소수결 눈치(전원 비밀 투표) · 🚕 택시(앞쪽 8칸 안에서 이동)';
   const duel=J?'이긴 쪽 🍻 한 잔, 진 쪽 2칸 뒤로':'진 쪽 한 잔 + 1칸 뒤로 (이긴 쪽은 제자리 · 3연승이면 🛡️ 면제권)';
   const colors=J?'빨강 마시기 · 파랑 게임 · 보라 지목·선택 · 하늘 쉬어가기 · 금 황금카드':'빨강 상대 팀과 · 초록 우리 팀 · 파랑 모든 팀 · 하늘 쉬어가기 · 금 황금카드';
   const html=`<h3>🏆 ${J?'게임 목적':'승리 조건'}</h3><ul>${win}</ul>${ghost}${drink}
@@ -3289,7 +3461,7 @@ function shortDesc(d){d=String(d||'').trim();if(d.length<=48)return d;const ss=d
   while(i<ss.length-1&&/\svs\s|^상대:|^모든 팀 참가/i.test(ss[i]))i++;let r=(ss[i]||d).replace(/^선수 [^:]{1,20}:\s*/,'');if(r.length<16&&ss[i+1]&&(r+' '+ss[i+1]).length<=70)r+=' '+ss[i+1];if(r.length>70)r=r.slice(0,68).replace(/\s\S*$/,'')+'…';return r}
 function stagePop(em,txt,color,cls,dur){try{if(/boom|flash/.test(cls||'')||(cls==='win'&&em&&em.length<=2&&/정답/.test(txt||'')))stageHold=Date.now()+(dur||1600)-250;document.querySelectorAll('.spop').forEach(x=>x.remove());const o=document.createElement('div');o.className='spop '+(cls||'');o.style.setProperty('--c',color||'#e2571e');
   if(em){const e=document.createElement('div');e.className='se';if(em==='🎡')e.appendChild(wheelIcon());else if(em==='👥'&&S.teams&&S.teams.length){e.classList.add('tdots');S.teams.forEach((t,k)=>{const d=document.createElement('span');d.textContent=t.name.slice(0,1);d.style.background=t.color;d.style.color=onColor(t.color);d.style.animationDelay=(k*.09)+'s';e.appendChild(d)})}else e.textContent=em;o.appendChild(e)}if(txt){const t=document.createElement('div');t.className='st';t.textContent=txt;o.appendChild(t)}
-  document.body.appendChild(o);{const t=o.querySelector('.st');if(t){const av=o.clientWidth*0.92;if(t.scrollWidth>av){const fs=parseFloat(getComputedStyle(t).fontSize);t.style.fontSize=Math.max(22,Math.floor(fs*av/t.scrollWidth))+"px"}}} /* 긴 글(팀 여럿)은 게임판 폭에 맞게 줄여요 */_ST(()=>o.remove(),dur||1600)}catch(e){}}
+  document.body.appendChild(o);{const t=o.querySelector('.st');if(t){const pk=/boom/.test(cls||'')?1.6:/flash/.test(cls||'')?1.18:1.1,av=o.clientWidth*0.92/pk; /* 연출 중 가장 커지는 순간에도 화면 안에 */if(t.scrollWidth>av){const fs=parseFloat(getComputedStyle(t).fontSize);t.style.fontSize=Math.max(22,Math.floor(fs*av/t.scrollWidth))+"px"}}} /* 긴 글(팀 여럿)은 게임판 폭에 맞게 줄여요 */_ST(()=>o.remove(),dur||1600)}catch(e){}}
 // 🥃🛡️ 게임판 말 위에 말풍선: 마실 팀은 🥃(물은 💧), 면제권을 받은 팀은 🛡️
 function pawnFx(tm,em){try{const i=S.teams.indexOf(tm);if(i<0)return;const k=document.querySelector(`#board .tok[data-ti="${i}"]`);if(!k)return;const r=k.getBoundingClientRect();if(!r.width)return;
   const o=document.createElement('div');o.className='pbub';o.style.setProperty('--c',tm.color||'#e2571e');o.textContent=em;o.style.left=(r.left+r.width/2)+'px';o.style.top=(r.top-4)+'px';
@@ -3359,7 +3531,7 @@ function tvMirror(){const on=$('modal').classList.contains('on')&&S.phase==='pla
     const many=W.size>1;[...W].forEach(([i,st])=>{const tm=S.teams[i];const sp=document.createElement('span');sp.className=st;sp.style.setProperty('--c',tm.color||'#e2571e');sp.style.setProperty('--ink',inkBg(tm.color||'#e2571e'));
       sp.textContent=st==='done'?`✅ ${tm.name}`:many?`📱 ${tm.name}`:`📱 ${tm.name} 폰에서 고르는 중`;tw.appendChild(sp)})}
   const set=(sel,v)=>{const e=tvmEl.querySelector(sel);if(e.textContent!==v)e.textContent=v};
-  set('.tq',q);set('.tb',b);set('.tc',c);tvmEl.querySelector('.tb').className='tb '+cls;tvmEl.querySelector('.tc').classList.toggle('urg',urg);
+  set('.tq',q);set('.tb',b);set('.tc',c);tvmEl.querySelector('.tb').className='tb '+cls;{const tb=tvmEl.querySelector('.tb');if(tb.dataset.fit!==b){tb.dataset.fit=b;tb.style.removeProperty('font-size');const av=(tvmEl.clientWidth||innerWidth)*0.9;if(b&&tb.scrollWidth>av){tb.style.fontSize=Math.max(28,Math.floor(parseFloat(getComputedStyle(tb).fontSize)*av/tb.scrollWidth))+'px'}}} /* 긴 글(‘10보다 UP’)도 화면 안에 */tvmEl.querySelector('.tc').classList.toggle('urg',urg);
   tvmEl.classList.toggle('on',!!(q||b||c||W.size));
   tvmEl.classList.toggle('dim',!!document.querySelector('.spop,.bdfx,.reelfx,.raceB,#drinkFx,.stamp,.bigcd,#pick.on,.cut'))}
 setInterval(()=>{try{tvMirror()}catch(e){}},150);
@@ -3397,7 +3569,7 @@ function mcText(){try{
     if(al.every(t=>prog(t)===prog(T)))return mcPick('s'+S.turnNo,[`🎲 ${T.name}부터 출발! 첫 주사위 갑니다~`,`🎲 모두 같은 출발선! ${T.name} 차례, 굴려 주세요~`]);
     if(rk===1&&al.length>1)return mcPick('l'+S.turnNo,[`👑 선두 ${T.name}! (${d}) 이대로 달아날까요?`,`👑 1등 ${T.name} 차례! 다른 팀들 견제 시작~`]);
     if(T===last&&al.length>2)return mcPick('z'+S.turnNo,[`💪 ${T.name}, 아직 꼴찌지만 역전은 한 방! 굴려 주세요~`,`💪 반격의 ${T.name}! 큰 숫자 가즈아~`]);
-    return mcPick('t'+S.turnNo,[`🎲 ${T.name} 차례! 지금 ${rk}등 · ${d}. 굴려 주세요~`,`🎲 자~ ${T.name}! 선두 ${lead.name}을(를) 따라잡아 볼까요?`,`🎲 ${T.name} 주사위! 무슨 칸에 걸릴지 두근두근~`])}
+    return mcPick('t'+S.turnNo,[`🎲 ${T.name} 차례! 지금 ${rk}등 · ${d}. 굴려 주세요~`,`🎲 자~ ${T.name}! 선두 ${JUL(lead.name)} 따라잡아 볼까요?`,`🎲 ${T.name} 주사위! 무슨 칸에 걸릴지 두근두근~`])}
   return ''}catch(e){return ''}}
 window.mcText=mcText;
 const MC_EV={cheers:['🍻','다 같이 한 잔!'],boost:['🚀','꼴찌 팀 1칸 앞으로'],pass:['🛡️','꼴찌 팀 면제권 +1'],lucky:['🎰','행운의 팀 1칸 앞으로']};
@@ -3407,7 +3579,7 @@ async function mcEvent(ev){if(S.phase!=='play'||!MC_EV[ev]||$('rollBtn').disable
   try{const al=S.teams.filter(t=>!t.fin&&!lostT(t));const mn=al.length?Math.min(...al.map(prog)):0,lows=al.filter(t=>prog(t)===mn),last=lows[Math.floor(Math.random()*lows.length)];
     sfx('ding');stagePop('🎤','진행자 깜짝 이벤트!','#7a4dd8','enter goldc',1500);await sleep(1600);
     if(ev==='cheers'){stagePop('🍻','다 같이 한 잔!','#e2571e','win',2000);confetti(60);sfx('win');await sleep(1800); // 걸린 게 없는 건배 대신 모든 팀 걸린 사람 한 잔 (기록 +1)
-      const ln=[];al.filter(o=>!onIsland(o)).forEach(o=>{const i=S.teams.indexOf(o);const nm=SOLO()?null:pickMember(o);addDrink(i,false,1);if(nm)notePd(o,[nm]);ln.push(`🥃 ${o.name}${nm?' '+nm:''} 한 잔!`)});if(ln.length){window.__drinkTi=al.map(o=>S.teams.indexOf(o));window.__drinkP=drinkFx(ln,0);await window.__drinkP}}
+      const ln=[];al.filter(o=>!isleEx(o)).forEach(o=>{const i=S.teams.indexOf(o);const nm=SOLO()?null:pickMember(o);addDrink(i,false,1);if(nm)notePd(o,[nm]);ln.push(`🥃 ${o.name}${nm?' '+nm:''} 한 잔!`)});if(ln.length){window.__drinkTi=al.map(o=>S.teams.indexOf(o));window.__drinkP=drinkFx(ln,0);await window.__drinkP}}
     else if(ev==='boost'&&last){stagePop('🚀',`꼴찌 ${last.name} 1칸 앞으로!`,last.color,'win',1600);await sleep(900);await step(last,1)}
     else if(ev==='pass'&&last){passPlus(last);gainFx(last);stagePop('🛡️',`꼴찌 ${last.name} 면제권 +1!`,last.color,'win',1800);await sleep(1600)}
     else if(ev==='lucky'&&al.length){const w=al[Math.floor(Math.random()*al.length)];{const N=14+al.indexOf(w)+al.length*0;let i=0,dl=90;const seq=[];for(let k=0;k<N;k++)seq.push(al[k%al.length]);while(seq[seq.length-1]!==w)seq.push(al[seq.length%al.length]);for(const x of seq){document.querySelectorAll('.spop').forEach(e=>e.remove());stagePop('🎰',x.name,x.color,'',dl+200);try{sfx('tick')}catch(e){}await sleep(dl);dl=Math.min(420,dl*1.13)}}await sleep(500);stagePop('🎰',`행운의 ${w.name} 1칸 앞으로!`,w.color,'win',1600);await sleep(900);await step(w,1)}
@@ -3444,7 +3616,7 @@ function setDie(el,n,spin){
 }
 function whoLine(t){return t.name+' 차례'}
 const SC_ALL=['룰렛','주사위 서바이벌','근접 서바이벌','OX 퀴즈','다 같이','우리 빼고','숫자 폭탄','연타 레이스','소수결 눈치','전원 시한폭탄'];
-const SC_VS=['순간 기억','랜덤 결투','핑퐁','합동','손가락 합','주사위전','동맹','순발력 대결','동맹 혹은 배신','결투!'];
+const SC_VS=['블랙잭 21','술잔 채우기','암산 스피드','짝 맞추기','순간 기억','랜덤 결투','핑퐁','합동','손가락 합','주사위전','동맹','순발력 대결','동맹 혹은 배신','결투!'];
 const SC_NONE=['보너스 주사위','꽝 카드','택시','휴식','저격','행운','거북이','4칸 앞으로','공평','출발','무인도','한 번 더','3칸 뒤로','출발로','2칸 앞으로','무인도행','역전 찬스','면제권','떠넘기기'];
 function scope(n){if(SOLO())return SC_NONE.includes(n)?'':SC_ALL.includes(n)||['나 빼고 전원','짝꿍 건배','지목','랜덤 지목'].includes(n)?' · 👥 모두':SC_VS.includes(n)?' · ⚔️ 1:1':'';return SC_NONE.includes(n)?'':SC_ALL.includes(n)?' · 👥 모든 팀 참여':SC_VS.includes(n)?' · ⚔️ 상대 팀과':' · 🏠 우리 팀 안에서'}
 
@@ -3575,10 +3747,10 @@ function renderOver(){
   repCard.innerHTML=`<div style="font-family:'Black Han Sans',sans-serif;font-size:18px;color:var(--tarp);margin-bottom:4px">📸 오늘의 주류마블 명장면 리포트</div><div><b>순위:</b> ${topLines}</div>${awLines?`<pre style="margin:6px 0 0;font:inherit;white-space:pre-wrap">${awLines}</pre>`:''}`;
 }
 // 원샷 기록 대상: 마실 팀이 정해져 있으면 미리 체크(pre), 관련 있는 팀만 누를 수 있게(only)
-const REC_NONE=['대혼돈 자리 섞기','면제권 세금 징수','방패 조각 대방출','전원 소환','술왕 추격전','꼴찌 응원','건배 타임','보너스 주사위','다 같이','반토막','출발','무인도','체이서','3칸 뒤로','2칸 뒤로','출발로','2칸 앞으로','4칸 앞으로','무인도행','거북이','행운','면제권','떠넘기기','동맹'];
-const REC_ALL=['주사위 서바이벌','근접 서바이벌','룰렛','OX 퀴즈','숫자 폭탄','연타 레이스','소수결 눈치','전원 시한폭탄','릴레이 암호 해독']; // 전원 참가 미션: 차례 팀이 아니어도 기록돼요
+const REC_NONE=['방패 조각 꾸러미','대혼돈 자리 섞기','면제권 세금 징수','방패 조각 대방출','전원 소환','술왕 추격전','건배 타임','보너스 주사위','다 같이','반토막','출발','무인도','체이서','3칸 뒤로','2칸 뒤로','출발로','2칸 앞으로','4칸 앞으로','무인도행','거북이','행운','면제권','떠넘기기','동맹'];
+const REC_ALL=['꼴찌 응원','주사위 서바이벌','근접 서바이벌','룰렛','OX 퀴즈','숫자 폭탄','연타 레이스','소수결 눈치','전원 시한폭탄','릴레이 암호 해독']; // 전원 참가 미션: 차례 팀이 아니어도 기록돼요
 const REC_NOTE='';
-const REC_VS=['순발력 대결','랜덤 결투','주사위전','순간 기억','합동','동맹 혹은 배신'];
+const REC_VS=['블랙잭 21','술잔 채우기','암산 스피드','짝 맞추기','순발력 대결','랜덤 결투','주사위전','순간 기억','합동','동맹 혹은 배신'];
 // ===== 개인전 =====
 function SOLO(){return (S.mode==='solo');}
 const SOLO_CELL={
@@ -3599,7 +3771,7 @@ const JURU_CELLS=[
  {e:'➡️',t:'오른쪽',d:'오른쪽 팀({right}) 걸린 사람 한 잔!',r:'right'},
  {e:'🃏',t:'황금카드',k:'gold'},
  {e:'🍻',t:'짝꿍 건배',d:'앱이 짝꿍 팀을 랜덤으로 뽑아요! 우리 팀과 짝꿍 팀 걸린 사람이 같이 한 잔.',k:'buddy'},
- {e:'💣',t:'전원 시한폭탄',d:'전원 참가! 폭탄을 받은 사람은 다른 사람을 눌러 폭탄을 던지세요. 마지막 3초 암전 후 폭발 시 나머지 팀 🍻 한 잔!',k:'timebomb'},
+ {e:'💣',t:'전원 시한폭탄',d:'전원 참가! 폭탄을 받은 팀은 다른 팀을 눌러 폭탄을 던지세요 (터지면 그 팀에서 앱이 고른 사람이 마셔요). 마지막 3초 암전 후 폭발 시 나머지 팀 🍻 한 잔!',k:'timebomb'},
  {e:'🍾',t:'다 같이 한 잔',d:'모든 팀 걸린 사람 한 잔! 건배!',r:'all'},
  {e:'🎯',t:'지목',d:'앱이 한 팀을 랜덤으로 지목해요! 그 팀 걸린 사람 한 잔.',k:'point1'},
  {e:'🃏',t:'황금카드',k:'gold'},
@@ -3630,14 +3802,14 @@ const JURU_GOLD=[
  {e:'🔮',t:'운명의 홀짝',d:'우리 팀이 홀이나 짝을 누르면 주사위가 굴러가요! 맞히면 우리 팀 걸린 사람 두 잔, 틀리면 통과.',k:'fatej'},
  {e:'🧩',t:'주류 상식 초성',d:'20초 안에 초성 맞히기! 💡힌트 있음 · 여러 번 입력 OK. 맞히면 우리 팀 걸린 사람 한 잔, 못 맞히면 통과.',k:'chosung'},
  {e:'🍻',t:'술왕 추격전',d:'지금 1등(가장 많이 마신 팀)과 내 잔 수 차이의 절반(최대 2잔)을 내가 한 번에 마시고 기록을 따라잡아요! 이미 1등이면 1잔 추가.',k:'chase'},
- {e:'💣',t:'전원 시한폭탄',d:'전원 참가! 폭탄을 받은 사람은 다른 사람을 눌러 폭탄을 던지세요. 마지막 3초 암전 후 폭발 시 나머지 팀 🍻 한 잔!',k:'timebomb'},
+ {e:'💣',t:'전원 시한폭탄',d:'전원 참가! 폭탄을 받은 팀은 다른 팀을 눌러 폭탄을 던지세요 (터지면 그 팀에서 앱이 고른 사람이 마셔요). 마지막 3초 암전 후 폭발 시 나머지 팀 🍻 한 잔!',k:'timebomb'},
  {e:'🤝',t:'동맹 혹은 배신',d:'상대: {vsTeam}. 두 팀 대표가 몰래 🤝협력 또는 🗡️배신! 둘 다 협력 → 두 팀 다 한 잔 / 한쪽만 배신 → 배신한 팀 두 잔, 당한 팀은 통과 / 둘 다 배신 → 둘 다 1칸 뒤로.',k:'pdj'}];
 // 많이 마시기 1등/꼴찌 = 마신 잔 수 기준 (동점이면 판에서 앞선 쪽이 1등)
 const juruProg=o=>o.laps*24+o.pos;
-function juruFirst(){return S.teams.filter(o=>!onIsland(o)).sort((a,b)=>(b.drinks||0)-(a.drinks||0)||juruProg(b)-juruProg(a))[0]}
-function juruLast(){return S.teams.filter(o=>!onIsland(o)).sort((a,b)=>(a.drinks||0)-(b.drinks||0)||juruProg(a)-juruProg(b))[0]}
+function juruFirst(){return S.teams.filter(o=>!isleEx(o)).sort((a,b)=>(b.drinks||0)-(a.drinks||0)||juruProg(b)-juruProg(a))[0]}
+function juruLast(){return S.teams.filter(o=>!isleEx(o)).sort((a,b)=>(a.drinks||0)-(b.drinks||0)||juruProg(a)-juruProg(b))[0]}
 function juruRec(def,t){
-  const all=S.teams.map((_,i)=>i).filter(i=>S.teams[i]===t||!onIsland(S.teams[i])),ci=S.teams.indexOf(t),idx=o=>S.teams.indexOf(o);
+  const all=S.teams.map((_,i)=>i).filter(i=>S.teams[i]===t||!isleEx(S.teams[i])),ci=S.teams.indexOf(t),idx=o=>S.teams.indexOf(o);
   const prog=o=>o.laps*24+o.pos;const others=all.filter(i=>i!==ci);
   switch(def.r){
     case 'self':return {pre:[ci],only:[ci]};
@@ -3649,7 +3821,7 @@ function juruRec(def,t){
     case 'all':if(SOLO())return null;return {pre:all,only:all};
     case 'notfirst':if(SOLO())return null;{const l=juruFirst();const a=all.filter(i=>i!==idx(l));return {pre:a,only:a}}
     case 'last':{const z=juruLast();return {pre:[idx(z)],only:[idx(z)]}}
-    case 'notlast':{const z=S.teams.filter(o=>!onIsland(o)).sort((a,b)=>prog(a)-prog(b))[0];const a=all.filter(i=>i!==idx(z));return {pre:a,only:a}}
+    case 'notlast':{const z=S.teams.filter(o=>!isleEx(o)).sort((a,b)=>prog(a)-prog(b))[0];const a=all.filter(i=>i!==idx(z));return {pre:a,only:a}}
     case 'next':{const x=idx(nb(t,1));return {pre:[x],only:[x]}}
     case 'pick':return {pre:[],only:all};
   }
@@ -3660,17 +3832,12 @@ const JSOLO_C={'나 빼고 전원':()=>JURU_CELLS.find(c=>c.k==='point1'),'다 �
 const JSOLO_G={'나 빼고 전원':()=>JURU_GOLD.find(c=>c.r==='both'),'전원 건배':()=>JURU_GOLD.find(c=>c.k==='diceall'),'1등 견제':()=>JURU_GOLD.find(c=>c.k==='roulette')};
 function applyPackText(c){if(!c)return c;if(c.k==='soloox'&&(S.pack||'drinks')!=='drinks')return Object.assign({},c,{t:S.pack==='hot'?'친목 퀴즈':'상식 퀴즈'});if(c.k==='chosung')return Object.assign({},c,{t:TP().quizTitle,d:(c.d||'').replace('위스키 초성','초성')});if(c.k==='nearall')return Object.assign({},c,{d:(c.d||'').replace('주류 숫자 문제를 내요 (술·음주·일상 상식 숫자 문제)',TP().numSub+'를 내요').replace('주류 숫자 퀴즈!',TP().numSub.replace(/ 문제$/,'')+'!')});return c}
 function cellAt(i){
-  let raw=JURU()?(SOLO()&&JSOLO_C[JURU_CELLS[i].t]&&JSOLO_C[JURU_CELLS[i].t]()||JURU_CELLS[i]):(SOLO()&&SOLO_CELL[i]||CELLS[i]);
+  let raw=(S.cellMix&&S.cellMix[i])||(JURU()?(SOLO()&&JSOLO_C[JURU_CELLS[i].t]&&JSOLO_C[JURU_CELLS[i].t]()||JURU_CELLS[i]):(SOLO()&&SOLO_CELL[i]||CELLS[i]));
   if(!hasPersonalPhones()){
     if(raw.k==='tap')raw={e:'🔢',t:'업다운',d:'1~50 숨은 숫자를 4번 안에 맞혀요! 실패하면 걸린 사람 원샷.',k:'updown'};
     else if(raw.k==='react')raw={e:'🎲',t:'주사위 결투',d:'{me} vs {them}! 두 팀 대표가 주사위를 굴려 높은 쪽이 승리! 진 쪽은 원샷 + 1칸 뒤로.',k:'dicebattle'};
   }
-  const ck = gameKeyOf(raw);
-  if(ck && typeof busy !== 'undefined' && busy){
-    S._gHist = S._gHist || [];
-    S._gHist.push(ck);
-    if(S._gHist.length > 10) S._gHist.shift();
-  }
+  /* 최근 게임 기록은 실제로 칸에 도착했을 때만 (여기서 쌓으면 화면을 그릴 때마다 같은 칸이 여러 번 쌓였어요) */
   return applyPackText(raw);
 }
 // 황금카드는 섞은 덱에서 차례로 뽑아요 (한 바퀴 다 돌기 전엔 같은 카드가 안 나옴)
@@ -3716,7 +3883,7 @@ function goldPick(){const src=JURU()?JURU_GOLD:GOLD,key=JURU()?'deckJ':'deckG';
   }
   pickedG = avoidRecentGame(pickedG, src);
   return applyPackText(pickedG)}
-const SOLO_TXT=[['자기 팀 폰','자기 폰'],['팀 폰','내 폰'],['이번 선수','이번 차례'],['보유 팀 걸린 사람','보유한 사람'],['팀은 걸린 사람','사람은'],['상대 팀의','상대의'],['상대 팀','상대'],['혼자 돌리는','나 혼자 돌리는'],[' ({vsTeam})',''],['{vsTeam} 걸린 사람','{vsTeam}'],['두 팀 모두 걸린 사람','두 사람 모두'],['모든 팀 대표가','모두'],['우리 팀 면제권','면제권'],['우리 팀 혜택','내 혜택'],['우리 팀 원샷 기록','내 원샷 기록'],['우리 팀에 걸린','나에게 걸린'],['원하는 팀에','원하는 사람에게'],['우리 팀 전원이','내가'],['우리 팀 모두 물','물'],['한 바퀴 돈 팀에','한 바퀴 돈 사람에게'],['1등 팀과','1등과'],['다음 차례 팀을','다음 차례 사람을'],['우리 팀 걸린 사람','내가'],['두 팀 각각 걸린 사람','두 사람 모두'],['다른 팀마다 걸린 사람','다른 사람 모두'],['다른 팀 전부 걸린 사람','다른 사람 전부'],['모든 팀 걸린 사람','모두'],['두 팀 대표가','두 사람이'],['두 팀 걸린 사람이','둘이'],['팀 하나를','사람 한 명을'],['그 팀 걸린 사람','그 사람'],['우리 팀이','내가'],[') 걸린 사람',')'],['팀 걸린 사람','사람'],['우리 팀원 모두','모두'],['우리 팀원끼리','다 같이'],['걸린 팀(우리 팀)','나'],['우리 팀 + ','나 + '],['우리 팀 걸린 사람','내가'],['두 팀 각각 걸린 사람','두 사람 모두'],['두 팀 모두','두 사람 모두'],['두 팀 대표','두 사람'],['다른 팀마다 걸린 사람','다른 사람 모두'],['우리 팀 빼고','나 빼고'],['진 팀 걸린 사람','진 사람'],['진 팀은 걸린 사람','진 사람은'],['낮은 팀 걸린 사람','낮은 사람'],['틀린 팀 걸린 사람','틀린 사람'],['당첨된 팀','당첨된 사람'],['탈락 팀은 걸린 사람','탈락한 사람은'],['폰을 들고 있던 팀은 걸린 사람','폰을 들고 있던 사람은'],['팀마다 한 명씩','모두'],['팀마다 대표를 정하고','모두 참여'],['팀별로','각자'],['팀 대표들이','모두'],['팀 대표가','본인이'],['다음 팀으로','다음 사람에게'],['의 걸린 사람',''],['상대 선수','상대'],['선수 ',''],['우리 팀','나'],['팀','사람']];
+const SOLO_TXT=[['폭탄을 받은 팀은 다른 팀을 눌러 폭탄을 던지세요 (터지면 그 팀에서 앱이 고른 사람이 마셔요)','폭탄을 받은 사람은 다른 사람을 눌러 폭탄을 던지세요'],['자기 팀 폰','자기 폰'],['팀 폰','내 폰'],['이번 선수','이번 차례'],['보유 팀 걸린 사람','보유한 사람'],['팀은 걸린 사람','사람은'],['상대 팀의','상대의'],['상대 팀','상대'],['혼자 돌리는','나 혼자 돌리는'],[' ({vsTeam})',''],['{vsTeam} 걸린 사람','{vsTeam}'],['두 팀 모두 걸린 사람','두 사람 모두'],['모든 팀 대표가','모두'],['우리 팀 면제권','면제권'],['우리 팀 혜택','내 혜택'],['우리 팀 원샷 기록','내 원샷 기록'],['우리 팀에 걸린','나에게 걸린'],['원하는 팀에','원하는 사람에게'],['우리 팀 전원이','내가'],['우리 팀 모두 물','물'],['한 바퀴 돈 팀에','한 바퀴 돈 사람에게'],['1등 팀과','1등과'],['다음 차례 팀을','다음 차례 사람을'],['우리 팀 걸린 사람','내가'],['두 팀 각각 걸린 사람','두 사람 모두'],['다른 팀마다 걸린 사람','다른 사람 모두'],['다른 팀 전부 걸린 사람','다른 사람 전부'],['모든 팀 걸린 사람','모두'],['두 팀 대표가','두 사람이'],['두 팀 걸린 사람이','둘이'],['팀 하나를','사람 한 명을'],['그 팀 걸린 사람','그 사람'],['우리 팀이','내가'],[') 걸린 사람',')'],['팀 걸린 사람','사람'],['우리 팀원 모두','모두'],['우리 팀원끼리','다 같이'],['걸린 팀(우리 팀)','나'],['우리 팀 + ','나 + '],['우리 팀 걸린 사람','내가'],['두 팀 각각 걸린 사람','두 사람 모두'],['두 팀 모두','두 사람 모두'],['두 팀 대표','두 사람'],['다른 팀마다 걸린 사람','다른 사람 모두'],['우리 팀 빼고','나 빼고'],['진 팀 걸린 사람','진 사람'],['진 팀은 걸린 사람','진 사람은'],['낮은 팀 걸린 사람','낮은 사람'],['틀린 팀 걸린 사람','틀린 사람'],['당첨된 팀','당첨된 사람'],['탈락 팀은 걸린 사람','탈락한 사람은'],['폰을 들고 있던 팀은 걸린 사람','폰을 들고 있던 사람은'],['팀마다 한 명씩','모두'],['팀마다 대표를 정하고','모두 참여'],['팀별로','각자'],['팀 대표들이','모두'],['팀 대표가','본인이'],['다음 팀으로','다음 사람에게'],['의 걸린 사람',''],['상대 선수','상대'],['선수 ',''],['우리 팀','나'],['팀','사람']];
 // 개인전일 때 카드 안에서 새로 생기는 글자도 개인용 문구로 바꿔요 (팀 이름이 '사람'으로 바뀌지 않게 이름은 건드리지 않음)
 // 많이 마시기(상벌 반대)에서는 미션 결과 문구도 바꿔요: 성공 = 🍻 한 잔, 실패 = 💧 물
 const JURU_TXT=[['🛡️ 면제권 2개 획득','🍻 상으로 두 잔'],['면제권 2개','두 잔'],['🛡️ 면제권 보너스','🍻 상으로 한 잔'],['🛡️ 면제권 획득','🍻 상으로 한 잔'],['🛡️ 두 팀 모두 면제권','🍻 두 팀 모두 한 잔'],['🛡️ 두 사람 모두 면제권','🍻 두 사람 모두 한 잔'],['면제권 획득','상으로 한 잔'],
@@ -3734,13 +3901,13 @@ function watchSolo(){const card=$('card');if(!card||soloObs)return;
 function whoText(v,W){if(!W||SOLO())return v;const ks=Object.keys(W);for(const k of ks){const tm=S.teams[+k];if(!tm)continue;v=v.split(`${tm.name} 걸린 사람`).join(`${tm.name} ${W[k]}`).split(`${tm.name}(진 사람)`).join(`${tm.name} ${W[k]}`)}
   const me=W[S.cur];if(me)v=v.split('우리 팀 걸린 사람').join(me);if(ks.length===1)v=v.split('걸린 사람 한 잔').join(`${W[ks[0]]} 원샷`);return v}
 function soloText(d){if(!SOLO()||!d)return d;for(const [a,b] of SOLO_TXT)d=d.split(a).join(b);return d.replace(/(\S) 걸린 사람 (벌주|한 잔|원샷)/g,'$1 $2').replace(/걸린 사람 원샷/g,'원샷').replace(/나과 /g,'나와 ').replace(/나을 /g,'나를 ').replace(/나 기록/g,'내 기록').replace(/사람 사람/g,'사람')}
-// 왼쪽·오른쪽·다음 팀: 무인도에 있는 팀은 건너뛰어요 (무인도에선 안 마셔요)
+// 왼쪽·오른쪽·다음 팀: 탈락(멈춤)한 팀은 건너뛰어요
 const nb=(t,dir)=>{const n=S.teams.length;let i=S.teams.indexOf(t);for(let k=0;k<n;k++){i=(i+dir+n)%n;const o=S.teams[i];if(o===t||!lostStop(o))return o}return S.teams[(S.teams.indexOf(t)+dir+n)%n]};
 // 🧍 한 사람이 대결·도전한 미션: 지면(많이 마시기은 이기면) 그 사람이 마셔요
 function withWho(rec,t,ctx){if(!rec||SOLO()||!ctx)return rec;const w={};if(ctx.meName)w[S.teams.indexOf(t)]=ctx.meName;if(ctx.themName&&ctx.vs)w[S.teams.indexOf(ctx.vs)]=ctx.themName;if(Object.keys(w).length)rec.who=w;return rec}
 function recFor(name,t,o={}){
   if(JURU()){const def=[...JURU_CELLS,...JURU_GOLD].find(d=>d.t===name);if(def){const r=juruRec(def,t);if(r!==undefined)return r;if(!def.k&&!def.mv)return null}}
-  const all=S.teams.map((_,i)=>i).filter(i=>S.teams[i]===t||!onIsland(S.teams[i])),ci=S.teams.indexOf(t),others=all.filter(i=>i!==ci);
+  const all=S.teams.map((_,i)=>i).filter(i=>S.teams[i]===t||!isleEx(S.teams[i])),ci=S.teams.indexOf(t),others=all.filter(i=>i!==ci);
   if(name==='역전 찬스')return null;
   if(REC_NONE.includes(name))return null;
   if(name==='다 같이')return {pre:all,only:all};
@@ -3760,7 +3927,7 @@ function recFor(name,t,o={}){
   return {pre:[],only:[ci]};
 }
 // 🔥 파이널 랩: 황금카드를 2장 보고 하나를 골라요 (역전 기회)
-function goldChoose(t){const normG=g=>{let x=g;if(JURU()&&SOLO()&&JSOLO_G[x.t])x=JSOLO_G[x.t]()||x;else if(!JURU()&&SOLO()&&SOLO_GOLD[x.t])x=SOLO_GOLD[x.t]||x;if(!hasPersonalPhones()&&x.k==='tap')x={e:'🔢',t:'업다운',d:'1~50 숨은 숫자를 4번 안에 맞혀요! 실패하면 걸린 사람 원샷.',k:'updown'};return applyPackText(x)};const a=normG(goldPick());let b=normG(goldPick()),k=0;while(b.t===a.t&&k++<5)b=normG(goldPick());
+function goldChoose(t){const normG=g=>{let x=g;if(JURU()&&SOLO()&&JSOLO_G[x.t])x=JSOLO_G[x.t]()||x;else if(!JURU()&&SOLO()&&SOLO_GOLD[x.t])x=SOLO_GOLD[x.t]||x;if(!hasPersonalPhones()&&x.k==='tap')x={e:'🔢',t:'업다운',d:'1~50 숨은 숫자를 4번 안에 맞혀요! 실패하면 걸린 사람 원샷.',k:'updown'};return applyPackText(x)};const BAD=g=>g&&(g.k==='solo_curse'||(g.mv||0)<0||g.island||g.to===0); /* 🔥 고를 이유가 없는 벌칙만 있는 카드는 2장 고르기에서 빼요 */let a=normG(goldPick()),k=0;while(BAD(a)&&k++<12)a=normG(goldPick());let b=normG(goldPick());k=0;while((b.t===a.t||BAD(b))&&k++<12)b=normG(goldPick());
   return new Promise(res=>{const box=$('pickOpts');box.innerHTML='';box.className='opts';
     [a,b].forEach(g=>{const o=document.createElement('button');o.className='opt';
       o.innerHTML='<div class="oe"></div><div class="ot"></div><div class="od"></div>';o.querySelector('.oe').textContent=g.e;o.querySelector('.ot').textContent=g.t;
@@ -3779,7 +3946,7 @@ function chooseCard(){
   });
 }
 const TREASURE=[
- {e:'🛡️',t:'면제권',f:'pass1'},{e:'🍀',t:'원샷 기록 −1',f:'erase'},{e:'🎲',t:'한 번 더 굴리기',f:'again'},
+ {e:'🧩',t:'방패 조각 +2',f:'pass1'},{e:'🍀',t:'원샷 기록 −1',f:'erase'},{e:'🎲',t:'한 번 더 굴리기',f:'again'},
  {e:'🚕',t:'택시 탑승권',f:'taxi'},{e:'🎯',t:'저격권',f:'snipe'},{e:'🐢',t:'1등 팀 3칸 뒤로',f:'turtle'}]; /* 🎁 보물창고엔 꽝 없이 보물만 */
 function pickChest(){
   return new Promise(res=>{
@@ -3795,15 +3962,15 @@ function pickChest(){
 async function openChest(t,dbl,depth){
   const tr=await pickChest();let again=dbl;
   const who=whoLine(t)+' · 보물창고';
-  if(tr.f==='pass1'){grantPass(t);await modal({who,e:tr.e,t:tr.t,d:'우리 팀 면제권 1개 획득!'})}
+  if(tr.f==='pass1'){shardOr(t,2);await modal({who,e:tr.e,t:tr.t,d:JURU()?'우리 팀 면제권 1개 획득!':'우리 팀 🧩 방패 조각 +2!'})}
   else if(tr.f==='drink'){await modal({who,e:tr.e,t:tr.t,d:`꽝! 우리 팀 걸린 사람 ${amt('원샷')}`,rec:{pre:[S.teams.indexOf(t)],only:[S.teams.indexOf(t)]}})}
   else if(tr.f==='pass2'){grantPass(t);grantPass(t);await modal({who,e:tr.e,t:tr.t,d:'우리 팀 면제권 2개 획득! 반사도 바로 쓸 수 있어요.'})}
-  else if(tr.f==='erase'){const ok=(t.drinks||0)>0&&t.drinks<CAP();if(ok){t.drinks--;t.gl=Math.max(0,(t.gl||0)-1)}await modal({who,e:tr.e,t:tr.t,d:ok?'우리 팀 원샷 기록 −1!':'지울 기록이 없어서 대신 면제권 하나!'});if(!ok)grantPass(t)}
+  else if(tr.f==='erase'){const ok=(t.drinks||0)>0&&t.drinks<CAP();if(ok){t.drinks--;t.gl=Math.max(0,(t.gl||0)-1)}await modal({who,e:tr.e,t:tr.t,d:ok?'우리 팀 원샷 기록 −1!':'지울 기록이 없어서 대신 🧩 방패 조각 +1'});if(!ok)shardOr(t,1)}
   else if(tr.f==='again'){again=true;await modal({who,e:tr.e,t:tr.t,d:'주사위를 한 번 더 굴려요!'})}
   else if(tr.f==='taxi'){return taxiRide(t,dbl,depth)}
-  else if(tr.f==='snipe'){const snipePool=S.teams.filter(o=>o!==t&&!onIsland(o)&&!lostT(o)&&!o.fin&&(o.drinks||0)<CAP());const minSnipe=snipePool.length?Math.min(...snipePool.map(o=>o.drinks||0)):0;const tiedSnipe=snipePool.filter(o=>(o.drinks||0)===minSnipe);const lead=tiedSnipe.length?tiedSnipe[Math.floor(Math.random()*tiedSnipe.length)]:null;
+  else if(tr.f==='snipe'){const snipePool=S.teams.filter(o=>o!==t&&!isleEx(o)&&!lostT(o)&&!o.fin&&(o.drinks||0)<CAP());const minSnipe=snipePool.length?Math.min(...snipePool.map(o=>o.drinks||0)):0;const tiedSnipe=snipePool.filter(o=>(o.drinks||0)===minSnipe);const lead=tiedSnipe.length?tiedSnipe[Math.floor(Math.random()*tiedSnipe.length)]:null;
     await modal({who,e:tr.e,t:tr.t,d:lead?`${lead.name}(원샷 기록이 가장 적은 팀)의 걸린 사람 ${amt('원샷')}!`:'저격할 팀이 없어요.',rec:lead?{pre:[S.teams.indexOf(lead)],only:[S.teams.indexOf(lead)]}:null,x:lead?'🎯 걸린 사람: {ROT}':''})}
-  else if(tr.f==='turtle'){const others=S.teams.filter(o=>o!==t&&!onIsland(o)&&!o.fin&&!lostT(o));const ld=others.sort((a,b)=>(b.laps*24+b.pos)-(a.laps*24+a.pos))[0];
+  else if(tr.f==='turtle'){const others=S.teams.filter(o=>o!==t&&!isleEx(o)&&!o.fin&&!lostT(o));const ld=others.sort((a,b)=>(b.laps*24+b.pos)-(a.laps*24+a.pos))[0];
     if(ld){backN(ld,3);renderBoard()}await modal({who,e:tr.e,t:tr.t,d:ld?`1등 ${ld.name} 3칸 뒤로!`:'뒤로 보낼 팀이 없어요.'})}
   else {backN(t,2);renderBoard();await modal({who,e:tr.e,t:tr.t,d:'꽝! 우리 팀 2칸 뒤로 (도착한 칸 미션은 없어요).'})}
   S.log=`${t.name}: 보물창고 - ${tr.t}`;
@@ -3867,7 +4034,7 @@ async function landHere(t,dbl,depth){
   const cell=cellAt(t.pos);
   if(depth===0&&turnLost===t)return ghostTurn(t,dbl);
   if(depth===0&&lostStop(t)){toast(`${t.name} 탈락! 칸 미션은 쉬어요`);return {again:false,done:false}} // ⏸️ 멈춤 모드: 이번 차례 결투로 탈락하면 바로 멈춰요
-  if(cell.k==='start'&&!JURU()&&t.lastDir!==-1&&!t.viaTaxi)grantPass(t);t.viaTaxi=false; // 뒤로 가다 출발 칸에 멈춘 건 '딱 멈춤' 보상 없음
+  if(cell.k==='start'&&!JURU()&&t.lastDir!==-1&&!t.viaTaxi){addShard(t,2);toast(`🏁 ${t.name} 출발 칸 딱 멈춤! 🧩 방패 조각 +2`)}t.viaTaxi=false; // 뒤로 가다 출발 칸에 멈춘 건 '딱 멈춤' 보상 없음
   if(cell.k==='taxi')return taxiRide(t,dbl,depth);
   let again=dbl,chain=false;
   if(cell.k==='treasure')return openChest(t,dbl,depth);
@@ -3881,28 +4048,28 @@ async function landHere(t,dbl,depth){
     if(g.swap){
       const others=S.teams.filter(o=>o!==t&&!o.fin&&!lostT(o)); // 이미 골인했거나 탈락한 팀과는 안 바꿔요
       leader=others.length?others.reduce((m,o)=>(o.laps*24+o.pos)>(m.laps*24+m.pos)?o:m,others[0]):null;
-      if(!leader||t.laps*24+t.pos>=leader.laps*24+leader.pos){d=leader?'이미 우리 팀이 1등! 대신 면제권 하나 획득.':'자리를 바꿀 팀이 없어요. 대신 면제권 하나 획득.';leader=null}
+      if(!leader||t.laps*24+t.pos>=leader.laps*24+leader.pos){d=leader?'이미 우리 팀이 1등! 대신 🧩 방패 조각 +1.':'자리를 바꿀 팀이 없어요. 대신 🧩 방패 조각 +1.';leader=null}
       else d=`지금 1등인 ${JWA(leader.name)} 자리(칸과 바퀴 수)를 통째로 바꿔요.`;
     }
     let lead=null;
-    if(g.k==='leader'){lead=S.teams.filter(o=>o!==t&&!onIsland(o)&&!o.fin&&!lostT(o)&&(o.drinks||0)<CAP()).sort((a,b)=>(a.drinks||0)-(b.drinks||0))[0]||null;
+    if(g.k==='leader'){lead=S.teams.filter(o=>o!==t&&!isleEx(o)&&!o.fin&&!lostT(o)&&(o.drinks||0)<CAP()).sort((a,b)=>(a.drinks||0)-(b.drinks||0))[0]||null;
       d=lead?`${lead.name}의 걸린 사람 원샷! (원샷 기록이 가장 적은 팀)`:'저격할 팀이 없어요.'}
     if(g.k==='soloox'){gctx.ox=oxSolo()}
     if(alone(g.k,t))gctx.noVs=true;
-    if(gctx.noVs){await modal({who:whoLine(t)+' · 황금카드',e:'🏝️',t:'상대가 없어요',d:`${g.t}: 같이 할 상대가 모두 무인도에 있거나 탈락했어요! 이번 카드는 쉬어가요.`});S.log=`${t.name}: ${g.t} (상대 없음)`;return {again,done:false}}
+    if(gctx.noVs){await modal({who:whoLine(t)+' · 황금카드',e:'🏝️',t:'상대가 없어요',d:`${g.t}: 같이 할 상대가 모두 탈락했어요! 이번 카드는 쉬어가요.`});S.log=`${t.name}: ${g.t} (상대 없음)`;return {again,done:false}}
     if(gctx.vs){await spinPick(gctx.vs,t);if(!/\svs\s/i.test(d))vsFx(t,gctx.vs)} /* ⚔️ 상대 팀은 돌림판으로 → ‘누구 vs 누구’ 카드는 카드가 열릴 때 선수 이름으로 VS 띠 */
     await modal({who:whoLine(t)+' · 황금카드'+scope(g.t),e:g.e,t:g.t,d,gold:true,act:makeAct(g.k,t,gctx),rec:withWho(recFor(g.t,t,{vs:gctx.vs,lead,swapFail:!!g.swap&&!leader}),t,gctx),x:[pickLine(d)].filter(Boolean).join('\n')});
     if(g.mv){const ps=await step(t,g.mv);if(ps)toast(`${t.name} 한 바퀴! 👏`);if(isFin(t))return {again:false,done:true};chain=true}
     if(g.to!=null){const prevPos=t.pos;t.pos=((Number(g.to)||0)%24+24)%24;t.isle=false;t.isleTry=false;t.skip=0;t.lastDir=-1;renderBoard();if(prevPos!==t.pos)_ST(()=>landFx(t),60)}
     if(leader){swapSpots(t,leader);renderBoard()}
     if(g.island){t.skip=1;t.isle=true;again=false}
-    if(g.pass)grantPass(t);
+    if(g.pass){addShard(t,2);toast(`🧩 ${t.name} 방패 조각 +2`)}
     if(g.k==='again2')again=true;
-    if(g.swap&&!leader)grantPass(t);
+    if(g.swap&&!leader){addShard(t,1);toast(`🧩 ${t.name} 방패 조각 +1`)}
     if(g.k==='luck'){if((t.drinks||0)>0&&t.drinks<CAP()){t.drinks--;t.gl=Math.max(0,(t.gl||0)-1);confetti(30);sfx('ding');stagePop('🍀',`${t.name} 한 잔 −1!`,t.color,'win',1600);toast(`🍀 ${t.name} 원샷 기록 −1`)}else toast('지울 기록이 없어요')}
     if(g.k==='mercy'){const l=S.teams.filter(o=>(o.drinks||0)>0&&o.drinks<CAP()).sort((a,b)=>b.drinks-a.drinks)[0];if(l){l.drinks--;l.gl=Math.max(0,(l.gl||0)-1);confetti(30);sfx('ding');stagePop('⚖️',`${l.name} 한 잔 −1!`,l.color,'win',1600);toast(`⚖️ ${l.name} 원샷 기록 −1`)}}
-    if(g.k==='underdog'){const al=S.teams.filter(o=>!lostT(o)&&!onIsland(o)).sort((a,b)=>(b.drinks||0)-(a.drinks||0)||(a.laps*24+a.pos)-(b.laps*24+b.pos));const u=al[0]||t;grantPass(u);spotTeams([S.teams.indexOf(u)]);toast(`🤗 ${u.name} 힘내요! 면제권 하나`)} // 따라잡기: 한 잔 기준 꼴찌를 도와요
-    if(g.k==='dictator'){boomFx();clinkFx();const oth=S.teams.map((_,i)=>i).filter(i=>i!==S.teams.indexOf(t)&&!onIsland(S.teams[i])&&!lostT(S.teams[i]));spotTeams(oth);toast(`👑 ${t.name} 독재자의 건배! 나 빼고 모두 원샷!!`)}
+    /* 🤗 꼴찌 응원은 카드 안에서 (룰렛) */
+    if(g.k==='dictator'){boomFx();clinkFx();const oth=S.teams.map((_,i)=>i).filter(i=>i!==S.teams.indexOf(t)&&!isleEx(S.teams[i])&&!lostT(S.teams[i]));spotTeams(oth);toast(`👑 ${t.name} 독재자의 건배! 나 빼고 모두 원샷!!`)}
     if(g.k==='solo_curse'){boomFx();spotTeams([S.teams.indexOf(t)]);toast(`💀 ${t.name} 나 혼자 독박 2잔 당첨!!`)}
     if(g.k==='chaos_swap'){
       const al=S.teams.filter(o=>!lostT(o)&&!o.fin);
@@ -3929,8 +4096,8 @@ async function landHere(t,dbl,depth){
       if(targets.length){const tg=targets[Math.floor(Math.random()*targets.length)];tg.halfRoll=true;spotTeams([S.teams.indexOf(tg)]);cutIn(`✂️ ${tg.name} 다음 주사위 반토막!`,tg.color);toast(`✂️ ${tg.name} 다음 주사위 이동 반토막!`);}
       else toast('✂️ 반토막을 걸 대상 팀이 없어요!');
     }
-    if(g.k==='turtle'){let k2=1,nx=S.teams[(S.cur+1)%S.teams.length];while((onIsland(nx)||lostT(nx)||nx.fin)&&k2<S.teams.length){k2++;nx=S.teams[(S.cur+k2)%S.teams.length]}
-      if(nx===t){grantPass(t);toast('🐢 보낼 팀이 없어서 대신 면제권 하나')}else{backN(nx,2);renderBoard();sfx('lose');spotTeams([S.teams.indexOf(nx)]);mvPop(nx,-2);toast(`🐢 ${nx.name} 2칸 뒤로`)}}
+    if(g.k==='turtle'){let k2=1,nx=S.teams[(S.cur+1)%S.teams.length];while((isleEx(nx)||lostT(nx)||nx.fin)&&k2<S.teams.length){k2++;nx=S.teams[(S.cur+k2)%S.teams.length]}
+      if(nx===t){addShard(t,1);toast('🐢 보낼 팀이 없어서 대신 🧩 방패 조각 +1')}else{backN(nx,2);renderBoard();sfx('lose');spotTeams([S.teams.indexOf(nx)]);mvPop(nx,-2);toast(`🐢 ${nx.name} 2칸 뒤로`)}}
     S.log=`${t.name}: 황금카드 - ${g.t}`;
     if(chain&&depth<2){toast(`${cellAt(t.pos).e} ${cellAt(t.pos).t} 칸 도착! 미션 진행`);await sleep(reduce?0:500);
       const r=await landHere(t,false,depth+1);if(r.done)return r;again=again||r.again;if(t.skip)again=false}
@@ -3938,11 +4105,13 @@ async function landHere(t,dbl,depth){
     if(cell.k==='island'){t.skip=1;t.isle=true;again=false}
     if(cell.k==='again')again=true;
     const x=''; /* 더블 안내는 주사위 연출에서 이미 보여 줘요 */
+    {const ck=gameKeyOf(cell);if(ck){S._gHist=(S._gHist||[]).concat(ck).slice(-10)}}
+    if(S.mixOn!==false)(S._landed=S._landed||[]).push(t.pos);
     const ctx={};if(cell.k==='ox'||cell.k==='soloox')ctx.ox=oxSolo();
     let d=cell.k==='ox'?cell.d:cell.k==='bal'?TP().bal[Math.floor(Math.random()*TP().bal.length)]+'? 셋 세고 우리 팀원 전원이 동시에 손가락으로 A(왼쪽) 또는 B(오른쪽)를 가리켜요. 전원이 같은 쪽이면 면제권, 한 명이라도 갈리면 걸린 사람 원샷.':fill(cell.d,t,ctx);
     if(SOLO()&&SOLO_RAND[cell.k]){const x=SOLO_RAND[cell.k]();if(x)d=x}
     if(alone(cell.k,t))ctx.noVs=true;
-    if(ctx.noVs){await modal({who:whoLine(t),e:'🏝️',t:'상대가 없어요',d:`${cell.t}: 같이 할 상대가 모두 무인도에 있거나 탈락했어요! 이번엔 쉬어가요.`});S.log=`${t.name}: ${cell.t} (상대 없음)`;return {again,done:false}}
+    if(ctx.noVs){await modal({who:whoLine(t),e:'🏝️',t:'상대가 없어요',d:`${cell.t}: 같이 할 상대가 모두 탈락했어요! 이번엔 쉬어가요.`});S.log=`${t.name}: ${cell.t} (상대 없음)`;return {again,done:false}}
     if(ctx.vs){await spinPick(ctx.vs,t);if(!/\svs\s/i.test(d))vsFx(t,ctx.vs)}
     await modal({who:whoLine(t)+scope(cell.t),e:cell.e,t:cell.t,d,rec:withWho(recFor(cell.t,t,{vs:ctx.vs}),t,ctx),act:makeAct(cell.k,t,ctx),x:[pickLine(d),x].filter(Boolean).join('\n')});
     S.log=`${t.name}: ${cell.t}`;
@@ -3964,6 +4133,14 @@ $('boostBtn').onclick=()=>{if(busy||S.boost)return;const i=S.cur,t=S.teams&&S.te
   const card=document.querySelectorAll('#chips .tcard')[i];if(card){card.classList.remove('bump');void card.offsetWidth;card.classList.add('bump')}};
 // 🥃 바로 마시는 한 잔 (무인도·데킬라): 마실 시간 화면을 띄우고 앱이 마실 사람을 골라요
 function islandDrink(t,why){try{const ti=S.teams.indexOf(t);const nm=SOLO()?null:pickMember(t);if(nm)notePd(t,[nm]);window.__drinkTi=[ti];window.__drinkP=drinkFx([`🥃 ${t.name}${nm?' '+nm:''} 한 잔! (${why})`],0);return window.__drinkP}catch(e){return null}}
+
+// 🏝️🌵 차례 버튼(1잔 내고 탈출 · 데킬라 부스트): 차례가 넘어간 뒤(바쁨이 끝난 뒤)에도 다시 확인해요 — 앞 차례 진행 중에 숨김으로 정해져 무인도 팀이 탈출 주사위만 보이던 문제
+function updTurnBtns(){if(!S||!S.teams)return;const bb=$('boostBtn'),ib=$('isleBtn'),T=S.teams[S.cur];const can=S.phase==='play'&&T&&!busy&&!JURU()&&!lostT(T); /* 🌵 데킬라 파벌만 자진 1잔 부스트 · 🏝️ 무인도 차례엔 1잔 내고 탈출 */
+   if(bb){const h=!(can&&S.facOn!==false&&T.fac==='tequila'&&!T.isleTry),tx=S.boost?'🌵 슬래머 장전 완료! (이번 주사위 +2칸)':'🌵 데킬라 슬래머 (한 잔 마시고 이동 +2칸)';if(bb.hidden!==h)bb.hidden=h;if(bb.disabled!==!!S.boost)bb.disabled=!!S.boost;if(bb.textContent!==tx)bb.textContent=tx}
+   if(ib){const h=!(can&&T.isleTry&&T.isle);if(ib.hidden!==h)ib.hidden=h}} /* 바뀔 때만 건드려요 (폰 전송이 쓸데없이 돌지 않게) */
+let phKey=null; /* 📱 폰이 들어오거나 나가서 연타·순발력 가능 여부가 바뀌면 판 위 칸 이름도 바꿔요 (차례 사이에만) */
+setInterval(()=>{try{if(S.phase!=='play')return;updTurnBtns();const k=String(hasPersonalPhones());if(phKey===null){phKey=k;return}
+  if(k!==phKey&&!busy&&!$('modal').classList.contains('on')&&!$('pick').classList.contains('on')&&!$('drinkFx')){phKey=k;buildBoard();renderBoard()}}catch(e){}},400);
 $('isleBtn').onclick=async()=>{const t=S.teams[S.cur];if(busy||!t||!t.isleTry||!t.isle||JURU())return;
   addDrink(S.cur);t.isle=false;t.isleTry=false;t.isleTurns=0;t.skip=0;S.log=`🏝️ ${t.name} 1잔 내고 무인도 탈출!`;toast(`🏝️ ${t.name} 1잔 마시고 탈출! 이제 굴려요`);save();renderBoard();
   const p=islandDrink(t,'무인도 탈출');if(p)await p;renderBoard()};
@@ -3999,7 +4176,7 @@ $('rollBtn').onclick=async()=>{
   // 🤠 버번 신봉자: 주사위 합 10 이상이면 지나가는 경로의 모든 상대 팀을 1칸씩 뒤로!
   if(S.facOn!==false&&t.fac==='bourbon'&&(a+b)>=10){
     const pathSet=new Set();for(let s=1;s<=mv;s++)pathSet.add((t.pos+s)%24);
-    const hit=S.teams.filter(o=>o!==t&&!lostT(o)&&!onIsland(o)&&!o.fin&&pathSet.has(o.pos));
+    const hit=S.teams.filter(o=>o!==t&&!lostT(o)&&!isleEx(o)&&!o.fin&&pathSet.has(o.pos));
     if(hit.length){hit.forEach(o=>backN(o,1));toast(`🤠 ${t.name}(옥수수즙 마니아) 켄터키 불도저! 경로 위 ${hit.map(o=>o.name).join('·')} 1칸씩 밀어냄!`)}
   }
   const passed=await step(t,mv,{roll:1});
@@ -4020,7 +4197,7 @@ async function afterMove(t,dbl,passed){turnLost=lostT(t)?t:null;
   // 🤜🤛 다른 팀 말과 같은 칸에서 만나면 즉석 결투 (출발 칸·무인도·유령 제외)
   let skipLand=false;
   {const here=cellAt(t.pos),duelCell=['duel','react','dicebattle','memory','island'].includes(here.k); // 무인도 칸에선 마주침 결투 없음
-   const met=(S.turnNo<=S.teams.length||duelCell||(S.teams.length>=5&&(S.rnd||0)<2))?[]:S.teams.filter(o=>o!==t&&o.pos===t.pos&&t.pos!==0&&!onIsland(o)&&!o.fin&&!lostT(o)&&!lostT(t));
+   const met=(S.turnNo<=S.teams.length||duelCell||(S.teams.length>=5&&(S.rnd||0)<2))?[]:S.teams.filter(o=>o!==t&&o.pos===t.pos&&t.pos!==0&&!isleEx(o)&&!o.fin&&!lostT(o)&&!lostT(t));
     if(met.length){const o=met[Math.floor(Math.random()*met.length)];sfx('go');
       if(!JURU()&&S.facOn!==false&&t.fac==='rum'){
         if((o.shards||0)>0){safeDeductShard(o,1);addShard(t,1);toast(`🏴‍☠️ ${t.name}(설탕물 해적) 약탈 성공! ${o.name}의 🧩 방패 조각 1개 강탈!`)}
@@ -4070,6 +4247,7 @@ async function goalIn(x){S.moves=[];if(await finish(x))return;
   if(!JURU()&&S.teams.filter(o=>!lostT(o)).length<=1){await endByElimination();return}
   await endTurn(false)}
 async function endTurn(again){S.moves=[];
+  if(S._landed&&S._landed.length){const ch=[...new Set(S._landed)].map(i=>rerollCell(i)).filter(Boolean);S._landed=[];if(ch.length){buildBoard();renderBoard();try{toast(`🔄 칸 미션 바뀜: ${ch.map(c=>`${c[0]} → ${c[1]}`).join(' · ')}`)}catch(e){}}}
   if(!again||S.teams[S.cur].fin||lostStop(S.teams[S.cur]))advance();
   else S.log+=' · 한 번 더';
   S.pend=null;save();

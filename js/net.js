@@ -231,7 +231,7 @@ function snapshot() {
       x: shown($('mX')) ? $('mX').textContent : '', q: shown($('mQ')) ? $('mQ').textContent : '',
       def, box: shown(box) ? blocks(box, def) : [],
       sw: box.dataset.sw || '', swh: box.dataset.swh || '', react: box.dataset.react || '', react2: box.dataset.react2 || '', tap: box.dataset.tap || '',
-      minority: box.dataset.minority || '', timebomb: box.dataset.timebomb || '', relay: box.dataset.relay || '', relaySeats: box.dataset.relay ? relaySeats() : null, bets: jsonOr(box.dataset.bets, null), betBy: box.dataset.bets ? (window.__bets || {}) : null,
+      pour: jsonOr(box.dataset.pour, null), minority: box.dataset.minority || '', timebomb: box.dataset.timebomb || '', relay: box.dataset.relay || '', relaySeats: box.dataset.relay ? relaySeats() : null, bets: jsonOr(box.dataset.bets, null), betBy: box.dataset.bets ? (window.__bets || {}) : null,
       act: shown($('mAct')) ? { rid: srid('act'), label: $('mAct').textContent, dis: $('mAct').disabled } : null,
       reroll: shown($('mReroll')) ? srid('reroll') : null,
       timer: shown($('mTimer')) ? { rid: srid('timer'), label: $('mTimer').textContent } : null,
@@ -351,6 +351,8 @@ function run(c) {
       const now = Date.now(), w = tapWin[team] && now - tapWin[team].t < 1000 ? tapWin[team] : (tapWin[team] = { t: now, n: 0 }); const n = Math.min(25, Math.max(0, +c.n || 0), 25 - w.n); // 👆 1초에 25번까지만 (여럿이 같이 눌러도 넉넉하게)
       if (n > 0) { w.n += n; b.__tap(+team, n, c.nick ? String(c.nick).slice(0, 8) : ''); } return; }
     case 'react2': { if (team == null) break; const b = $('mBox'); if (b.__react2) b.__react2(+team, +c.r, +c.ms, c.nick ? String(c.nick).slice(0, 8) : ''); return; }
+    // 🍺 술잔 채우기: 차례 팀 폰이 직접 잰 시간 (통신 지연과 상관없이 공정)
+    case 'pour': { if (team == null) break; const b = $('mBox'); if (b.__pour && b.dataset.pour) b.__pour(+team, Math.max(0, Math.min(9000, +c.ms || 0)), +c.r); return; }
     // 🤫 소수결: 팀마다 한 표
     case 'minority': { if (team == null) break; const b = $('mBox'); if (b.__minority && b.dataset.minority) b.__minority(c.pid, +team, +c.v); break; }
     // 💣 시한폭탄: 폭탄을 든 팀 폰만 던질 수 있어요
