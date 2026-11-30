@@ -950,9 +950,10 @@ body.bigtv .intro .in-box{zoom:1.25}
 
 
 /* 🔤 칸 이름표: 네 변 모두 같은 길이 (세로로 긴 칸은 너무 작고, 가로로 긴 칸은 옆 칸에 가려 잘리던 것) · 살짝 띄워서 옆 칸에 안 가려요 */
-#board .cell:not(.corner) .sign{width:var(--sw,62%)!important;height:var(--sh,135%)!important;flex-direction:column!important;gap:1px!important;transform:translate(-50%,-50%) translateZ(2px) rotate(-45deg) scaleY(1.3)!important}
-#board .cell.side-l:not(.corner) .sign,#board .cell.side-r:not(.corner) .sign{--sw:54%;--sh:118%}
-#board .cell.side-b:not(.corner) .sign,#board .cell.side-t:not(.corner) .sign{--sw:114%;--sh:56%}
+/* 🔤 칸 이름은 발판 방향(긴 쪽)을 따라: 가로로 긴 칸은 그대로, 세로로 긴 칸은 -90°. 화면에서 비스듬히 읽혀요 (거꾸로 되는 칸 없음) */
+#board .cell:not(.corner) .sign{flex-direction:row!important;gap:2px!important}
+#board .cell.side-l:not(.corner) .sign,#board .cell.side-r:not(.corner) .sign{width:90%!important;height:84%!important;transform:translate(-50%,-50%) translateZ(2px)!important}
+#board .cell.side-b:not(.corner) .sign,#board .cell.side-t:not(.corner) .sign{width:190%!important;height:40%!important;transform:translate(-50%,-50%) translateZ(2px) rotate(-90deg)!important}
 #board .cell:not(.corner) .sign .t{white-space:normal!important;word-break:keep-all!important;overflow-wrap:normal!important;text-align:center;line-height:1.05!important;max-width:100%!important;overflow:visible!important}
 #board .cell:not(.corner) .sign .e{order:-1;line-height:1}
 #board .cell .toks{transform:translateZ(4px)}
@@ -962,6 +963,15 @@ body.bigtv .intro .in-box{zoom:1.25}
 .pourg .pourf{position:absolute;left:0;right:0;bottom:0;height:0;background:#f2b705;opacity:.9}
 .pourg .pourl{position:absolute;left:-4px;right:-4px;height:0;border-top:4px dashed #e2571e}
 .pairgrid{grid-template-columns:repeat(6,1fr)!important}.pairgrid button{font-size:26px;min-height:54px}.pairgrid button.up{background:#fff6d6}.pairgrid button:disabled{opacity:.45}
+
+.pourpct{font:400 34px/1.1 "Black Han Sans",sans-serif;margin:4px 0}
+.pourtv{position:fixed;left:0;right:0;top:110px;z-index:17;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+@media (min-width:1100px) and (min-aspect-ratio:5/4){.pourtv{right:628px}}
+.pourtv .pourtn{font:800 clamp(22px,2.2vw,40px)/1.2 "Pretendard",sans-serif;color:#fff;background:rgba(24,16,44,.86);padding:8px 20px;border-radius:16px}
+.pourg.big{width:clamp(130px,11vw,200px);height:clamp(180px,16vw,280px);border:8px solid #8fa6bd;border-top:none;border-radius:0 0 34px 34px;background:rgba(255,255,255,.88);box-shadow:0 16px 36px rgba(0,0,0,.3)}
+.pourg.big .pourf{opacity:.92;box-shadow:inset 0 10px 0 rgba(255,255,255,.55)}
+.pourg.big .pourl{border-top:6px dashed #1d1530}.pourg .pourtg{position:absolute;right:-6px;top:-30px;font:800 16px/1 "Pretendard",sans-serif;color:#e2571e;background:#fff;padding:3px 8px;border-radius:10px;white-space:nowrap}
+.pourg.big.spill{animation:spillShake .4s ease 2}@keyframes spillShake{0%,100%{transform:none}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
 </style>
 </head>
 <body>
@@ -1102,13 +1112,13 @@ const CELLS=[
  {e:'⚔️',t:'랜덤 결투',d:'{me} vs {them}! 👆연타 · ⚡순발력 · 🎲주사위 · 🔢업다운 · 🎯근접 중 하나가 랜덤으로 나와요. 진 쪽은 원샷 + 1칸 뒤로 (이긴 팀은 제자리).',k:'duel'},
  {e:'🎡',t:'룰렛',d:'아래 버튼을 누르면 앱이 아무 팀이나 하나 뽑아요. 당첨된 팀 원샷!',k:'roulette'},
  {e:'🃏',t:'황금카드',k:'gold'},
- {e:'🏝️',t:'무인도',d:'무인도 표류! 다음 차례에 [🎲 더블 탈출 도전] 또는 [🥃 1잔 마시고 즉시 탈출] 중 선택해요. 더블 실패 시 1잔 후 대기(최대 2턴).',k:'island'},
+ {e:'🏝️',t:'무인도',d:'무인도 표류! 최대 2턴 갇혀요. 차례마다 🎲 더블이 나오면 탈출, 실패하면 1잔. 갇혀 있어도 다른 미션은 같이 해요.',k:'island'},
  {e:'💣',t:'전원 시한폭탄',d:'전원 참가! 폭탄을 받은 팀은 암산 한 문제를 맞히고 다른 팀에게 폭탄을 던지세요 (터지면 그 팀에서 앱이 고른 사람이 마셔요). 마지막 3초 암전 후 폭발 시 보유 팀 원샷!',k:'timebomb'},
  {e:'🤝',t:'합동',d:'우리 팀 + {vsTeam} 합동 미션! 💞 이심전심(주제와 보기 4개 중 두 팀 선수가 몰래 같은 걸 고르면 성공, 기회 2번) 또는 👆 합동 연타(두 팀이 5초 함께 연타해 목표 넘기기) 중 하나. 성공하면 두 팀 모두 🧩 방패 조각 +1, 실패하면 두 팀 각각 걸린 사람 원샷.',k:'joint'},
  {e:'🃏',t:'황금카드',k:'gold'},
  {e:'⚡',t:'순발력 대결',d:'{me} vs {them}! 각자 자기 팀 폰(폰이 없으면 게임판 버튼)에 손가락 준비. 🟢초록으로 바뀌는 순간 더 빨리 누르는 쪽이 이겨요! 초록 전에 누르면 부정출발! 3판 2선승, 진 사람이 원샷 + 1칸 뒤로.',k:'react'},
  {e:'🎲',t:'주사위 서바이벌',d:'모든 팀 참가! 팀마다 자기 폰으로 주사위를 굴려요. 가장 낮은 팀은 걸린 사람 원샷 + 2칸 뒤로. 꼴찌가 여럿이면 그 팀들끼리 다시 굴려요.',k:'diceall'},
- {e:'🤫',t:'소수결 눈치',d:'모든 팀 참가! 10초 안에 [1·2·3] 중 하나를 비밀 투표. 최다 선택 팀은 원샷, 최소 선택(소수결) 팀은 🧩 방패 조각 +1!',k:'minority'},
+ {e:'🎁',t:'보물창고',d:'상자 3개 중 하나를 골라요! 택시권·저격권·한 번 더·기록 −1·방패 조각 등 무엇이 들었을지는 열어 봐야 알아요.',k:'treasure'},
  {e:'🧩',t:'주류 상식 초성',d:'12초 안에 초성 맞히기! 💡힌트 있음 · 여러 번 입력 OK. 맞히면 🛡️ 면제권 · 못 맞히면 우리 팀 걸린 사람 원샷.',k:'chosung'},
  {e:'🃏',t:'황금카드',k:'gold'},
  {e:'👆',t:'연타 레이스',d:'모든 팀 참가! 팀마다 앱이 고른 한 명이 3·2·1 뒤 5초 동안 팀 폰 버튼을 최대한 많이 눌러요. 누른 횟수가 게임판에서 경주해요. 꼴찌 팀은 걸린 사람 원샷.',k:'tap'},
@@ -1126,7 +1136,7 @@ const GOLD=[
  {e:'🔙',t:'3칸 뒤로',d:'3칸 뒤로 이동! 도착한 칸 미션도 진행해요.',mv:-3},
  {e:'🏁',t:'출발로',d:'출발 칸으로 바로 이동. 바퀴 수는 그대로예요.',to:0},
  {e:'⏩',t:'2칸 앞으로',d:'2칸 앞으로 이동! 도착한 칸 미션도 진행해요.',mv:2},
- {e:'🏝️',t:'무인도행',d:'무인도 표류! 다음 차례에 [🎲 더블 탈출 도전] 또는 [🥃 1잔 마시고 즉시 탈출] 중 선택해요. 더블 실패 시 1잔 후 대기(최대 2턴).',to:6,island:true},
+ {e:'🏝️',t:'무인도행',d:'무인도 표류! 최대 2턴 갇혀요. 차례마다 🎲 더블이 나오면 탈출, 실패하면 1잔. 갇혀 있어도 다른 미션은 같이 해요.',to:6,island:true},
  {e:'🎯',t:'지목 결투',d:'뽑은 팀이 원하는 상대 팀을 직접 지목해 즉석 1:1 랜덤 결투! 진 쪽은 걸린 사람 원샷 + 1칸 뒤로.',k:'pickduel'},
  {e:'🛡️',t:'방패 조각 대방출',d:'모두에게 행운을! 살아있는 모든 팀에게 🧩 방패 조각 +2개씩 지급! (4개 모이면 🛡️ 면제권 합체)',k:'shardrain'},
  {e:'🎰',t:'개인 잭팟 룰렛',d:'이번 선수 혼자 돌리는 하이리스크 하이리턴 룰렛! [대박: 🛡️면제권+1 & 🧩+2] vs [중박: 🧩+2] vs [꽝: 나 혼자 원샷!]',k:'solojackpot'},
@@ -1679,12 +1689,16 @@ const VS_NEW={
   // 🍺 타이밍 술잔 채우기: 차오르는 술잔을 목표선에서 멈춰요 (넘치면 꽝) · 폰은 폰이 직접 시간을 재요
   pour(box,A,B,done,cap){const tgt=55+Math.floor(Math.random()*36),DUR=2600;cap.textContent=`🍺 목표선 ${tgt}%! 차오르는 술잔을 목표선에서 멈춰요 (넘치면 꽝)`;
     const P=[A,B],sc=new Map();let ti=0,t0=0,raf=0,live=false,round=0;const s0=MSEQ;
-    const who=mk('div','oxq','');const g=mk('div','pourg');const f=mk('i','pourf');const ln=mk('b','pourl');ln.style.bottom=tgt+'%';g.append(f,ln);const pct=mk('div','big-num','0%');
+    const who=mk('div','oxq','');const g=mk('div','pourg');const f=mk('i','pourf');const ln=mk('b','pourl');ln.style.bottom=tgt+'%';g.append(f,ln);const pct=mk('div','pourpct','0%');
+    /* 📺 게임판 위에도 큰 술잔 (숫자 대신) */
+    document.querySelectorAll('.pourtv').forEach(x=>x.remove());const tv=document.createElement('div');tv.className='pourtv';const tg2=document.createElement('div');tg2.className='pourg big';const tf=document.createElement('i');tf.className='pourf';const tl=document.createElement('b');tl.className='pourl';tl.style.bottom=tgt+'%';const tlab=document.createElement('span');tlab.className='pourtg';tlab.textContent=`목표 ${tgt}%`;tl.appendChild(tlab);tg2.append(tf,tl);const tname=document.createElement('div');tname.className='pourtn';tv.append(tname,tg2);document.body.appendChild(tv);
+    const tvSet=(h,col,txt)=>{tf.style.height=h+'%';if(col)tf.style.background=col;if(txt!=null)tname.textContent=txt};
+    const tvKill=setInterval(()=>{if(MSEQ!==s0||!$('modal').classList.contains('on')){tv.remove();clearInterval(tvKill)}},300);
     const go=mbtn('▶ 따르기 시작',null,'btn fill');go.style.cssText='width:100%;font-size:20px';const stop=mbtn('✋ 멈춰!',null,'btn fill');stop.dataset.teams='board';stop.style.cssText='width:100%;font-size:24px';stop.hidden=true;const log=mk('p','cap','');
     box.append(who,g,pct,go,stop,log);
-    const setTurn=()=>{const tm=P[ti];who.textContent=`🍺 ${tm.name} 차례`;who.style.color=inkOf(tm.color);f.style.height='0%';f.style.background=tm.color;pct.textContent='0%';go.textContent=`▶ ${tm.name} 따르기 시작`;go.hidden=false};
+    const setTurn=()=>{const tm=P[ti];who.textContent=`🍺 ${tm.name} 차례`;who.style.color=inkOf(tm.color);f.style.height='0%';f.style.background=tm.color;pct.textContent='0%';tvSet(0,tm.color,`🍺 ${tm.name} 차례`);go.textContent=`▶ ${tm.name} 따르기 시작`;go.hidden=false};
     const finish=(ms)=>{if(!live)return;live=false;cancelAnimationFrame(raf);delete box.dataset.pour;stop.hidden=true;const tm=P[ti];const v=Math.round(Math.max(0,ms)/DUR*1000)/10;
-      f.style.height=Math.min(100,v)+'%';const spill=v>100;pct.textContent=spill?'💦 넘쳤어요!':`${v}%`;sc.set(tm,spill?999:Math.abs(v-tgt));
+      f.style.height=Math.min(100,v)+'%';const spill=v>100;pct.textContent=spill?'💦 넘쳤어요!':`${v}%`;tvSet(Math.min(100,v),null,spill?`💦 ${tm.name} 넘쳤다!`:`🍺 ${tm.name} ${v}%`);tg2.classList.toggle('spill',spill);sc.set(tm,spill?999:Math.abs(v-tgt));
       try{stagePop(spill?'💦':'🍺',spill?`${tm.name} 넘쳤다!`:`${tm.name} ${v}% (목표 ${tgt}%)`,spill?'#2b7fd0':tm.color,spill?'boom':'flash',1100)}catch(e){}
       log.textContent=P.filter(o=>sc.has(o)).map(o=>`${o.name} ${sc.get(o)>=999?'넘침':'차이 '+sc.get(o).toFixed(1)}`).join(' · ');
       _ST(()=>{if(MSEQ!==s0)return;if(ti===0){ti=1;setTurn();return}
@@ -1692,12 +1706,12 @@ const VS_NEW={
         const w=a<b?A:B,l=w===A?B:A;done(w,l,`🍺 목표 ${tgt}% · ${A.name} ${a>=999?'넘침':'차이 '+a.toFixed(1)} / ${B.name} ${b>=999?'넘침':'차이 '+b.toFixed(1)}`)},reduce?200:1400)};
     box.__pour=(team,ms,r)=>{if(!live||r!==round||team!==S.teams.indexOf(P[ti]))return;finish(+ms)};
     stop.onclick=()=>{if(live)finish(performance.now()-t0)};
-    go.onclick=async()=>{if(live)return;go.hidden=true;await bigCount(['3','2','1','따라!']);if(MSEQ!==s0)return;round++;live=true;t0=performance.now();const tm=P[ti];
+    go.onclick=async()=>{if(live)return;go.hidden=true;await bigCount(['3','2','1','따라!']);if(MSEQ!==s0)return;round++;live=true;t0=performance.now();const tm=P[ti];tg2.classList.remove('spill');
       box.dataset.pour=JSON.stringify({seq:MSEQ,r:round,t:S.teams.indexOf(tm),tg:tgt,dur:DUR});stop.hidden=vsPh(tm);if(vsPh(tm))log.textContent=`📱 ${tm.name} 폰에서 멈춰요!`;
-      const tick=()=>{if(!live)return;const e=performance.now()-t0;const v=Math.min(130,e/DUR*100);f.style.height=Math.min(100,v)+'%';pct.textContent=v>100?'💦':`${Math.round(v)}%`;if(e>DUR*1.3){finish(e);return}raf=requestAnimationFrame(tick)};tick()};
+      const tick=()=>{if(!live)return;const e=performance.now()-t0;const v=Math.min(130,e/DUR*100);f.style.height=Math.min(100,v)+'%';tvSet(Math.min(100,v));pct.textContent=v>100?'💦':`${Math.round(v)}%`;if(e>DUR*1.3){finish(e);return}raf=requestAnimationFrame(tick)};tick()};
     setTurn()},
   // 🧮 암산 스피드: 문제를 먼저 맞히는 팀이 1점, 2점 먼저 내면 승리 (틀리면 2초 쉬기)
-  math(box,A,B,done,cap){cap.textContent='🧮 화면의 문제를 먼저 맞히면 1점! 2점 먼저 내면 승리 (틀리면 2초 쉬기)';
+  math(box,A,B,done,cap){cap.textContent='🧮 화면의 문제를 먼저 맞히면 1점! 2점 먼저 내면 승리 (틀리면 2초 쉬기 · 최대 5문제)';
     const P=[A,B],pt=new Map([[A,0],[B,0]]),lock=new Map();let ans=0,open=false,qn=0;const s0=MSEQ;
     const q=mk('div','big-num','🧮');const sb=mk('div','oxq','');const rows=mk('div');const cd=mk('div','cd','');box.append(sb,q,cd,rows);
     const mkQ=()=>{const k=Math.random();let a,b,t;if(k<.4){a=11+Math.floor(Math.random()*39);b=11+Math.floor(Math.random()*39);ans=a+b;t=`${a} + ${b}`}else if(k<.7){a=30+Math.floor(Math.random()*60);b=11+Math.floor(Math.random()*(a-11));ans=a-b;t=`${a} − ${b}`}else{a=3+Math.floor(Math.random()*7);b=3+Math.floor(Math.random()*7);ans=a*b;t=`${a} × ${b}`}return t};
@@ -1708,9 +1722,9 @@ const VS_NEW={
       if(v===ans){open=false;pt.set(tm,pt.get(tm)+1);draw();q.textContent=`✅ ${ans}`;try{stagePop('🧮',`${tm.name} 정답! ${ans}`,tm.color,'win',1100)}catch(e){}
         if(pt.get(tm)>=2){const l=tm===A?B:A;return done(tm,l,`🧮 ${A.name} ${pt.get(A)} : ${pt.get(B)} ${B.name}`)}_ST(()=>{if(MSEQ===s0)ask()},reduce?200:1500)}
       else{lock.set(tm,Date.now()+2000);try{stagePop('❌',`${tm.name} ${v} 땡!`,'#d62828','flash',700)}catch(e){}}};
-    const ask=async()=>{qn++;q.textContent='…';await sleep(reduce?100:700);if(MSEQ!==s0)return;q.textContent=mkQ();open=true;try{sfx('go')}catch(e){}let left=20;cd.textContent=String(left);const myQ=qn;
+    const ask=async()=>{qn++;q.textContent='…';await sleep(reduce?100:700);if(MSEQ!==s0)return;q.textContent=mkQ();open=true;try{sfx('go')}catch(e){}let left=15;cd.textContent=String(left);const myQ=qn;
       while(open&&left>0&&MSEQ===s0&&myQ===qn){await sleep(1000);left--;cd.textContent=String(left);try{urgentCd(cd,left)}catch(e){}}
-      if(open&&MSEQ===s0&&myQ===qn){open=false;q.textContent=`⏰ ${ans}`;if(qn>=7){const w=pt.get(A)>=pt.get(B)?A:B;return done(w,w===A?B:A,'🧮 시간 끝')}_ST(()=>{if(MSEQ===s0)ask()},1200)}};
+      if(open&&MSEQ===s0&&myQ===qn){open=false;q.textContent=`⏰ ${ans}`;if(qn>=5){const a2=pt.get(A),b2=pt.get(B);const w=a2>b2?A:b2>a2?B:(Math.random()<.5?A:B);return done(w,w===A?B:A,`🧮 5문제 끝 · ${A.name} ${a2} : ${b2} ${B.name}${a2===b2?' (동점이라 앱이 뽑았어요)':''}`)}_ST(()=>{if(MSEQ===s0)ask()},1200)}};
     draw();ask()},
   // 🎴 카드 짝 맞추기: 12장(6쌍)을 번갈아 2장씩. 짝이면 한 번 더, 짝이 많은 팀 승 (같으면 마지막 짝 찾은 팀)
   pairs(box,A,B,done,cap){cap.textContent='🎴 번갈아 카드 2장씩 뒤집어 짝 찾기! 짝이면 한 번 더 · 짝 많은 팀 승리';
@@ -1725,6 +1739,7 @@ const VS_NEW={
     draw()}};
 
 // 🆕 새 결투 칸 (칸 미션 뽑기에서 나와요)
+const MINORITY_DEF={e:'🤫',t:'소수결 눈치',d:'모든 팀 참가! 10초 안에 [1·2·3] 중 하나를 비밀 투표. 최다 선택 팀은 원샷, 최소 선택(소수결) 팀은 🧩 방패 조각 +1!',k:'minority'}; /* 🤫 모서리에서 일반 칸 뽑기 후보로 옮겼어요 */
 const VS_DEFS=[
  {e:'🃏',t:'블랙잭 21',k:'vs_bj',d:'{me} vs {them}! 주사위 2개로 시작해 하나씩 더 굴릴지 멈출지 골라 21에 가깝게 (넘으면 버스트). 진 쪽은 원샷 + 1칸 뒤로.'},
  {e:'🍺',t:'술잔 채우기',k:'vs_pour',d:'{me} vs {them}! 차오르는 술잔을 목표선에서 멈추기 (넘치면 꽝). 더 가까운 쪽 승리, 진 쪽은 원샷 + 1칸 뒤로.'},
@@ -1736,14 +1751,16 @@ function cellPool(){const fromC=k=>(JURU()?JURU_CELLS:CELLS).find(c=>c.k===k),fr
   const ks=JURU()?['duel','react','timebomb','tap','diceall','ox','pdj']:['duel','react','memory','joint','ox','roulette','timebomb','diceall','tap','nearall','nbomb','chosung','stopwatch','relay'];
   const L=ks.map(fromC).filter(Boolean);
   if(!JURU())['stopwatch5','soloox','hilo'].map(fromG).filter(Boolean).forEach(c=>L.push(c));
+  if(!JURU())L.push(MINORITY_DEF);
   if(!JURU())L.push({e:'🔢',t:'업다운',d:'1~50 숨은 숫자를 4번 안에 맞혀요! 맞히면 🛡️ 면제권, 실패하면 걸린 사람 원샷.',k:'updown'});
   VS_DEFS.forEach(d=>L.push(vsDef(d)));return L}
 // 🎲 게임 시작: 칸 분류는 그대로, 칸마다 미션을 섞어서 판마다 다른 판 (겹치지 않게)
 function startMix(){S.cellMix={};if(S.mixOn===false)return;const ok=c=>!(c.k==='tap'&&!hasPersonalPhones())&&!(c.k==='react'&&!hasPersonalPhones());
   const by={};[...Array(24).keys()].filter(i=>![0,6,12,18].includes(i)).forEach(i=>{const base=JURU()?JURU_CELLS[i]:CELLS[i];if(!base||['gold','taxi','start'].includes(base.k)||base.r)return;(by[catOf(base)]=by[catOf(base)]||[]).push(i)});
-  const pool=cellPool().filter(ok);const seen=new Set();
-  Object.entries(by).forEach(([cat,idx])=>{const P=shuffle(pool.filter(c=>catOf(c)===cat&&!seen.has(c.t)&&(seen.add(c.t),true)));if(!P.length)return; /* 분류마다 겹치지 않게 차례로 (모자라면 그때만 다시 처음부터) */
-    shuffle(idx).forEach((i,n)=>{S.cellMix[i]=P[n%P.length]})})}
+  const pool=cellPool().filter(ok);const seen=new Set();const uniq=pool.filter(c=>!seen.has(c.t)&&(seen.add(c.t),true));const used=new Set(),left=[];
+  Object.entries(by).forEach(([cat,idx])=>{const P=shuffle(uniq.filter(c=>catOf(c)===cat));shuffle(idx).forEach((i,n)=>{if(n<P.length){S.cellMix[i]=P[n];used.add(P[n].t)}else left.push(i)})});
+  /* 분류 미션이 모자라면 다른 분류에서 안 쓴 미션으로 채워요 (같은 미션이 두 칸에 나오지 않게) */
+  const rest=shuffle(uniq.filter(c=>!used.has(c.t)));left.forEach((i,n)=>{if(rest[n])S.cellMix[i]=rest[n]})}
 function rerollCell(i){try{if([0,6,12,18].includes(i))return;const cur=cellAt(i);if(!cur||cur.k==='gold'||cur.k==='taxi'||cur.k==='start')return;const cat=catOf(cur);
   const onBoard=new Set([...Array(24).keys()].filter(j=>j!==i).map(j=>cellAt(j).t));
   const cand=cellPool().filter(c=>catOf(c)===cat&&c.t!==cur.t&&!onBoard.has(c.t)&&!(c.k==='tap'&&!hasPersonalPhones())&&!(c.k==='react'&&!hasPersonalPhones()));
@@ -1919,13 +1936,13 @@ function makeAct(k,t,ctx){window.__lastMissionKind=k;
     const answer=i=>{if(done||okQ||!q)return;if(Date.now()<lockQ)return;if(q.opts[i]===q.ans){okQ=true;try{sfx('ding')}catch(e){}}else{lockQ=Date.now()+1500;try{sfx('lose')}catch(e){}newQ()}rk='';sync()};
     const passTo=(toTi)=>{if(done||!okQ)return;const nx=S.teams[+toTi];if(nx&&pool.includes(nx)&&nx!==holder){holder=nx;newQ();try{sfx('tick');stagePop('💣',`${nx.name}에게!`,nx.color,'flash',600)}catch(e){}rk='';sync()}};
     const sync=()=>{if(done)return;const rem=dur-(performance.now()-t0);const blind=rem<=3500;
-      who.textContent=blind?'❓❓❓ 암전! 폭탄이 어디로 갔을까?!':`🔥 현재 폭탄 보유: ${holder.name}`;
+      const pn=o=>{const w=recSel&&recSel.who&&recSel.who[S.teams.indexOf(o)];return w?` ${w}`:''};who.textContent=blind?'❓❓❓ 암전! 폭탄이 어디로 갔을까?!':`🔥 현재 폭탄 보유: ${holder.name}${pn(holder)}`;
       who.style.background=blind?'#1d2733':'#fff7d6';who.style.color=blind?'#ffd84d':'#3a2700';
       const lk=Date.now()<lockQ;
       box.dataset.timebomb=JSON.stringify({seq:MSEQ,holder:S.teams.indexOf(holder),blind,teams:pool.map(o=>S.teams.indexOf(o)),q:q&&q.t,opts:q&&q.opts,ok:okQ,lock:lk});
       const key=[S.teams.indexOf(holder),okQ,q&&q.t,lk].join('|');if(key===rk)return;rk=key;
       passRow.innerHTML='';
-      if(!okQ){const qq=mk('div','oxq',`🧮 ${holder.name}: ${q.t} = ?${lk?' (땡! 잠깐…)':''}`);passRow.appendChild(qq);
+      if(!okQ){const qq=mk('div','oxq',`🧮 ${holder.name}${pn(holder)}: ${q.t} = ?${lk?' (땡! 잠깐…)':''}`);passRow.appendChild(qq);
         q.opts.forEach((v,i)=>{const b=mbtn(String(v),()=>answer(i),'ghost cbtn');b.dataset.teams='board';b.disabled=lk;passRow.appendChild(b)});return}
       pool.forEach(o=>{
         const idx=S.teams.indexOf(o);
@@ -3273,7 +3290,7 @@ const seeIt=el=>{try{el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'c
     const mb=$('mBox');if(!mb||mb.hidden)return;const kids=[...mb.children].filter(e=>e.offsetParent&&(e.textContent.trim()||e.children.length));const last=kids.pop();
     if(last)last.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}catch(e){}};
   const start=()=>{const mb=$('mBox');if(!mb)return _ST(start,500);new MutationObserver(()=>{clearTimeout(tm);tm=_ST(follow,200)}).observe(mb,{childList:true,subtree:true,characterData:true})};start()})();
-function clrBox(mb){['sw','swh','react','react2','tap','tapLate','minority','timebomb','relay','bets'].forEach(k=>delete mb.dataset[k]);mb.__sw=mb.__react=mb.__react2=mb.__tap=mb.__swStart=mb.__minority=mb.__passBomb=mb.__relay=null;window.__betPick=null;document.querySelectorAll('.bigcd').forEach(e=>e.remove())}
+function clrBox(mb){['sw','swh','react','react2','tap','tapLate','minority','timebomb','relay','bets'].forEach(k=>delete mb.dataset[k]);mb.__sw=mb.__react=mb.__react2=mb.__tap=mb.__swStart=mb.__minority=mb.__passBomb=mb.__relay=null;window.__betPick=null;document.querySelectorAll('.bigcd,.pourtv').forEach(e=>e.remove())}
 function modal({who,e,t,d,x,gold,act,rec,free}){window.__mOpenAt=Date.now();PL_PENDING=null;window.__bets={};document.querySelectorAll('#card .pchips.auto').forEach(e=>e.remove());
 
   {const df=$('drinkFx');if(df)df.classList.add('mini')}
@@ -3305,7 +3322,7 @@ function modal({who,e,t,d,x,gold,act,rec,free}){window.__mOpenAt=Date.now();PL_P
   /* 👤 모든 미션: 카드가 열리면 관련 팀마다 담당자를 먼저 정해요 → 그 사람이 게임하고, 지면 그 사람이 마셔요 (끝나고 뽑지 않아요) */
   if(recSel&&!SOLO()&&S.phase==='play'){const kind=window.__lastMissionKind||'';
     const personalOnly=['solojackpot','stopwatch','stopwatch5','solo_curse'].includes(kind);
-    const teamOrGroupOnly=['relay','nbomb','joint','minority','timebomb','all_cheers','half_roll'].includes(kind);
+    const teamOrGroupOnly=['relay','nbomb','joint','minority','all_cheers','half_roll'].includes(kind); /* 💣 시한폭탄은 팀마다 선수를 미리 뽑아요 (퀴즈 푸는 사람 = 터지면 마시는 사람) */
     const candIds=teamOrGroupOnly?[]:personalOnly?[S.cur]:(recSel.only||S.teams.map((_,i)=>i));
     const pickedNames=new Set(Object.values(recSel.who||{}).filter(Boolean));
     const ids=candIds.filter(i=>{const o=S.teams[i];return o&&o.members&&o.members.length&&!isleEx(o)&&!lostT(o)&&rotK(o)===1&&!(recSel.who&&recSel.who[i])});
@@ -3430,7 +3447,7 @@ function helpHTML(){
   const drink=SOLO()?`<h3>🥃 ${J?'한 잔':'한 잔'}</h3><ul><li>카드에 나온 사람이 자기 잔으로 한 잔 (양은 각자 알아서)</li><li>1:1 대결은 대결한 본인이 직접 ${J?'(이기면 한 잔)':'(진 사람이 한 잔)'}</li></ul>`:`<h3>🥃 ${J?'한 잔':'한 잔'}</h3><ul>${TOAST_EVERY()?`<li>🥂 <b>라운드 건배</b>: ${TOAST_EVERY()}라운드마다 모두 같이 자기 잔으로 한 잔 (순위에는 안 들어가요)</li>`:''}<li><b>걸린 사람</b>만 자기 잔으로 한 잔 (양은 각자 알아서). 잔은 절대 돌려 마시지 않아요</li>${J?'':'<li>‘한 잔 걸리면 마시는 사람’ 설정대로 마셔요 (기본: 앱이 랜덤으로 한 명 · 절반 · 전원 중에서 골라요)</li>'}<li>팀원 이름을 안 적은 팀은 팀 안에서 마실 사람을 정해요</li><li>1:1 대결은 대결한 본인이 직접 ${J?'(이기면 한 잔)':'(진 사람이 한 잔)'}</li></ul>`;
   const pass=J?'':`<h3>🛡️ 면제권 & 🧩 방패 조각</h3><ul><li>어려운 미션·황금카드에서 받거나, 1:1 결투 구경꾼 승자 예측 적중 시 <b>🧩 방패 조각 +1</b>을 얻어요</li><li>방패 조각 <b>4개</b>가 모이면 정식 <b>🛡️ 면제권 1개</b>로 자동 합체됩니다</li><li>한 잔을 기록할 때 ‘🛡️ 면제권’을 고르면 패스, 2개를 한 번에 쓰면 다른 팀에 반사 🔁</li><li>게임이 끝날 때 남은 면제권 <b>2개마다 원샷 기록 −1</b></li></ul>`;
   const corner=J?'🏁 출발(딱 멈추면 지목해서 한 잔) · 🏝️ 무인도(더블 탈출 도전) · 🍾 다 같이 한 잔 · 🚕 택시(앞쪽 8칸 안에서 이동)'
-    :'🏁 출발(딱 멈추면 🧩 방패 조각 +2, 택시로 내린 건 제외) · 🏝️ 무인도(최대 2턴 갇혀요: 차례마다 더블이면 탈출, 실패하면 1잔 · 또는 1잔 내고 즉시 탈출 · 갇혀 있어도 다른 미션은 같이 해요) · 🤫 소수결 눈치(전원 비밀 투표) · 🚕 택시(앞쪽 8칸 안에서 이동)';
+    :'🏁 출발(딱 멈추면 🧩 방패 조각 +2, 택시로 내린 건 제외) · 🏝️ 무인도(최대 2턴 갇혀요: 차례마다 더블이면 탈출, 실패하면 1잔 · 갇혀 있어도 다른 미션은 같이 해요) · 🎁 보물창고(상자 3개 중 하나) · 🚕 택시(앞쪽 8칸 안에서 이동)';
   const duel=J?'이긴 쪽 🍻 한 잔, 진 쪽 2칸 뒤로':'진 쪽 한 잔 + 1칸 뒤로 (이긴 쪽은 제자리 · 3연승이면 🛡️ 면제권)';
   const colors=J?'빨강 마시기 · 파랑 게임 · 보라 지목·선택 · 하늘 쉬어가기 · 금 황금카드':'빨강 상대 팀과 · 초록 우리 팀 · 파랑 모든 팀 · 하늘 쉬어가기 · 금 황금카드';
   const html=`<h3>🏆 ${J?'게임 목적':'승리 조건'}</h3><ul>${win}</ul>${ghost}${drink}
@@ -4151,11 +4168,11 @@ function islandDrink(t,why){try{const ti=S.teams.indexOf(t);const nm=SOLO()?null
 // 🏝️🌵 차례 버튼(1잔 내고 탈출 · 데킬라 부스트): 차례가 넘어간 뒤(바쁨이 끝난 뒤)에도 다시 확인해요 — 앞 차례 진행 중에 숨김으로 정해져 무인도 팀이 탈출 주사위만 보이던 문제
 function updTurnBtns(){if(!S||!S.teams)return;const bb=$('boostBtn'),ib=$('isleBtn'),T=S.teams[S.cur];const can=S.phase==='play'&&T&&!busy&&!JURU()&&!lostT(T); /* 🌵 데킬라 파벌만 자진 1잔 부스트 · 🏝️ 무인도 차례엔 1잔 내고 탈출 */
    if(bb){const h=!(can&&S.facOn!==false&&T.fac==='tequila'&&!T.isleTry),tx=S.boost?'🌵 슬래머 장전 완료! (이번 주사위 +2칸)':'🌵 데킬라 슬래머 (한 잔 마시고 이동 +2칸)';if(bb.hidden!==h)bb.hidden=h;if(bb.disabled!==!!S.boost)bb.disabled=!!S.boost;if(bb.textContent!==tx)bb.textContent=tx}
-   if(ib){const h=!(can&&T.isleTry&&T.isle);if(ib.hidden!==h)ib.hidden=h}} /* 바뀔 때만 건드려요 (폰 전송이 쓸데없이 돌지 않게) */
+   if(ib&&!ib.hidden)ib.hidden=true} /* 🏝️ '1잔 내고 즉시 탈출'은 뺐어요 (더블 탈출만) */ /* 바뀔 때만 건드려요 (폰 전송이 쓸데없이 돌지 않게) */
 let phKey=null; /* 📱 폰이 들어오거나 나가서 연타·순발력 가능 여부가 바뀌면 판 위 칸 이름도 바꿔요 (차례 사이에만) */
 setInterval(()=>{try{if(S.phase!=='play')return;updTurnBtns();const k=String(hasPersonalPhones());if(phKey===null){phKey=k;return}
   if(k!==phKey&&!busy&&!$('modal').classList.contains('on')&&!$('pick').classList.contains('on')&&!$('drinkFx')){phKey=k;buildBoard();renderBoard()}}catch(e){}},400);
-$('isleBtn').onclick=async()=>{const t=S.teams[S.cur];if(busy||!t||!t.isleTry||!t.isle||JURU())return;
+$('isleBtn').onclick=async()=>{const t=S.teams[S.cur];if(true||busy||!t||!t.isleTry||!t.isle||JURU())return; /* 뺐어요 */
   addDrink(S.cur);t.isle=false;t.isleTry=false;t.isleTurns=0;t.skip=0;S.log=`🏝️ ${t.name} 1잔 내고 무인도 탈출!`;toast(`🏝️ ${t.name} 1잔 마시고 탈출! 이제 굴려요`);save();renderBoard();
   const p=islandDrink(t,'무인도 탈출');if(p)await p;renderBoard()};
 window.__islePay=()=>$('isleBtn').click();window.__tequila=()=>$('boostBtn').click();

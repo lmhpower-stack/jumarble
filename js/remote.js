@@ -514,7 +514,7 @@ function render() {
     main.append(h('div', { class: 'panel', style: 'text-align:center' },
       h('button', { class: 'big roll', onclick: () => doRoll() }, isIsle ? '🏝️ 더블 탈출 도전' : '🎲 굴리기'),
       isTeq ? h('button', { class: 'btn', disabled: !!curT.tequilaBoost, style: 'width:100%;margin-top:8px;border-color:#13A36B;color:#13A36B;font-weight:800', onclick: () => send({ op: 'tequilaboost' }) }, curT.tequilaBoost ? '🌵 데킬라 슬래머 장전 완료! (이번 주사위 +2칸)' : '🌵 데킬라 슬래머 (자진 한 잔 → 이동 +2칸)') : null,
-      (isIsle && !S.juru) ? h('button', { class: 'btn', style: 'width:100%;margin-top:8px;border-color:#e2571e;color:#e2571e', onclick: () => send({ op: 'islepay' }) }, '🥃 1잔 마시고 즉시 탈출') : null,
+      null, // 🏝️ '1잔 내고 즉시 탈출'은 뺐어요
       shakeOn ? h('p', { class: 'small', style: 'margin:8px 0 0;font-weight:700' }, '📱 폰을 흔들어도 굴러가요!')
         : shakeAsk ? h('button', { class: 'btn', style: 'margin-top:8px;font-size:14px;min-height:0;padding:8px 12px', onclick: askShake }, '📱 흔들어서 굴리기 켜기') : null));
   }
