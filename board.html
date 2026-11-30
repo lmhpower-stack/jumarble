@@ -1668,7 +1668,7 @@ const vsR6=()=>1+Math.floor(Math.random()*6);
 const vsPh=o=>typeof window.__teamAlive==='function'&&window.__teamAlive(S.teams.indexOf(o));
 const VS_NEW={
   // 🃏 주사위 블랙잭 21: 주사위 2개로 시작 → 한 개씩 더 굴릴지 멈출지. 21 넘으면 버스트
-  bj(box,A,B,done,cap){cap.textContent='🃏 주사위 2개로 시작! 하나 더 굴릴지 멈출지 골라 21에 가깝게 (넘으면 버스트)';
+  bj(box,A,B,done,cap){cap.textContent='🃏 주사위 2개로 시작! 하나 더 굴릴지 멈출지 골라 21에 가깝게 (넘으면 버스트 · 먼저 한 쪽이 터지면 바로 끝)';
     const P=[A,B],sc=new Map(),bust=new Set();let ti=0,sum=0,rolls=[],over=false;const s0=MSEQ;
     const big=mk('div','big-num','🃏');const who=mk('div','oxq','');const row=mk('div','row2');const log=mk('p','cap','');box.append(who,big,row,log);
     const show=()=>{big.textContent=`${sum}${sum>21?' 💥':''}`;log.textContent=`${P[ti].name}: ${rolls.join(' + ')} = ${sum}`};
@@ -1680,7 +1680,7 @@ const VS_NEW={
         else try{stagePop('🎲',`${tm.name} ${sum}`,tm.color,'flash',700)}catch(e){}});
       const stop=mbtn('✋ 여기서 멈춤',()=>{if(over)return;sc.set(tm,sum);try{stagePop('✋',`${tm.name} ${sum}에서 멈춤`,tm.color,'flash',900)}catch(e){}next()});
       [more,stop].forEach(b=>{b.dataset.teams=String(S.teams.indexOf(tm));row.appendChild(b)})};
-    const next=async()=>{row.innerHTML='';if(ti===0){ti=1;await sleep(reduce?100:1200);if(MSEQ!==s0)return;return turn()}
+    const next=async()=>{row.innerHTML='';if(ti===0&&bust.has(A)){over=true;await sleep(reduce?100:900);if(MSEQ!==s0)return;who.textContent=`🃏 ${A.name} 💥${sc.get(A)} → ${B.name} 굴릴 필요 없이 승리`;return done(B,A,`🃏 ${A.name} 버스트! ${B.name}는 안 굴리고 승리`)}if(ti===0){ti=1;await sleep(reduce?100:1200);if(MSEQ!==s0)return;return turn()}
       over=true;const a=sc.get(A),b=sc.get(B),ba=bust.has(A),bb=bust.has(B);let w=null;
       if(ba&&bb)w=a<b?A:b<a?B:null;else if(ba)w=B;else if(bb)w=A;else w=a>b?A:b>a?B:null;
       if(!w){log.textContent=`🤝 ${a} : ${b} 동점! 다시`;over=false;ti=0;sc.clear();bust.clear();await sleep(reduce?100:1400);if(MSEQ!==s0)return;return turn()}
