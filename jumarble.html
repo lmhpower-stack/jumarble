@@ -157,7 +157,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
   background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;transition:.25s;pointer-events:none;z-index:30;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){*{animation:none!important;transition:none!important}}
 /* ===== 보드 v4: 밝은 하늘 배경 + 입체 블록 타일 + 세워진 표지판 ===== */
 .stage3d{perspective:1300px;perspective-origin:50% -25%;padding:26px 6px 56px;border-radius:24px;margin-top:0;
   background:radial-gradient(130px 34px at 16% 18%,rgba(255,255,255,.95),transparent 72%),radial-gradient(170px 44px at 82% 10%,rgba(255,255,255,.9),transparent 72%),
@@ -208,7 +208,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #rep{font-size:15px;color:var(--ink);opacity:.8}
 .chip{border-radius:14px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
 .chip.cur{box-shadow:0 0 0 3px var(--tarp),0 3px 0 rgba(0,0,0,.12)}
-@media (prefers-reduced-motion:reduce){.cell.gold{animation:none}.cell.lit::after{display:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.cell.gold{animation:none}.cell.lit::after{display:none}}
 /* v5: 판 크게 + 아래 글씨와 겹치지 않게 (원근은 JS가 폭에 맞춰 조절) */
 .stage3d{padding:9% 0 21%}
 .board{--tx:40deg;--tz:-24deg;width:76%;margin:0 auto}
@@ -293,7 +293,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 @keyframes swingB{0%,100%{transform:rotate(0)}30%{transform:rotate(-28deg)}70%{transform:rotate(22deg)}}
 .tok.me:not(.walk) .arr{animation:cheers 1.8s ease-in-out infinite}
 @keyframes cheers{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-55deg)}90%{transform:rotate(-40deg)}}
-@media (prefers-reduced-motion:reduce){.tok.walk,.tok.walk *,.tok.me .arr{animation:none!important}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.tok.walk,.tok.walk *,.tok.me .arr{animation:none!important}}
 /* v12: 글씨 잘 보이게 — 덜 기울이고, 칸을 더 길게, 글자 수에 맞춘 크기 + 테두리 */
 .stage3d{padding:7% 0 12%}
 .board{--tx:50deg;grid-template-columns:2.1fr repeat(5,1fr) 2.1fr;grid-template-rows:2.1fr repeat(5,1fr) 2.1fr}
@@ -321,7 +321,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .tok.spirit:not(.walk){animation:ghostFloat 2.4s ease-in-out infinite}
 @keyframes ghostFloat{0%,100%{transform:rotateZ(calc(var(--tz) * -1)) rotateX(calc(var(--tx) * -1)) translateY(-8%)}50%{transform:rotateZ(calc(var(--tz) * -1)) rotateX(calc(var(--tx) * -1)) translateY(-26%)}}
 .tcard.lost{opacity:.75;background:repeating-linear-gradient(135deg,var(--cell) 0 10px,rgba(120,140,160,.12) 10px 20px)}
-@media (prefers-reduced-motion:reduce){.tok.spirit{animation:none!important}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.tok.spirit{animation:none!important}}
 /* 특별 모서리: 보물창고 카드 고르기, 택시 칸 고르기 */
 .pick{position:fixed;inset:0;background:var(--scrim);display:none;align-items:center;justify-content:center;padding:18px;z-index:28}
 .pick.on{display:flex}
@@ -383,14 +383,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .mwheel{display:inline-block;width:1em;height:1em;border-radius:50%;border:.07em solid #fff;box-shadow:0 0 0 .04em rgba(0,0,0,.25),0 .06em .12em rgba(0,0,0,.3);position:relative;vertical-align:middle;animation:mwSpin 6s linear infinite}
 .mwheel::after{content:'';position:absolute;left:50%;top:50%;width:.22em;height:.22em;margin:-.11em 0 0 -.11em;border-radius:50%;background:#fff;box-shadow:0 0 0 .03em rgba(0,0,0,.25)}
 .mwheel.cellw{background:conic-gradient(#E2571E 0 25%,#2B6CE0 25% 50%,#F2B705 50% 75%,#13A36B 75%);animation:none}
-@keyframes mwSpin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.mwheel{animation:none}}
+@keyframes mwSpin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce) and (max-width:0px){.mwheel{animation:none}}
 .pchips{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:10px 0 6px}.pchips .pcl{flex-basis:100%;text-align:center;font-weight:800;font-size:15px;color:var(--muted)}
 .pchip{display:inline-flex;flex-direction:column;align-items:center;padding:8px 18px 10px;border-radius:16px;background:var(--c);color:var(--ink,#fff);box-shadow:0 5px 0 rgba(0,0,0,.18);animation:pcIn .5s cubic-bezier(.2,1.5,.4,1) both}
 .pchip small{font-size:13px;font-weight:800;opacity:.85}.pchip b{font-family:"Black Han Sans",sans-serif;font-size:30px;line-height:1.1;letter-spacing:1px}
 @keyframes pcIn{0%{transform:scale(.3) translateY(20px);opacity:0}100%{transform:none;opacity:1}}
 #mWho.allin{display:inline-block;padding:4px 14px;border-radius:999px;background:#7a4dd8;color:#fff;font-weight:900;animation:allinP 1.4s ease-in-out infinite}
 @keyframes allinP{50%{box-shadow:0 0 0 6px rgba(122,77,216,.25)}}
-@media (prefers-reduced-motion:reduce){.pchip,#mWho.allin{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.pchip,#mWho.allin{animation:none}}
 #startBtn:disabled{opacity:.55;filter:grayscale(.6);cursor:not-allowed;font-size:.8em}
 .duel{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;perspective:600px}
 .duel.diceall{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
@@ -473,7 +473,7 @@ body.final .stage3d{animation:finalGlow 1.6s ease-in-out infinite}
   #over .awards>*{font-size:clamp(14px,1.05vw,19px)}
 }
 @media (min-width:1700px) and (min-aspect-ratio:4/3){#over>#awards{grid-template-columns:repeat(2,minmax(0,1fr))}}#over .awards .awh,#over .awards .awsum{grid-column:1/-1}}.awards div{background:var(--cell,#fff);border-radius:12px;padding:8px 12px;font-weight:700}
-@media (prefers-reduced-motion:reduce){body.final .stage3d{animation:none;filter:drop-shadow(0 0 14px rgba(255,90,0,.7))}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){body.final .stage3d{animation:none;filter:drop-shadow(0 0 14px rgba(255,90,0,.7))}}
 /* ===== PC·TV 화면 (가로가 넓을 때): 왼쪽은 큰 판, 오른쪽은 차례·팀 현황, 미션 카드는 오른쪽에 떠서 판을 가리지 않아요 ===== */
 @media (min-width:1100px) and (min-aspect-ratio:5/4){
   .wrap{max-width:none;padding:10px 28px 20px}
@@ -528,11 +528,11 @@ body:not(.netOn) #chatOpt{display:none} /* 관전자는 폰 연결할 때만 */
 .say{position:fixed;left:100%;z-index:85;pointer-events:none;white-space:nowrap;font:800 clamp(18px,2vw,32px)/1.25 "Pretendard",sans-serif;background:rgba(255,255,255,.94);color:#222;border:3px solid var(--c,#e2571e);border-radius:999px;padding:5px 16px;box-shadow:0 4px 12px rgba(0,0,0,.22);animation:sayFly 8s linear forwards}
 .say b{color:var(--c,#e2571e);margin-right:8px;filter:brightness(.85)}
 @keyframes sayFly{to{transform:translateX(calc(-100vw - 100%))}}
-@media (prefers-reduced-motion:reduce){.say{left:auto;right:16px;animation:cheerFade 6s linear forwards}.cburst{animation:cheerFade 1.9s linear forwards}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.say{left:auto;right:16px;animation:cheerFade 6s linear forwards}.cburst{animation:cheerFade 1.9s linear forwards}}
 .cheer{position:fixed;bottom:-60px;font-size:clamp(34px,4vw,72px);z-index:80;pointer-events:none;animation:cheerUp 2.5s ease-out forwards}
 @keyframes cheerUp{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-75vh) scale(1.2);opacity:0}}
-@media (prefers-reduced-motion:reduce){.cheer{animation-duration:1.2s}
-@media (prefers-reduced-motion: reduce){.cheer{bottom:18%!important;animation:cheerFade 1.4s linear forwards!important}}@keyframes cheerFade{0%,70%{opacity:1}100%{opacity:0}} /* 움직임 줄이기에서도 응원은 보이게 (제자리에서 사라짐) */}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.cheer{animation-duration:1.2s}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.cheer{bottom:18%!important;animation:cheerFade 1.4s linear forwards!important}}@keyframes cheerFade{0%,70%{opacity:1}100%{opacity:0}} /* 움직임 줄이기에서도 응원은 보이게 (제자리에서 사라짐) */}
 .tok.stopped{opacity:.4;filter:grayscale(1)}
 .wheel{position:relative;width:min(72vw,36vh,300px);aspect-ratio:1;margin:14px auto 12px}
 #mBox .btn.busy{opacity:.6;pointer-events:none}
@@ -549,7 +549,7 @@ body:not(.netOn) #chatOpt{display:none} /* 관전자는 폰 연결할 때만 */
 @keyframes wwin{from{filter:brightness(1)}to{filter:brightness(1.35) drop-shadow(0 0 6px #fff)}}
 .wheel.done .wsl:not(.win){opacity:.45}
 @media (min-width:1100px) and (min-aspect-ratio:5/4){.wheel{width:min(26vw,34vh,340px)}}
-@media (prefers-reduced-motion:reduce){.wheel .wbulb,.wheel .wsl.win path,.wheel .wptr.kick{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.wheel .wbulb,.wheel .wsl.win path,.wheel .wptr.kick{animation:none}}
 /* 🎉 미션 공통 효과 */
 .card{position:relative}
 .stamp{position:fixed;left:50%;top:40%;z-index:96;pointer-events:none;font-family:"Black Han Sans",sans-serif;font-size:clamp(34px,7vw,64px);white-space:nowrap;padding:10px 26px;border-radius:18px;border:5px solid currentColor;background:rgba(255,255,255,.92);transform:translate(-50%,-50%) rotate(-8deg);animation:stampIn .45s cubic-bezier(.2,1.6,.4,1) both,stampOut .35s ease-in 1.35s forwards;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -573,7 +573,7 @@ body:not(.netOn) #chatOpt{display:none} /* 관전자는 폰 연결할 때만 */
 .vsban .vss b{font-size:18px}.vsban .vss span{font-size:15px;opacity:.9}
 .vsban i{align-self:center;font-style:normal;font-family:"Black Han Sans",sans-serif;font-size:30px;color:var(--tarp)}
 @keyframes vsIn{from{transform:translateX(-40px);opacity:0}}@keyframes vsInR{from{transform:translateX(40px);opacity:0}}
-@media (prefers-reduced-motion:reduce){.stamp,.card.shake,.bigcd.pop span,.mbox .cd.beat,.vsban .vss{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.stamp,.card.shake,.bigcd.pop span,.mbox .cd.beat,.vsban .vss{animation:none}}
 .spin .nm.wheelHost{padding:0;min-width:0;background:none!important;box-shadow:none!important}
 .spin .wheel{width:min(70vw,48vh,380px)}
 .spin.done .lbl{font-family:"Black Han Sans",sans-serif;font-size:clamp(28px,5vw,48px);animation:pop .35s ease-out}
@@ -585,7 +585,7 @@ body:not(.netOn) #chatOpt{display:none} /* 관전자는 폰 연결할 때만 */
 .tapln{display:grid;grid-template-columns:5.5em 1fr 2.6em 3.2em;align-items:center;gap:8px;font-weight:800}
 .taptrack{height:22px;border-radius:11px;background:rgba(0,0,0,.08);overflow:hidden}.taptrack i{display:block;height:100%;width:0;border-radius:11px;transition:width .15s ease-out}
 .tappad{min-height:40px;border-radius:12px;font-size:20px;border:0}
-@media (prefers-reduced-motion:reduce){.bombgrid.tense button,.bombgrid button.boom{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.bombgrid.tense button,.bombgrid button.boom{animation:none}}
 /* 🔥 많이 마시기 불꽃 */
 .tok.fire{filter:none!important;transform-style:preserve-3d}.tok.fire svg{position:relative;z-index:1;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
 .tok .fl{position:absolute;left:50%;bottom:-6%;width:170%;height:135%;z-index:0;pointer-events:none;transform-origin:50% 100%;
@@ -604,7 +604,7 @@ html,body{overflow-x:clip}
 .tcard.f3{box-shadow:0 0 0 2px #ff7b00,0 0 16px 3px rgba(255,100,0,.6);background:linear-gradient(0deg,rgba(255,120,0,.16),transparent 70%),var(--cell);animation:burn 1.2s ease-in-out infinite alternate}
 .tcard.f4{box-shadow:0 0 0 3px #ff4d00,0 0 24px 6px rgba(255,70,0,.7);background:linear-gradient(0deg,rgba(255,70,0,.28),rgba(255,180,0,.08) 60%,transparent),var(--cell);animation:burn .7s ease-in-out infinite alternate}
 @keyframes burn{0%{box-shadow:0 0 0 2px #ff7b00,0 0 12px 2px rgba(255,100,0,.5)}100%{box-shadow:0 0 0 3px #ff4d00,0 0 26px 7px rgba(255,60,0,.75)}}
-@media (prefers-reduced-motion:reduce){.tok .fl,.tcard.f3,.tcard.f4{animation:none!important}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.tok .fl,.tcard.f3,.tcard.f4{animation:none!important}}
 #pickOpts.adj{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}#pickOpts.adj .opt{padding:10px 6px}#pickOpts.adj .opt .ot{font-size:15px}#pickOpts.adj .opt .od{font-size:12px}#pickOpts.adj .opt.keep{outline:4px solid #E2571E;outline-offset:-4px}
 /* ===== 화면 전체 테마: 보드와 같은 밝은 게임 느낌 ===== */
 :root{--sky-a:#79cdf6;--sky-b:#c6edff;--sky-c:#fff3dc}
@@ -657,7 +657,7 @@ header .hbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 @keyframes pfxHit{0%{transform:scale(1)}40%{transform:scale(1.25) rotate(12deg)}100%{transform:scale(1)}}
 @keyframes pfxFly{0%{transform:translate(-50%,0) scale(.4);opacity:0}25%{opacity:1}100%{transform:translate(35vw,-10vh) scale(1.3) rotate(360deg);opacity:0}}
 @keyframes pfxUp{0%{transform:translateY(20px);opacity:0}100%{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.pfx *{animation:none!important}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.pfx *{animation:none!important}}
 
 /* 🥃 마실 시간 · 🛡️ 면제권 획득 */
 .dfx{position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;background:rgba(10,15,25,.62);transition:opacity .4s;--p:1}
@@ -691,7 +691,7 @@ header .hbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .gfx i{position:absolute;left:50%;top:45%;font-style:normal;font-size:28px;animation:gfxSpark 1.1s ease-out both}
 @keyframes gfxPop{0%{transform:translateY(40vh) scale(.3);opacity:0}100%{transform:none;opacity:1}}
 @keyframes gfxSpark{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1);opacity:0}}
-@media (prefers-reduced-motion:reduce){.dfx *,.gfx *{animation:none!important}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.dfx *,.gfx *{animation:none!important}}
 
 /* ⏸️ 잠시 멈춤 · ↩️ 되돌리기 */
 #pauseFx{position:fixed;inset:0;z-index:95;background:rgba(10,15,25,.72);display:flex;align-items:center;justify-content:center}
@@ -722,9 +722,9 @@ body.bigtv #chips{zoom:1.2}
 .bighit{position:fixed;inset:0;z-index:45;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,0) 35%,var(--c) 100%);animation:bigHit 1.4s ease forwards}
 .bighit::after{content:"";position:absolute;inset:0;background:#fff;animation:bigFlash .5s ease forwards}
 @keyframes bigHit{0%{opacity:0}8%{opacity:.95}25%{opacity:.35}40%{opacity:.85}100%{opacity:0}}@keyframes bigFlash{0%{opacity:.85}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.bighit,.bighit::after,#spotbar span,.tcard.spot{animation:none}.bighit{opacity:.4}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.bighit,.bighit::after,#spotbar span,.tcard.spot{animation:none}.bighit{opacity:.4}}
 .tokFly{position:fixed;z-index:70;pointer-events:none;filter:drop-shadow(0 10px 8px rgba(0,0,0,.45))}.tokFly .tl{display:none}
-@media (prefers-reduced-motion: reduce){.tok.spot,.tok .spA{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.tok.spot,.tok .spA{animation:none}}
 /* 말이 한 칸에 몰려 있을 때: 걸린 말만 또렷하게, 안 걸린 말은 흐리게, 👇는 칸마다 하나만 */
 .toks:has(.tok.spot) .tok:not(.spot){opacity:.3;filter:grayscale(.7)}
 .toks .tok.spot ~ .tok.spot .spA{display:none}
@@ -766,7 +766,7 @@ body.bigtv #chips{zoom:1.2}
 @keyframes spT{0%{opacity:0;transform:scale(.3)}40%{opacity:1;transform:scale(1.1)}55%{transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:translateY(-24px)}}
 .pbub{position:fixed;z-index:86;pointer-events:none;transform:translate(-50%,-100%);font-size:clamp(28px,3vw,52px);line-height:1;background:#fff;border:4px solid var(--c,#e2571e);border-radius:50% 50% 50% 8px;padding:6px 8px;box-shadow:0 6px 14px rgba(0,0,0,.3);animation:pbub 2.8s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes pbub{0%{opacity:0;transform:translate(-50%,-40%) scale(.2)}14%{opacity:1;transform:translate(-50%,-110%) scale(1.15)}22%{transform:translate(-50%,-100%) scale(1)}30%{transform:translate(-50%,-112%)}38%{transform:translate(-50%,-100%)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-130%)}}
-@media (prefers-reduced-motion:reduce){.spop .se,.spop .st,.pbub{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.spop .se,.spop .st,.pbub{animation:none}}
 .reelfx{position:fixed;inset:0;z-index:93;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,22px);background:radial-gradient(ellipse at center,rgba(20,10,40,.55),rgba(20,10,40,.15) 70%);transition:opacity .35s}
 .reelfx.out{opacity:0}
 .reelfx .rh{font:400 clamp(30px,4.4vw,72px)/1 "Black Han Sans",sans-serif;color:#fff;text-shadow:0 4px 0 #e2571e,0 10px 24px rgba(0,0,0,.4);animation:bdIn .35s ease both}
@@ -803,7 +803,7 @@ body.bigtv #chips{zoom:1.2}
 body.bshake #board{animation:bshake .5s ease}
 @keyframes bshake{0%,100%{translate:0 0}20%{translate:-14px 6px}40%{translate:12px -8px}60%{translate:-8px 4px}80%{translate:6px -3px}}
 .spop.res .st{font-size:clamp(40px,6vw,104px)}
-@media (prefers-reduced-motion:reduce){.reelfx .strip{transition:none!important}.raceB .rb{transition:none}body.bshake #board{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.reelfx .strip{transition:none!important}.raceB .rb{transition:none}body.bshake #board{animation:none}}
 .tvm{position:fixed;left:0;right:0;top:96px;z-index:16;pointer-events:none;display:none;flex-direction:column;align-items:center;gap:10px;transition:opacity .3s}
 @media (min-width:1100px) and (min-aspect-ratio:5/4){body:has(#modal.on) .tvm.on{display:flex;right:628px}}
 .tvm.dim{opacity:.12}
@@ -821,7 +821,7 @@ body.bshake #board{animation:bshake .5s ease}
 .tvm .tw span{font:400 clamp(18px,1.8vw,30px)/1 "Black Han Sans",sans-serif;padding:9px 16px;border-radius:999px;background:var(--c);color:var(--ink,#fff);box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .tvm .tw span.wait{background:rgba(255,255,255,.92);color:#333;border:4px dashed var(--c);animation:twWait 1.1s ease-in-out infinite}
 @keyframes twWait{50%{transform:translateY(-5px)}}
-@media (prefers-reduced-motion:reduce){.tvm .tc.urg,.tvm .tw span.wait{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.tvm .tc.urg,.tvm .tw span.wait{animation:none}}
 .landfx{position:fixed;z-index:70;pointer-events:none;width:10px;height:10px;transform:translate(-50%,-50%)}
 .landfx i{position:absolute;left:50%;top:50%;width:var(--s,140px);height:calc(var(--s,140px)*.58);margin:calc(var(--s,140px)*-.29) 0 0 calc(var(--s,140px)*-.5);border-radius:50%;border:9px solid var(--c);box-shadow:0 0 26px var(--c),inset 0 0 18px var(--c);opacity:0;animation:landRing 1.25s cubic-bezier(.2,.8,.3,1) forwards}
 .landfx i:nth-child(2){animation-delay:.16s;border-width:5px}.landfx i:nth-child(3){animation-delay:.32s;border-width:3px;border-color:#fff}.landfx u{position:absolute;left:50%;top:50%;width:calc(var(--s,140px)*.9);height:calc(var(--s,140px)*.52);margin:calc(var(--s,140px)*-.26) 0 0 calc(var(--s,140px)*-.45);border-radius:50%;background:radial-gradient(closest-side,#fff,var(--c) 45%,transparent);opacity:0;animation:landFlash .7s ease-out forwards}@keyframes landFlash{0%{opacity:.95;transform:scale(.3)}100%{opacity:0;transform:scale(1.1)}}
@@ -851,11 +851,11 @@ body.bshake #board{animation:bshake .5s ease}
 @keyframes joinOut{to{transform:translateX(-120%);opacity:0}}
 @keyframes jPop{50%{transform:scale(1.35) rotate(-8deg)}}
 @keyframes jShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-@media (prefers-reduced-motion:reduce){.joincard,.joincard .je{animation-duration:.01s}}
-@media (prefers-reduced-motion:reduce){.landfx i,.landfx u,.mvpop,.vsfx,.vsfx b,.vsfx i,.spop.goldc .se{animation-duration:.01s}.vsfx{display:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.joincard,.joincard .je{animation-duration:.01s}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.landfx i,.landfx u,.mvpop,.vsfx,.vsfx b,.vsfx i,.spop.goldc .se{animation-duration:.01s}.vsfx{display:none}}
 .rollpop{position:fixed;z-index:18;pointer-events:none;transform:translate(-50%,-50%);font:400 clamp(40px,6vw,96px)/1 "Black Han Sans",sans-serif;color:#fff;-webkit-text-stroke:3px var(--c,#e2571e);paint-order:stroke fill;text-shadow:0 6px 0 var(--c,#e2571e),0 12px 24px rgba(0,0,0,.35);white-space:nowrap;animation:rollPop 1.5s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes rollPop{0%{opacity:0;transform:translate(-50%,-10%) scale(.4)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}35%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
-@media (prefers-reduced-motion:reduce){.bdfx .bdw,.bdfx .nn,.bdfx .lb,.bdfx .flash,.rollpop{animation:none}.bdfx .flash{display:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.bdfx .bdw,.bdfx .nn,.bdfx .lb,.bdfx .flash,.rollpop{animation:none}.bdfx .flash{display:none}}
 .clink{position:fixed;inset:0;z-index:19;pointer-events:none;display:flex;align-items:center;justify-content:center}
 .clink .cl{position:absolute;font-size:min(22vw,180px);top:50%;margin-top:-.6em}.clink .cl.l{left:50%;margin-left:-1.1em;animation:clL 1.2s cubic-bezier(.3,1.4,.5,1) both}.clink .cl.r{right:50%;margin-right:-1.1em;transform:scaleX(-1);animation:clR 1.2s cubic-bezier(.3,1.4,.5,1) both}
 .clink b{position:absolute;top:22%;font-family:"Black Han Sans",sans-serif;font-size:min(14vw,110px);color:#e2a400;text-shadow:0 4px 0 #fff,0 8px 20px #0006;animation:clT 1.6s ease .45s both}
@@ -864,7 +864,7 @@ body.bshake #board{animation:bshake .5s ease}
 @keyframes clT{0%{transform:scale(0);opacity:0}30%{transform:scale(1.25);opacity:1}75%{opacity:1}100%{opacity:0;transform:scale(1)}}
 .cd.urgent{color:#e23b3b!important;animation:urgP .5s ease-in-out infinite alternate}@keyframes urgP{to{transform:scale(1.2)}}
 .ansPop{font-family:"Black Han Sans",sans-serif;font-size:40px;text-align:center;margin:8px 0;color:#13A36B;animation:rvPop .5s cubic-bezier(.3,1.5,.5,1)}
-@media (prefers-reduced-motion: reduce){.rvIn{transition:none}.cd.urgent,.ansPop,.rvCd{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.rvIn{transition:none}.cd.urgent,.ansPop,.rvCd{animation:none}}
 /* 긴 팀 이름 · 팀이 많을 때 (5~6팀) */
 body:has(.rfx,.cut,.pfx,.clink) #nowBar{opacity:0;transition:opacity .2s}
 @media (min-width:901px){#modal{padding-top:96px}#modal .card{max-height:calc(100vh - 112px)}}
@@ -925,7 +925,7 @@ body.bigtv #pick .card,body.bigtv #pick{zoom:1.2}
 .awards .awk{grid-row:span 2;font-weight:800;font-size:18px;color:#e2571e}.awards .awv{font-family:"Black Han Sans",sans-serif;font-size:22px}.awards .aww{font-size:13px;color:var(--muted)}
 .awards .awsum{display:block;text-align:center;font-weight:700}
 @keyframes awFlip{0%{transform:perspective(700px) rotateX(90deg);opacity:0}100%{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.rfx *,.cut *,#card.goldflip,.podium *{animation:none!important}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.rfx *,.cut *,#card.goldflip,.podium *{animation:none!important}}
 
 /* 🎮 30초 안내 */
 .intro{position:fixed;inset:0;z-index:96;background:rgba(10,15,25,.7);display:flex;align-items:center;justify-content:center;transition:opacity .4s}
@@ -987,6 +987,7 @@ body.bigtv .intro .in-box{zoom:1.25}
 .pourg.big .pourl{border-top:6px dashed #1d1530}.pourg .pourtg{position:absolute;right:-6px;top:-30px;font:800 16px/1 "Pretendard",sans-serif;color:#e2571e;background:#fff;padding:3px 8px;border-radius:10px;white-space:nowrap}
 .pourg.big.spill{animation:spillShake .4s ease 2}@keyframes spillShake{0%,100%{transform:none}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
 body.simple .fac-row{display:none}
+.hcheer{position:absolute;right:44px;top:50%;transform:translateY(-50%);font-weight:900;font-size:15px;color:var(--c);z-index:1}.hcheer.pop{animation:hcPop .35s ease}@keyframes hcPop{40%{transform:translateY(-50%) scale(1.5)}}
 .htrack{display:grid;gap:6px;margin:6px 0 8px}.hlane{position:relative;height:46px;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,#fff),#fff);border:2px solid var(--c);overflow:hidden}.hname{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-weight:900;color:var(--c);font-size:15px;z-index:1}.horse{position:absolute;left:52px;top:50%;transform:translateY(-50%) scaleX(-1);font-size:32px;transition:left .09s linear}.hfin{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:24px}
 .cuprow{display:flex;gap:10px;justify-content:center;margin:10px 0}.cupb{font-size:44px!important;padding:10px 8px!important;min-width:70px;transition:transform .14s}
 .flkrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 8px}.flk{padding:8px 16px;border-radius:999px;font-weight:900;font-size:19px;border:3px solid;transition:transform .08s,background .08s,opacity .2s}
@@ -994,7 +995,13 @@ body.simple .fac-row{display:none}
 #sndHint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;font:inherit;font-size:22px;font-weight:900;padding:14px 26px;border-radius:999px;border:3px solid #fff;background:#e2571e;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:sndP 1.4s ease-in-out infinite;cursor:pointer}@keyframes sndP{50%{transform:translateX(-50%) scale(1.06)}}
 .coinrow{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:8px 0}.coinc{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;transition:transform .3s}.coinc.hitc{transform:scale(1.12)}.coinc.hitc b{color:#d62828}.coinc.safec{opacity:.6}
 .coin{width:72px;height:72px;position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,1.6,.4,1)}.coin span{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:24px;backface-visibility:hidden;border:5px solid #c9a227;box-shadow:inset 0 0 0 3px rgba(255,255,255,.5)}.coin .cf{background:radial-gradient(#ffe9a3,#f2c94c);color:#7a5a00}.coin .cb{background:radial-gradient(#ffb3b3,#e05555);color:#fff;transform:rotateY(180deg)}
-.coin.cspin{animation:coinSpin .35s linear infinite}@keyframes coinSpin{from{transform:translateY(-10px) rotateY(0)}50%{transform:translateY(-22px) rotateY(180deg)}to{transform:translateY(-10px) rotateY(360deg)}}.coin.land-f{transform:rotateY(0)}.coin.land-b{transform:rotateY(180deg)}
+.coin.cspin{animation:coinSpin .22s linear infinite}@keyframes coinSpin{from{transform:rotateX(14deg) rotateY(0)}to{transform:rotateX(14deg) rotateY(360deg)}}
+/* 🪙 동전 던지기: 하늘 높이 튀어 올랐다가 '쨍' 떨어지고 통통 튀어요 (그림자가 같이 작아졌다 커져요) */
+.coinc{position:relative}.cfly{position:relative;z-index:1}.coinc.toss .cfly{animation:coinFly var(--dur,1.9s) linear both}
+@keyframes coinFly{0%{transform:translateY(0) scale(.7);animation-timing-function:cubic-bezier(.2,.7,.4,1)}36%{transform:translateY(var(--hy,-170px)) scale(1.3);animation-timing-function:cubic-bezier(.6,0,.9,.5)}80%{transform:translateY(0) scale(1);animation-timing-function:ease-out}87%{transform:translateY(-26px) scale(1.05);animation-timing-function:ease-in}93%{transform:translateY(0)}97%{transform:translateY(-7px)}100%{transform:translateY(0) scale(1)}}
+.cshadow{position:absolute;left:50%;top:62px;width:64px;height:12px;margin-left:-32px;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(2px);animation:cShadow var(--dur,1.9s) linear both}
+@keyframes cShadow{0%{transform:scale(1);opacity:.8}36%{transform:scale(.35);opacity:.25}80%{transform:scale(1.1);opacity:.9}100%{transform:scale(1);opacity:.8}}
+.coinc.hitc .coin span{box-shadow:0 0 0 4px #d62828,0 0 22px #d62828}.coinc.hitc::after{content:"🍺 마셔!";position:absolute;top:-14px;right:-26px;background:#d62828;color:#fff;font-weight:900;font-size:13px;padding:3px 8px;border-radius:999px;transform:rotate(12deg);animation:sbIn .4s cubic-bezier(.2,1.6,.4,1) both}.coin.land-f{transform:rotateY(0)}.coin.land-b{transform:rotateY(180deg)}
 .slotm{display:flex;gap:10px;justify-content:center;margin:6px 0 4px}.slotc{display:flex;flex-direction:column;align-items:center;gap:4px}.slotl{font-size:14px;font-weight:800;opacity:.75}.slotr{width:min(22vw,110px);height:min(22vw,110px);display:grid;place-items:center;font-size:min(13vw,64px);background:linear-gradient(#fff,#f1e4c8);border:4px solid #c9a227;border-radius:18px;box-shadow:inset 0 6px 10px rgba(0,0,0,.18)}.slotr.stop{animation:slotStop .35s ease-out}@keyframes slotStop{0%{transform:translateY(-14px)}60%{transform:translateY(5px)}100%{transform:none}}
 .lvnote{margin:-4px 0 10px;font-size:14px;opacity:.85;font-weight:700}
 </style>
@@ -1272,7 +1279,7 @@ const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // 공정한 섞기 (피셔-예이츠): 모든 순서가 같은 확률
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=/[?&]calm=1/.test(location.search); /* 파티 게임이라 PC의 '애니메이션 줄이기' 설정은 무시하고 항상 화려하게 (조용히 하려면 주소 끝에 ?calm=1) */
 const RULE={split:'걸린 사람',all:'전원 원샷씩'};
 // 걸린 사람 조건: 팀 안에서 반드시 한 명이 나오는 '제일 ~한 사람' 위주 (해당자 없음 방지)
 // 팀원 이름이 없을 때 쓰는 조건: 외모·행동으로 한 사람을 찍지 않는 중립 조건만
@@ -1353,7 +1360,7 @@ function pickMember(t,ex,avoidSet){
   t.cnt[i]=(t.cnt[i]||0)+1;return t.members[i];
 }
 // 무인도: 6번 칸에서 미션으로 갇혔을 때만 유효 (다른 칸으로 이동하면 즉시 해제)
-const isleEx=o=>false; /* 🏝️ 무인도에 있어도 미션·대결·마시기에서 빠지지 않아요 (보통 마블처럼 갇혀만 있어요) */
+const isleEx=o=>!!(o&&o.fin); /* 🏁 힘들게 골인한 팀은 봐줘요: 남은 라운드 동안 어떤 미션에도 안 걸려요 */ /* 🏝️ 무인도에 있어도 미션·대결·마시기에서 빠지지 않아요 (보통 마블처럼 갇혀만 있어요) */
 const onIsland=o=>{if(!o)return false;if(o.pos!==6&&o.isle){o.isle=false;o.isleTry=false;o.skip=0}return !!(o.pos===6&&o.isle)};
 // 다 같이 하는 게임(주사위 서바이벌·연타·숫자 폭탄·룰렛)인데 같이 할 팀이 없으면 혼자 꼴찌가 되지 않게 쉬어가요
 // 🥃 위스키 숫자 퀴즈 (정답이 정해진 사실만): 근접 서바이벌 칸에서 써요
@@ -2107,7 +2114,7 @@ if(dv0<=0.03&&!JURU()){toast(`🎯 칼박 신기록! ${pnm}(${t.name}) 오차 ${
       const real=sum>7?'hi':sum<7?'lo':'seven',win=real===v;const r=rr;const realLab=real==='hi'?'⬆️ 8 이상':real==='lo'?'⬇️ 6 이하':'🎯 7';
       sumEl.style.color=win?'#13A36B':'#d62828';
       if(win&&!JURU()&&v!=='seven'){r.textContent=`🎲 ${a}+${b2}=${sum} (${realLab}) 적중! 통과`;mDone();try{sfx('win');confetti(40);stagePop('🎉',`${sum}! 적중 · 통과!`,'#13A36B','win',1800);pushFx('reveal',`🎉 ${sum}! ${t.name} 적중`,'#13A36B',[t])}catch(e){}}
-      else if(win&&!JURU()&&SIMPLE()){const os=S.teams.filter(o=>o!==t&&!lostT(o));r.textContent=`🎲 ${a}+${b2}=${sum} 7 적중! 우리 빼고 모두 원샷!`;os.forEach(o=>markLuck(o));try{sfx('fanfare');confetti(90);stagePop('🎯','7 적중!! 우리 빼고 모두 원샷!',t.color,'boom',2300);bigHit(os,t.color,'🎯 7 적중! 우리 빼고 모두!');pushFx('reveal','🎯 7 적중! 우리 빼고 모두',t.color,os)}catch(e){}}
+      else if(win&&!JURU()&&SIMPLE()){const os=S.teams.filter(o=>o!==t&&!lostT(o)&&!o.fin);r.textContent=`🎲 ${a}+${b2}=${sum} 7 적중! 우리 빼고 모두 원샷!`;os.forEach(o=>markLuck(o));try{sfx('fanfare');confetti(90);stagePop('🎯','7 적중!! 우리 빼고 모두 원샷!',t.color,'boom',2300);bigHit(os,t.color,'🎯 7 적중! 우리 빼고 모두!');pushFx('reveal','🎯 7 적중! 우리 빼고 모두',t.color,os)}catch(e){}}
       else if(win&&!JURU()){r.textContent=`🎲 ${a}+${b2}=${sum} 7 적중! 🧩 방패 조각 +2`;shardOr(t,2);try{sfx('fanfare');confetti(90);stagePop('🎯','7 적중!!',t.color,'boom',2000)}catch(e){}}
       else if(win){r.textContent=`🎲 ${a}+${b2}=${sum} 적중! 🛡️ 면제권 ${v==='seven'?'2개':''} 획득`;grantPass(t);if(v==='seven')grantPass(t);try{sfx('win');confetti(40)}catch(e){}}
       else{r.textContent=`🎲 ${a}+${b2}=${sum} (${realLab}) 꽝! ${t.name} 걸린 사람 원샷`;markRec(t);try{sfx('boom');stagePop('💥',`${sum}! 꽝 · ${t.name} 원샷!`,'#d62828','boom',1900);pushFx('reveal',`💥 ${sum}! ${t.name} 꽝`,'#d62828',[t])}catch(e){}}});
@@ -2544,10 +2551,10 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
         _ST(()=>{if(MSEQ!==s0)return;setDie(dd,r.die,true)},40);_ST(()=>{if(MSEQ!==s0)return;r._shown=1;go2()},reduce?200:1500);return}
       if(r.coins&&!r._shown){ // 🪙 팀마다 동전이 빙글빙글 돌다가 하나씩 떨어져요 (뒷면 = 마심)
         big.textContent='🪙';const cw=mk('div','coinrow');box.insertBefore(cw,rr);
-        const cs=r.coins.map(({o,back,hit:hh})=>{const c=mk('div','coinc');const coin=mk('div','coin cspin');coin.style.setProperty('--c',o.color);coin.append(mk('span','cf','앞'),mk('span','cb','뒤'));const nm=mk('b',null,o.name);c.append(coin,nm);cw.appendChild(c);return {coin,back,o,c,hh}});
+        const cs=r.coins.map(({o,back,hit:hh},k)=>{const c=mk('div','coinc toss');const lt=(reduce?100:1900)+k*(reduce?50:550);c.style.setProperty('--dur',Math.round(lt/0.8)+'ms');c.style.setProperty('--hy',(-150-Math.random()*60).toFixed(0)+'px');c.appendChild(mk('i','cshadow'));const coin=mk('div','coin cspin');coin.style.setProperty('--c',o.color);coin.append(mk('span','cf','앞'),mk('span','cb','뒤'));const nm=mk('b',null,o.name);const fly=mk('div','cfly');fly.appendChild(coin);c.append(fly,nm);cw.appendChild(c);return {coin,back,o,c,hh}});
         const fc=mk('p','cap',`이번엔 ${r.face||'뒷면'}이 마셔요!`);fc.style.cssText='font-size:22px;font-weight:900;color:#d62828';box.insertBefore(fc,cw);
-        try{sfx('drum');stagePop('🪙',`이번엔 ${r.face||'뒷면'}이 마셔요!`,t.color,'enter',1300)}catch(e){}
-        cs.forEach((x,k)=>_ST(()=>{if(MSEQ!==s0)return;x.coin.classList.remove('cspin');x.coin.classList.add(x.back?'land-b':'land-f');x.c.classList.add(x.hh?'hitc':'safec');try{sfx(x.hh?'boom':'ding')}catch(e){}},(reduce?100:1900)+k*(reduce?50:550)));
+        try{sfx('drum');stagePop('🪙',`이번엔 ${r.face||'뒷면'}이 마셔요!`,t.color,'enter',1300);_ST(()=>sfx('flip'),150)}catch(e){}
+        cs.forEach((x,k)=>_ST(()=>{if(MSEQ!==s0)return;x.coin.classList.remove('cspin');x.coin.classList.add(x.back?'land-b':'land-f');x.c.classList.add(x.hh?'hitc':'safec');try{sfx('clink');_ST(()=>sfx(x.hh?'boom':'ding'),260)}catch(e){}},(reduce?100:1900)+k*(reduce?50:550)));
         _ST(()=>{if(MSEQ!==s0)return;r._shown=1;go2()},(reduce?200:1900)+cs.length*(reduce?50:550)+500);return}
       go2();function go2(){
       if(r.mwheel&&!r._fl){ // 🎡 우리 팀 이름 룰렛
@@ -2580,12 +2587,17 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
   if(k==='horse')return{custom:box=>{
     // 🐎 경마: 팀마다 말 한 마리가 랜덤으로 달려요. 누를 건 '출발'뿐, 꼴찌 말 팀 원샷
     let pool=S.teams.filter(o=>!isleEx(o)&&!lostT(o));if(pool.length<2)pool=S.teams.slice();const ti=S.teams.indexOf(t);
-    const trk=mk('div','htrack');const lanes=pool.map(o=>{const ln=mk('div','hlane');ln.style.setProperty('--c',o.color);const nm=mk('b','hname',o.name);const hs=mk('div','horse','🏇');const fin=mk('div','hfin','🏁');ln.append(nm,hs,fin);trk.appendChild(ln);return {o,hs,x:0,done:0}});
+    const trk=mk('div','htrack');const lanes=pool.map(o=>{const ln=mk('div','hlane');ln.style.setProperty('--c',o.color);const nm=mk('b','hname',o.name);const hs=mk('div','horse','🏇');const fin=mk('div','hfin','🏁');const ch=mk('span','hcheer','');ln.append(nm,ch,hs,fin);trk.appendChild(ln);return {o,hs,ch,x:0,done:0,boost:0,cheers:0}});
     const go=mbtn('🏁 출발!',null,'btn fill');go.dataset.teams=String(ti);go.style.cssText='width:100%;font-size:22px';const rr=mk('div','res');rr.style.minHeight='2.4em';box.append(trk,go,rr);
-    go.onclick=async()=>{go.onclick=null;go.disabled=true;go.textContent='🐎 달리는 중… 응원하세요!';const s0=MSEQ;try{stagePop('🐎','출발!',t.color,'enter',900);sfx('go')}catch(e){}
+    go.onclick=async()=>{go.onclick=null;go.disabled=true;go.textContent='📣 팀 폰으로 응원하면 우리 말이 빨라져요!';const s0=MSEQ;try{stagePop('🐎','출발! 폰으로 응원!',t.color,'enter',1100);sfx('go')}catch(e){}
+      /* 📣 응원: 팀 폰(팀장·팀원 누구나)에서 누를 때마다 우리 말이 잠깐 빨라져요 (팀마다 1초 25번까지라 사람 수로 너무 기울지 않게) */
+      const byTi=new Map(lanes.map(L=>[S.teams.indexOf(L.o),L]));
+      box.__tap=(ti,n)=>{const L=byTi.get(ti);if(!L||L.done)return;n=Math.max(0,Math.min(25,n));L.boost=Math.min(3,L.boost+n*0.2);L.cheers+=n;L.ch.textContent=`📣 ${L.cheers}`;L.ch.classList.remove('pop');void L.ch.offsetWidth;L.ch.classList.add('pop')};
+      box.dataset.cheer='1';box.dataset.tap=[...byTi.keys()].join(',');
       const order=[];await new Promise(res=>{const iv=setInterval(()=>{if(MSEQ!==s0){clearInterval(iv);return res()}
-        lanes.forEach(L=>{if(L.done)return;L.x=Math.min(100,L.x+Math.random()*(reduce?20:4.2)+(Math.random()<.06?6:0));L.hs.style.left=`calc(${L.x*0.86}% + 52px)`;if(L.x>=100){L.done=1;order.push(L);try{sfx('ding')}catch(e){}}});
+        lanes.forEach(L=>{if(L.done)return;const b=Math.min(.5,L.boost);L.boost=Math.max(0,L.boost-b);L.x=Math.min(100,L.x+(reduce?8:Math.random()*1.3+(Math.random()<.035?3:0))+b);L.hs.style.left=`calc(${L.x*0.86}% + 52px)`;if(L.x>=100){L.done=1;order.push(L);try{sfx('ding')}catch(e){}}});
         try{if(Math.random()<.25)sfx('tick')}catch(e){}if(order.length>=lanes.length-1){lanes.forEach(L=>{if(!L.done){L.done=1;order.push(L)}});clearInterval(iv);res()}},90)});
+      delete box.dataset.tap;delete box.dataset.cheer;box.__tap=null;
       if(MSEQ!==s0)return;const last=order[order.length-1];lanes.forEach(L=>{if(L===last)L.hs.textContent='🐢'});const rank=order.map((L,k)=>`${k+1}등 ${L.o.name}`).join(' · ');
       markLuck(last.o);spotTeams([S.teams.indexOf(last.o)],true);rr.textContent=`🏁 ${rank} → 꼴찌 ${last.o.name} ${amt('원샷')}`;go.textContent=`🐢 꼴찌 ${last.o.name}`;
       try{sfx('boom');stagePop('🐢',`꼴찌 ${last.o.name} 원샷!`,last.o.color,'boom',2000);pushFx('reveal',`🐎 꼴찌 ${last.o.name}!`,last.o.color,[last.o])}catch(e){}}}};
@@ -2610,30 +2622,33 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
     const ti=S.teams.indexOf(t),alive=S.teams.filter(o=>!isleEx(o)&&!lostT(o)),pool0=alive.length?alive:S.teams.slice();
     const WHO=[{s:'🍻',w:20,n:'다 먹기',f:()=>pool0},{s:'💀',w:16,n:'독박! 우리 팀',f:()=>[t],dbl:1},{s:'7️⃣',w:14,n:'우리 빼고',f:()=>pool0.filter(o=>o!==t)},
       {s:'🎯',w:16,n:'한 팀 먹이기',f:()=>[],choose:1},{s:'🎯',w:11,n:'1등 저격',f:()=>{const v=Math.min(...pool0.map(o=>o.drinks||0));const L=pool0.filter(o=>(o.drinks||0)===v);return [L[Math.floor(Math.random()*L.length)]]}},{s:'💑',w:11,n:'두 팀 먹이기',f:()=>[],choose:2},{s:'🍀',w:PARTY()?5:12,n:'꽝',f:()=>[]}];
-    const AMT=[{s:'💧',n:'한 모금',w:30},{s:'🌗',n:'반 잔',w:35},{s:'💥',n:'원샷',w:35}];
+    const AMT=[{s:'💥',n:'원샷',w:40},{s:'🍻',n:'두 잔',w:18,dbl:1},{s:'🤝',n:'러브샷',w:16,ov:'two'},{s:'🫂',n:'같이 마셔',w:14,join:1}]; /* 어떻게: 기록과 딱 맞는 것만 (두 잔=기록 2 · 러브샷=그 팀 2명 · 같이=레버 당긴 팀도) */
     const wpick=L=>{let tot=L.reduce((a,o)=>a+(o.w||1),0),x=Math.random()*tot;for(const o of L){if((x-=(o.w||1))<0)return o}return L[L.length-1]};
-    const wrap=mk('div','slotm');const labs=['누가','얼마나'];
+    const wrap=mk('div','slotm');const labs=['누가','어떻게'];
     const reels=[0,1].map(i=>{const c=mk('div','slotc');const r=mk('div','slotr','🎰');const l=mk('div','slotl',labs[i]);c.append(r,l);wrap.appendChild(c);return r});
-    const legend=mk('p','cap','누가: 🍻다 먹기 · 💀독박(두 번) · 7️⃣우리 빼고 · 🎯한 팀 먹이기 · 🎯1등 저격 · 💑두 팀 먹이기 · 🍀꽝 / 얼마나: 💧한 모금 · 🌗반 잔 · 💥원샷');
+    const legend=mk('p','cap','누가: 🍻다 먹기 · 💀독박(두 번) · 7️⃣우리 빼고 · 🎯한 팀 먹이기 · 🎯1등 저격 · 💑두 팀 먹이기 · 🍀꽝 / 어떻게: 💥원샷 · 🍻두 잔 · 🤝러브샷(그 팀 2명) · 🫂같이 마셔(레버 당긴 우리 팀도)');
     const go=mbtn('🎰 레버 당기기!',null,'btn fill');go.dataset.teams=String(ti);go.style.cssText='width:100%;font-size:22px';const rr=mk('div','res');rr.style.minHeight='2.4em';
     box.append(wrap,legend,go,rr);
     go.onclick=async()=>{go.onclick=null;go.classList.add('busy');go.disabled=true;go.textContent='🎰 돌아가는 중…';const s0=MSEQ;
-      const who=wpick(WHO),am=wpick(AMT);
+      const who=wpick(WHO);let am=AMT[0];
       const spinOne=(r,SYM,fin,ms)=>new Promise(res=>{let k=Math.floor(Math.random()*SYM.length);const iv=setInterval(()=>{r.textContent=SYM[(k++)%SYM.length];try{if(k%3===0)sfx('tick')}catch(e){}},reduce?40:80);_ST(()=>{clearInterval(iv);r.textContent=fin;r.classList.add('stop');try{sfx('flip')}catch(e){}res()},reduce?150:ms)});
       await spinOne(reels[0],WHO.map(o=>o.s),who.s,1100);if(MSEQ!==s0)return;
       let hit=[...new Set(who.f().filter(Boolean))];
       if(who.choose){try{stagePop(who.s,who.n+'!',t.color,'flash',900)}catch(e){}hit=await chooseOrRandom(box,rr,t,pool0.filter(o=>o!==t),who.choose,'먹일 팀');if(MSEQ!==s0)return}
       if(!hit.length){reels[1].textContent='🍀';mDone();go.disabled=true;go.textContent='🍀 꽝!';rr.textContent='🍀 꽝! 아무도 안 마셔요';try{stagePop('🍀','꽝! 통과','#13A36B','win',1600)}catch(e){}return}
       try{stagePop(who.s,who.n+'!',who.dbl?'#d62828':t.color,'flash',900)}catch(e){}
+      am=wpick(AMT.filter(a=>!(a.dbl&&who.dbl)&&!(a.ov&&SOLO())&&!(a.join&&hit.includes(t))));
       await spinOne(reels[1],AMT.map(o=>o.s),am.s,1000);if(MSEQ!==s0)return;
-      const what=`${am.n}${who.dbl?' × 2번':''}`;
-      if(who.dbl&&recSel)recSel.double=true;
-      if(recSel)recSel.slotNote=`🎰 ${am.s} ${what}!`;
+      if(am.join)hit=[...hit,t];
+      const dbl=who.dbl||am.dbl;
+      const what=am.join?`같이 원샷! (레버 당긴 ${t.name}도)${who.dbl?' × 2번':''}`:am.ov?`러브샷 (팀마다 2명이 팔 걸고)${who.dbl?' × 2번':''}`:am.dbl?'두 잔!':`원샷${who.dbl?' × 2번':''}`;
+      if(dbl&&recSel)recSel.double=true;if(am.ov&&recSel)recSel.hitOv='two';
+      if(recSel)recSel.slotNote=`🎰 ${am.s} ${what}`;
       hit.forEach(o=>markLuck(o));spotTeams(hit.map(o=>S.teams.indexOf(o)),true);
       const names=hit.length===pool0.length&&hit.length>1?'모두':hit.map(o=>o.name).join('·');
       go.disabled=true;go.textContent=`${who.s} ${am.s}`;
-      rr.textContent=`${who.s} ${who.n} → ${names} ${what}!`;
-      try{stagePop(am.s,`${names} ${what}!`,who.dbl?'#d62828':t.color,who.dbl?'boom':'res',2000);pushFx('reveal',`${am.s} ${names} ${what}`,t.color,hit);if(who.dbl||(hit.length>1&&hit.length>=pool0.length))bigHit(hit,who.dbl?'#d62828':'#f2b705',who.dbl?'💀 독박! 두 번!':null);else spotTeams(hit.map(o=>S.teams.indexOf(o)),true)}catch(e){}}}};
+      rr.textContent=`${who.s} ${who.n} → ${am.s} ${names} ${what}`;
+      try{stagePop(am.s,`${names} ${what}`,dbl?'#d62828':t.color,dbl?'boom':'res',2000);pushFx('reveal',`${am.s} ${names} ${what}`,t.color,hit);if(dbl||(hit.length>1&&hit.length>=pool0.length))bigHit(hit,dbl?'#d62828':'#f2b705',who.dbl?'💀 독박! 두 번!':am.dbl?'🍻 두 잔!':null);else spotTeams(hit.map(o=>S.teams.indexOf(o)),true)}catch(e){}}}};
   if(k==='roulette')return{custom:box=>{
     // 🎡 진짜 돌림판: 팀 색으로 나눈 원판이 돌다가 째깍째깍 느려지며 멈춰요
     let pool=S.teams.filter(o=>!isleEx(o)&&!lostT(o));if(!pool.length)pool=S.teams.filter(o=>!isleEx(o));if(!pool.length)pool=S.teams.slice();
@@ -2923,7 +2938,7 @@ function flyTok(k,from){requestAnimationFrame(()=>{try{const to=k.getBoundingCli
   const a=g.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${midX}px,${midY}px) scale(1.45)`},{transform:`translate(${dx}px,${dy}px) scale(1)`}],{duration:900,easing:'ease-in-out'});
   const done=()=>{g.remove();k.style.visibility=''};a.onfinish=done;setTimeout(done,1300)}catch(e){}})}
 // 🔦 걸린 팀 말에 불빛 + 👇 화살표 (지목·양옆·저격 같은 카드가 열릴 때 3.5초)
-function spotTeams(ids,lbl){ids=(ids||[]).map(Number).filter(i=>S.teams&&S.teams[i]);if(!ids.length)return;ids=[...new Set(ids)];window.__spot={ids,until:Date.now()+3500};renderBoard();if(lbl)spotBar(ids,lbl===true?null:lbl);setTimeout(()=>{if(window.__spot&&Date.now()>=window.__spot.until){window.__spot=null;if(S.phase==='play')renderBoard()}},3600)}
+function spotTeams(ids,lbl){ids=(ids||[]).map(Number).filter(i=>S.teams&&S.teams[i]);if(!ids.length)return;ids=[...new Set(ids)];window.__spot={ids,until:Date.now()+3500};renderBoard();if(lbl)spotBar(ids,lbl===true?null:lbl);_ST(()=>{if(window.__spot&&Date.now()>=window.__spot.until){window.__spot=null;if(S.phase==='play')renderBoard()}},3600)}
 function renderBoard(){{const bw=$('board').offsetWidth;if(bw&&window.__fitW!==bw){window.__fitW=bw;requestAnimationFrame(fitLabels)}}
   fitStage();{const c=$('cast');if(c)c.textContent=castLine()}
   // 🛫 말 이동 연출: 한 칸씩 걷는 게 아니라 순간이동(택시·역전 찬스·카드 이동)이면 말이 날아가요
@@ -3480,7 +3495,7 @@ const seeIt=el=>{try{el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'c
     const mb=$('mBox');if(!mb||mb.hidden)return;const kids=[...mb.children].filter(e=>e.offsetParent&&(e.textContent.trim()||e.children.length));const last=kids.pop();
     if(last)last.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}catch(e){}};
   const start=()=>{const mb=$('mBox');if(!mb)return _ST(start,500);new MutationObserver(()=>{clearTimeout(tm);tm=_ST(follow,200)}).observe(mb,{childList:true,subtree:true,characterData:true})};start()})();
-function clrBox(mb){['sw','swh','react','react2','tap','tapLate','minority','timebomb','relay','bets','eatpick'].forEach(k=>delete mb.dataset[k]);mb.__sw=mb.__react=mb.__react2=mb.__tap=mb.__swStart=mb.__minority=mb.__passBomb=mb.__relay=null;window.__betPick=null;document.querySelectorAll('.bigcd,.pourtv').forEach(e=>e.remove())}
+function clrBox(mb){spotBarOff();['sw','swh','react','react2','tap','tapLate','cheer','minority','timebomb','relay','bets','eatpick'].forEach(k=>delete mb.dataset[k]);mb.__sw=mb.__react=mb.__react2=mb.__tap=mb.__swStart=mb.__minority=mb.__passBomb=mb.__relay=null;window.__betPick=null;document.querySelectorAll('.bigcd,.pourtv').forEach(e=>e.remove())}
 function modal({who,e,t,d,x,gold,act,rec,free}){window.__mOpenAt=Date.now();PL_PENDING=null;window.__bets={};document.querySelectorAll('#card .pchips.auto').forEach(e=>e.remove());
 
   {const df=$('drinkFx');if(df)df.classList.add('mini')}
@@ -3732,9 +3747,10 @@ new MutationObserver(()=>{try{const box=$('mBox');if(!box||!$('modal').classList
   const ch=box.querySelector('.chest.pick:not([data-fx]),.chest.open:not(.dim):not([data-fx])');if(ch&&box.querySelector('.chest.dim')){ch.dataset.fx='1';stagePop((ch.querySelector('.ce')||{}).textContent||'🎁',(ch.querySelector('.ct')||{}).textContent||'',null,'win',1900)}
 }catch(e){}}).observe(document.getElementById('mBox')||document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class'],characterData:true});
 let _sbT=0;function spotBar(ids,lbl){try{let el=$('spotbar');if(!el){el=document.createElement('div');el.id='spotbar';document.body.appendChild(el)}
-  const all=S.teams.filter(o=>!lostT(o)).length;el.innerHTML='';const head=document.createElement('span');head.textContent=lbl||(ids.length>1&&ids.length>=all?'🍻 모두 마셔라!':'🍺 마셔라!');el.appendChild(head);
+  const all=S.teams.filter(o=>!lostT(o)&&!o.fin).length;el.innerHTML='';const head=document.createElement('span');head.textContent=lbl||(ids.length>1&&ids.length>=all?'🍻 모두 마셔라!':'🍺 마셔라!');el.appendChild(head);
   if(!(ids.length>1&&ids.length>=all))ids.forEach(i=>{const o=S.teams[i];const c=document.createElement('span');c.textContent=o.name;c.style.setProperty('--c',o.color);c.style.setProperty('--ink',onColor(o.color));el.appendChild(c)});
-  el.classList.add('on');clearTimeout(_sbT);_sbT=setTimeout(()=>el.classList.remove('on'),3600)}catch(e){}}
+  el.classList.add('on');_CT(_sbT);_sbT=_ST(()=>el.classList.remove('on'),3600)}catch(e){}} /* 진짜 타이머(_ST): 미션이 바뀌어도 꼭 사라지게 */
+function spotBarOff(){try{_CT(_sbT);const el=$('spotbar');if(el)el.classList.remove('on')}catch(e){}}
 /* 💥 큰 결과 (독박·벌주 폭탄·모두 마시기·7 적중·전체 마셔): 화면 번쩍 + 흔들림 + 걸린 팀 띠 */
 function bigHit(teams,color,lbl){try{const o=document.createElement('div');o.className='bighit';o.style.setProperty('--c',color||'#d62828');document.body.appendChild(o);_ST(()=>o.remove(),1500);
   document.body.classList.remove('bshake');void document.body.offsetWidth;document.body.classList.add('bshake');_ST(()=>document.body.classList.remove('bshake'),600);confetti(70);
@@ -3764,8 +3780,10 @@ function tvMirror(){const on=$('modal').classList.contains('on')&&S.phase==='pla
   // 📺 TV 무대: 미션 창 안의 연출(동전·경마·컵·슬롯 릴·팀 이름 번쩍·주사위표·룰렛·주사위)을 게임판 가운데에 크게 똑같이 보여줘요
   {const st=tvmEl.querySelector('.tst');const SEL='.coinrow,.htrack,.cuprow,.slotm,.flkrow,.d6tbl,.wheel,.mdice,.hilosum';
     const src=[...box.querySelectorAll(SEL)].filter(e=>vis(e)&&!e.parentElement.closest(SEL));
-    const sig=src.map(e=>e.outerHTML).join('|');
-    if(st.dataset.sig!==sig){st.dataset.sig=sig;st.innerHTML='';const inn=document.createElement('div');inn.className='tsi';src.forEach(e=>{const c=e.cloneNode(true);c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.removeAttribute('id');inn.appendChild(c)});if(src.length){st.appendChild(inn);
+    const sig=src.map(e=>e.outerHTML).join('|');const shape=sig.replace(/ (class|style)="[^"]*"/g,'');
+    /* 모양(태그·글자)은 같고 class/style만 바뀌었으면 다시 복제하지 않고 맞춰만 줘요 → 도는 동전·말 애니메이션이 처음부터 다시 시작하지 않게 */
+    if(st.dataset.sig!==sig&&st.dataset.shape===shape&&st.firstChild){const A=[...st.firstChild.children],walk=(o,c)=>{if(!o||!c)return;if(c.getAttribute('class')!==o.getAttribute('class'))c.setAttribute('class',o.getAttribute('class')||'');const os=o.getAttribute('style')||'';if((c.getAttribute('style')||'')!==os)c.setAttribute('style',os);for(let i=0;i<o.children.length;i++)walk(o.children[i],c.children[i])};src.forEach((e,i)=>walk(e,A[i]));st.dataset.sig=sig}
+    if(st.dataset.sig!==sig){st.dataset.sig=sig;st.dataset.shape=shape;st.innerHTML='';const inn=document.createElement('div');inn.className='tsi';src.forEach(e=>{const c=e.cloneNode(true);c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.removeAttribute('id');inn.appendChild(c)});if(src.length){st.appendChild(inn);
       /* 화면에 맞게 키우기: 미션 창 폭(440px)으로 놓고, 판 가운데 남는 자리에 꽉 차게 */const aw=Math.max(300,(tvmEl.clientWidth||innerWidth)*0.86),ah=Math.max(240,innerHeight-tvmEl.getBoundingClientRect().top-(innerHeight*0.24));const nh=inn.offsetHeight||200;const sc=Math.max(1,Math.min(1.75,aw/440,ah/nh));inn.style.transform=`scale(${sc.toFixed(2)})`;st.style.height=Math.ceil(nh*sc)+'px';st.style.marginTop=Math.max(20,Math.round((ah-nh*sc)*0.4))+'px'}}
     if(src.length){const og=box.querySelector('.wheel .wdisc>g'),cg=st.querySelector('.wheel .wdisc>g');if(og&&cg){cg.style.transition='none';cg.style.transform=getComputedStyle(og).transform}} /* 룰렛은 각도를 그대로 따라가요 */
     if(src.length)b=''; /* 무대가 있으면 큰 숫자는 숨겨요 (겹치지 않게) */}
@@ -4013,7 +4031,7 @@ const SIMPLE_GOLD_NO=['방패 조각 꾸러미','무인도행','방패 조각 �
   const go=()=>{try{new MutationObserver(ms=>{if(!SIMPLE())return;for(const m of ms){if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(fix)}}).observe(document.body,{subtree:true,childList:true,characterData:true})}catch(e){}};
   if(document.body)go();else document.addEventListener('DOMContentLoaded',go)})();
 /* 🍺 심플 모드: 황금카드 칸 → '먹고 먹이기' 칸 (마시거나 먹이는 카드만) */
-const SLOT_CELL={e:'🎰',t:'슬롯머신',d:'레버를 당기면 릴 2개가 돌아요! ① 누가(🍻다 먹기 · 💀독박 · 7️⃣우리 빼고 · 🎯한 팀 먹이기 · 1등 저격 · 💑두 팀 먹이기 · 🍀꽝 — 먹이기는 직접 고르거나 랜덤) ② 얼마나(한 모금·반 잔·원샷)',k:'slot'};
+const SLOT_CELL={e:'🎰',t:'슬롯머신',d:'레버를 당기면 릴 2개가 돌아요! ① 누가(🍻다 먹기 · 💀독박 · 7️⃣우리 빼고 · 🎯한 팀 먹이기 · 1등 저격 · 💑두 팀 먹이기 · 🍀꽝 — 먹이기는 직접 고르거나 랜덤) ② 어떻게(💥원샷 · 🍻두 잔 · 🤝러브샷 · 🫂레버 당긴 팀도 같이)',k:'slot'};
 const PARTY_CELLS=(()=>{const D=(e,t,d,k)=>k?{e,t,d,k}:{e,t,d};const C=t=>()=>CELLS.find(c=>c.t===t)||GOLD.find(c=>c.t===t);const X=t=>()=>{const c=EATX.find(c=>c.t===t);return c?{...c,cellX:1}:null};
   /* 🍺 심플 판: 24칸 모두 다른 칸 (겹치는 칸 없음) + 생각 없이 하는 게임 4개 (연타·술잔 채우기·숫자 폭탄·하이로우) */
   /* 비슷한 느낌 정리: 주사위는 결투·하이로우·서바이벌·운명의 주사위만 · 랜덤 지목류는 룰렛·벌주 폭탄만 · 우리 팀 원샷은 독박 하나로 */
@@ -4024,7 +4042,7 @@ const PARTY_CELLS=(()=>{const D=(e,t,d,k)=>k?{e,t,d,k}:{e,t,d};const C=t=>()=>CE
     ()=>D('🎲','주사위 결투','{me} vs {them}! 두 팀 대표가 주사위를 굴려 높은 쪽이 승리! 진 쪽은 원샷 + 1칸 뒤로.','dicebattle'),
     ()=>({e:'🥤',t:'복불복 컵',d:'컵 5개가 섞여요! 우리 팀이 하나 골라요: 💀 우리 팀 원샷 · 🎯 저격(먹일 팀을 직접 고르거나 랜덤) · 💧 꽝(통과) 3개',k:'cups'}),C('숫자 폭탄'),X('1등 저격'),X('독박'),
     ()=>SLOT_CELL,X('주사위 던져'),()=>VS_DEFS.find(v=>v.k==='vs_pour'),X('운명의 주사위'),X('반반 운'),X('나 빼고 모두'),
-    ()=>D('🥤','체이서','물 한 잔 마시고 쉬어가요 💧'),()=>({e:'🐎',t:'경마',d:'팀마다 말 한 마리! 누를 건 출발뿐, 응원만 하세요! 꼴찌로 들어온 말의 팀이 원샷.',k:'horse'}),
+    ()=>D('🥤','체이서','물 한 잔 마시고 쉬어가요 💧'),()=>({e:'🐎',t:'경마',d:'팀마다 말 한 마리! 출발하면 팀 폰의 📣 응원 버튼을 마구 눌러요 — 누를수록 우리 말이 빨라져요! 꼴찌로 들어온 말의 팀이 원샷.',k:'horse'}),
     ()=>SOLO()?X('러브샷')():X('우리끼리 러브샷')(),X('벌주 폭탄'),C('순발력 대결'),()=>SOLO()?X('1등 + 꼴찌')():X('팀원 룰렛')() /* 👤 개인전은 팀 안에서 뽑을 사람이 없어서 다른 칸으로 */]})();
 const EAT_CELL={e:'🍺',t:'먹고 먹이기',d:'카드 한 장! 우리 팀이 마시거나, 다른 팀을 먹이거나.',k:'eat'};
 const EAT_L=['우리 빼고','저격','다 같이 짠','동전 내기','운명의 홀짝'],EAT_J=['원샷','더블 원샷','양옆','나 빼고 전원','전원 건배','다음 차례','1등 견제'];
@@ -4042,7 +4060,7 @@ const EATX=(()=>{const R=a=>a[Math.floor(Math.random()*a.length)],I=o=>S.teams.i
   {e:'🎯',t:'1등 저격',d:'지금 가장 덜 마신 팀이 마셔요!',f:(t,al)=>({hit:[R(mn(al,o=>o.drinks||0))]})},
   {e:'🤗',t:'꼴찌 빼고 다',d:'지금 가장 많이 마신 팀만 빼고 모두 마셔요!',f:(t,al)=>{const z=mx(al,o=>o.drinks||0);return {hit:al.filter(o=>!z.includes(o)||z.length===al.length)}}},
   {e:'⚖️',t:'1등 + 꼴찌',d:'가장 덜 마신 팀과 가장 많이 마신 팀이 같이 마셔요!',f:(t,al)=>({hit:[R(mn(al,o=>o.drinks||0)),R(mx(al,o=>o.drinks||0))]})},
-  {e:'🪞',t:'거울',d:'우리 팀과 맞은편 팀이 같이 마셔요!',f:(t,al)=>{const n=S.teams.length,o=S.teams[(I(t)+Math.floor(n/2))%n];return {hit:[t,o&&!lostT(o)&&o!==t?o:R(others(t,al))].filter(Boolean)}}},
+  {e:'🪞',t:'거울',d:'우리 팀과 맞은편 팀이 같이 마셔요!',f:(t,al)=>{const n=S.teams.length,o=S.teams[(I(t)+Math.floor(n/2))%n];return {hit:[t,o&&!lostT(o)&&!o.fin&&o!==t?o:R(others(t,al))].filter(Boolean)}}},
   {e:'🎲',t:'홀짝 운명',d:'앱이 주사위를 굴려요! 홀이면 우리 팀, 짝이면 나머지 모두 마셔요!',f:(t,al)=>{const v=d6();return v%2?{hit:[t],m:`🎲 ${v} 홀! 우리 팀`,die:v}:{hit:others(t,al),m:`🎲 ${v} 짝! 나머지 모두`,die:v}}},
   {e:'🎲',t:'운명의 주사위',d:'우리 팀 주사위 하나! 1·2 → 우리 팀 원샷 · 3·4·5 → 통과 · 6 → 우리 빼고 모두 원샷!',f:(t,al)=>{const v=d6();return v<=2?{hit:[t],m:`🎲 ${v}! 우리 팀`,die:v}:v===6?{hit:others(t,al),m:`🎲 6! 우리 빼고 모두`,die:v}:{hit:[],m:`🎲 ${v} 통과!`,die:v}}},
   {e:'💑',t:'짝꿍 두 팀',d:'앱이 두 팀을 뽑아 같이 마셔요!',f:(t,al)=>({hit:shuffle(al.slice()).slice(0,2)})},

@@ -231,7 +231,7 @@ function snapshot() {
       who: $('mWho').textContent, e: $('mEm').dataset.e || $('mEm').textContent, t: $('mT').textContent, d: $('mD').dataset.full != null ? $('mD').dataset.full : $('mD').textContent, pl: (() => { const c = document.querySelector('#card .pchips.auto'); return c ? '👤 이번 선수: ' + [...c.querySelectorAll('.pchip')].map((x) => x.innerText.replace(/\s+/g, ' ').trim()).join(' · ') : ''; })(),
       x: shown($('mX')) ? $('mX').textContent : '', q: shown($('mQ')) ? $('mQ').textContent : '',
       def, box: shown(box) ? blocks(box, def) : [],
-      sw: box.dataset.sw || '', swh: box.dataset.swh || '', react: box.dataset.react || '', react2: box.dataset.react2 || '', tap: box.dataset.tap || '',
+      sw: box.dataset.sw || '', swh: box.dataset.swh || '', react: box.dataset.react || '', react2: box.dataset.react2 || '', tap: box.dataset.tap || '', cheer: box.dataset.cheer || '',
       pour: jsonOr(box.dataset.pour, null), minority: box.dataset.minority || '', timebomb: box.dataset.timebomb || '', relay: box.dataset.relay || '', relaySeats: box.dataset.relay ? relaySeats() : null, bets: jsonOr(box.dataset.bets, null), betBy: box.dataset.bets ? (window.__bets || {}) : null,
       act: shown($('mAct')) ? { rid: srid('act'), label: $('mAct').textContent, dis: $('mAct').disabled } : null,
       reroll: shown($('mReroll')) ? srid('reroll') : null,

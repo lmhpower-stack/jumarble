@@ -68,7 +68,7 @@ body.myturn .row.between .small.muted,body.myturn .row.between .small.muted a{co
 .tm.f3{box-shadow:0 0 0 2px #ff7b00,0 0 16px 3px rgba(255,100,0,.6);animation:tmburn 1.2s ease-in-out infinite alternate}
 .tm.f4{box-shadow:0 0 0 3px #ff4d00,0 0 22px 6px rgba(255,70,0,.7);background:linear-gradient(0deg,rgba(255,70,0,.22),transparent 70%);animation:tmburn .7s ease-in-out infinite alternate}
 @keyframes tmburn{0%{box-shadow:0 0 0 2px #ff7b00,0 0 10px 2px rgba(255,100,0,.5)}100%{box-shadow:0 0 0 3px #ff4d00,0 0 24px 7px rgba(255,60,0,.75)}}
-@media (prefers-reduced-motion:reduce){.tm.f3,.tm.f4{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.tm.f3,.tm.f4{animation:none}}
 .nw{white-space:nowrap;letter-spacing:-.5px}
 #feed{position:fixed;left:10px;right:10px;top:10px;z-index:90;background:rgba(20,30,40,.92);color:#fff;font-weight:800;font-size:16px;line-height:1.35;text-align:center;padding:12px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.3);transform:translateY(-140%);transition:transform .25s ease-out;pointer-events:none}
 #feed:not(.on){visibility:hidden;box-shadow:none}#feed.on{transform:none}.myteam .mt-h .turnb{color:#fff;font-size:11px;white-space:nowrap;display:inline-block}#teamBtns button,#teamBtns button b{text-wrap:balance;word-break:keep-all}#feed{max-height:32vh;overflow:hidden}
@@ -80,7 +80,7 @@ body.myturn .row.between .small.muted,body.myturn .row.between .small.muted a{co
 .involve.soft{background:transparent;color:var(--my,#e2571e);border:2px solid var(--my,#e2571e);font-size:15px}
 .acthost{margin:10px 0 4px;padding:8px 10px;border-radius:10px;background:#fff7d6;color:#5a4300;font-size:14px;font-weight:700}
 @media (prefers-color-scheme:dark){.acthost{background:#3d3410;color:#ffe9a0}}
-@media (prefers-reduced-motion:reduce){#feed{transition:none}#feed.mine{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){#feed{transition:none}#feed.mine{animation:none}}
 .tapbig{display:block;width:100%;min-height:42vh;margin:8px 0;border:0;border-radius:24px;background:var(--my,#e2571e);color:#fff;font-size:44px;font-weight:900;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .tapbig:active{transform:scale(.97)}
 .r2{text-align:center}.r2-msg{font-family:"Black Han Sans",sans-serif;font-size:26px;margin:6px 0}
@@ -110,7 +110,7 @@ details.saybox{margin:8px 0;background:var(--card,#fff);border-radius:16px;paddi
 .warnBanner{position:sticky;top:6px;z-index:20;margin:0 0 10px;padding:12px 14px;border-radius:16px;background:#ffd84d;color:#3a2a00;font-weight:900;font-size:18px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.18);animation:warnPulse 1.2s ease-in-out infinite}
 .warnBanner.hot{background:#e23b3b;color:#fff;font-size:20px;animation-duration:.6s}
 @keyframes warnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-@media (prefers-reduced-motion:reduce){.warnBanner{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.warnBanner{animation:none}}
 .mcline{margin:0 0 10px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#7a4dd8,#b04ad0);color:#fff;box-shadow:0 6px 18px rgba(122,77,216,.3)}
 .mcline .mch{font-size:12px;font-weight:800;opacity:.85;letter-spacing:1px}.mcline .mct{font-size:20px;font-weight:800;line-height:1.4;margin-top:4px;word-break:keep-all}
 .mcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mcgrid .btn{font-size:14px;min-height:46px;padding:6px}.mcgrid .btn:disabled{opacity:.45}
@@ -142,7 +142,7 @@ body.nextturn::after{content:'';position:fixed;inset:0;pointer-events:none;z-ind
 .pdie:nth-child(2){animation-delay:.08s}.pdie i{border-radius:50%}.pdie i.on{background:#1d2733}.dicepop.dbl .pdie i.on{background:#e2571e}
 .dicepop .ds{font-family:"Black Han Sans",sans-serif;font-size:44px;color:#fff;text-shadow:0 3px 0 #0006}.dicepop.dbl .ds{color:#ffd84d}
 @keyframes dpIn{from{opacity:0}}@keyframes dpOut{to{opacity:0}}@keyframes dpRoll{0%{transform:rotate(-200deg) scale(.3)}100%{transform:none}}
-@media (prefers-reduced-motion:reduce){body.myturn .big.roll::after,body.nextturn::after,.pdie{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){body.myturn .big.roll::after,body.nextturn::after,.pdie{animation:none}}
 .pourg{position:relative;width:120px;height:170px;margin:6px auto;border:5px solid #cfd8e3;border-top:none;border-radius:0 0 22px 22px;background:#fff;overflow:hidden}.pourg .pourf{position:absolute;left:0;right:0;bottom:0;height:0;background:#f2b705}.pourg .pourl{position:absolute;left:-4px;right:-4px;height:0;border-top:4px dashed #e2571e}
 .big.roll{font-size:36px!important;min-height:112px!important;border-radius:24px!important}
 .huge{font-size:24px!important;min-height:72px!important;font-weight:900!important;border-radius:18px!important;padding:12px 10px!important}
