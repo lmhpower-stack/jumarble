@@ -724,7 +724,7 @@ function setupView(main, myT) {
   const solo = !!S.solo;
   if (!setupEd || setupEd.team !== me.team || setupEd.solo !== solo || !main.contains(setupEd.el)) {
     const nm = h('input', { type: 'text', maxlength: solo ? 8 : 10, placeholder: solo ? '내 이름' : '팀 이름 (예: 피트파)', 'aria-label': solo ? '내 이름' : '팀 이름' });
-    const mem = solo ? null : h('textarea', { rows: 3, maxlength: 80, placeholder: '팀원 이름을 띄어쓰기로, 나도 포함 (예: 지수 민호 하늘)', 'aria-label': '팀 멤버' });
+    const mem = solo ? null : h('textarea', { rows: 3, maxlength: 80, placeholder: '팀원 이름을 띄어쓰기로 · 첫 번째 = 👑 팀장 (예: 지수 민호 하늘)', 'aria-label': '팀 멤버' });
     const cnt = h('p', { class: 'small muted', style: 'margin:4px 0 0' });
     const ok = h('p', { class: 'small', style: 'margin:8px 0 0;color:#13A36B;font-weight:700;min-height:1.3em' });
     const push = () => { if (setupEd) setupEd.last = Date.now(); clearTimeout(setupTm); setupTm = setTimeout(() => { send({ op: 'team', name: nm.value, mem: mem ? mem.value : '' }); ok.textContent = '✓ 게임판에 반영됐어요'; }, 350); ok.textContent = ''; upd(); };
@@ -733,7 +733,9 @@ function setupView(main, myT) {
     if (mem) mem.oninput = () => { push(); if (nk && !nk.dataset.touched && !me.nick) { const f = mem.value.split(/[\s,]+/).filter(Boolean)[0] || ''; if (f && f !== nk.value) { nk.value = f.slice(0, 8); me.nick = nk.value; save(); clearTimeout(nk._t); nk._t = setTimeout(hello, 400); } } };
     nm.value = myT.name; if (mem) mem.value = myT.mem || '';
     const nk = solo ? null : h('input', { type: 'text', maxlength: 8, placeholder: '팀장 이름 (예: 지수)', 'aria-label': '이 폰을 든 사람 이름' });
-    if (nk) { nk.value = me.nick || ''; nk.oninput = () => { nk.dataset.touched = '1'; me.nick = nk.value.trim().slice(0, 8); save(); clearTimeout(nk._t); nk._t = setTimeout(hello, 400); }; }
+    if (nk) { nk.value = me.nick || ''; nk.oninput = () => { nk.dataset.touched = '1'; me.nick = nk.value.trim().slice(0, 8); save(); clearTimeout(nk._t); nk._t = setTimeout(hello, 400); };
+      // 👑 팀장 이름을 다 적으면(칸을 벗어나면) 팀원 맨 앞으로 옮겨요 — 첫 번째 이름이 팀장이라서
+      nk.onchange = () => { const n = nk.value.trim().slice(0, 8); if (!n || !mem) return; const arr = mem.value.split(/[\s,]+/).filter(Boolean).filter((x) => x !== n); const nv = [n, ...arr].join(' '); if (nv !== mem.value.trim()) { mem.value = nv; push(); upd(); } }; }
     if (solo) { me.nick = ''; save(); }
     const facSel = (S.factions && S.factions.length) ? h('select', {
       style: 'width:100%;font:inherit;font-size:15px;padding:10px;border-radius:12px;border:2px solid var(--tarp);background:var(--bg);color:var(--ink);font-weight:700;margin-top:4px',
@@ -753,7 +755,7 @@ function setupView(main, myT) {
     const el = h('div', { class: 'panel setupEd' }, h('p', { class: 'sec' }, solo ? '✏️ 내 이름' : '✏️ 우리 팀 이름'), nm,
       facSel ? h('p', { class: 'sec', style: 'margin-top:12px' }, '🎭 주종 파벌 캐릭터 (별칭 · 고유 능력)') : null, facSel, facDesc,
       mem ? h('p', { class: 'sec', style: 'margin-top:12px' }, '👥 팀원 이름 (직접 적거나 팀원이 폰으로 합류하면 자동 추가)') : null, mem, cnt,
-      nk ? h('p', { class: 'sec', style: 'margin-top:12px' }, '👑 팀장 (이 폰)') : null, nk, ok, readyBtn(), startBtn(), h('p', { class: 'small muted', style: 'margin:6px 0 0;text-align:center' }, '다 모이면 게임판이나 아래 ‘🚀 게임 시작’으로 시작해요'));
+      nk ? h('p', { class: 'sec', style: 'margin-top:12px' }, '👑 팀장 (이 폰) · 팀원 맨 앞에 자동으로 들어가요') : null, nk, ok, readyBtn(), startBtn(), h('p', { class: 'small muted', style: 'margin:6px 0 0;text-align:center' }, '다 모이면 게임판이나 아래 ‘🚀 게임 시작’으로 시작해요'));
     main.innerHTML = ''; main.append(el);
     setupEd = { el, nm, mem, team: me.team, solo, last: 0 }; upd();
     return;

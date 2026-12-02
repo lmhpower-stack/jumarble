@@ -710,7 +710,19 @@ body.bigtv #chips{zoom:1.2}
 @keyframes spotG{from{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #ff2d6f)}to{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px #ff2d6f)}}
 .tok .spA{position:absolute;left:50%;bottom:118%;transform:translateX(-50%);z-index:4;font-style:normal;font-size:clamp(20px,2.2vw,38px);line-height:1;pointer-events:none;animation:spotA .55s ease-in-out infinite alternate;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
 @keyframes spotA{to{transform:translate(-50%,-10px)}}
-.tcard.spot{box-shadow:0 0 0 4px #fff,0 0 0 8px #ff2d6f,0 0 26px #ff2d6f!important}
+.tcard.spot{box-shadow:0 0 0 4px #fff,0 0 0 8px #ff2d6f,0 0 26px #ff2d6f!important;animation:spotCard .5s ease-in-out infinite alternate}
+@keyframes spotCard{to{transform:translateY(-8px) scale(1.04)}}
+/* 🎯 걸린 팀 스포트라이트: 게임판 아래쪽에 팀 색 띠를 크게 (미션 창 안 보는 사람도 바로 알게) */
+#spotbar{position:fixed;left:0;right:0;bottom:clamp(150px,19vh,200px);z-index:17;display:none;justify-content:center;gap:14px;flex-wrap:wrap;pointer-events:none;padding:0 20px}
+#spotbar.on{display:flex}@media (min-width:1100px) and (min-aspect-ratio:5/4){body:has(#modal.on) #spotbar{right:628px}}
+#spotbar span{font:400 clamp(26px,3vw,52px)/1 "Black Han Sans",sans-serif;padding:12px 26px;border-radius:999px;background:var(--c);color:var(--ink,#fff);box-shadow:0 0 0 5px #fff,0 10px 26px rgba(0,0,0,.35);animation:sbIn .45s cubic-bezier(.2,1.6,.4,1) both,sbBob .6s .45s ease-in-out infinite alternate}
+#spotbar span:first-child{background:#1d1530;color:#ffe36b;box-shadow:0 0 0 5px #ffe36b,0 10px 26px rgba(0,0,0,.35)}
+@keyframes sbIn{from{transform:scale(.2) translateY(40px);opacity:0}}@keyframes sbBob{to{transform:translateY(-8px)}}
+/* 💥 큰 결과: 화면 테두리가 팀 색으로 번쩍 + 흰 섬광 */
+.bighit{position:fixed;inset:0;z-index:45;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,0) 35%,var(--c) 100%);animation:bigHit 1.4s ease forwards}
+.bighit::after{content:"";position:absolute;inset:0;background:#fff;animation:bigFlash .5s ease forwards}
+@keyframes bigHit{0%{opacity:0}8%{opacity:.95}25%{opacity:.35}40%{opacity:.85}100%{opacity:0}}@keyframes bigFlash{0%{opacity:.85}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.bighit,.bighit::after,#spotbar span,.tcard.spot{animation:none}.bighit{opacity:.4}}
 .tokFly{position:fixed;z-index:70;pointer-events:none;filter:drop-shadow(0 10px 8px rgba(0,0,0,.45))}.tokFly .tl{display:none}
 @media (prefers-reduced-motion: reduce){.tok.spot,.tok .spA{animation:none}}
 /* 말이 한 칸에 몰려 있을 때: 걸린 말만 또렷하게, 안 걸린 말은 흐리게, 👇는 칸마다 하나만 */
@@ -795,6 +807,8 @@ body.bshake #board{animation:bshake .5s ease}
 .tvm{position:fixed;left:0;right:0;top:96px;z-index:16;pointer-events:none;display:none;flex-direction:column;align-items:center;gap:10px;transition:opacity .3s}
 @media (min-width:1100px) and (min-aspect-ratio:5/4){body:has(#modal.on) .tvm.on{display:flex;right:628px}}
 .tvm.dim{opacity:.12}
+.tvm .tst{display:flex;justify-content:center;width:100%;pointer-events:none}.tvm .tst:empty{display:none}.tvm .tsi{width:440px;flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;transform-origin:top center}.tvm .tsi>*{width:100%}.tvm .tsi .wheel{width:300px}.tvm .tsi .mdice{width:auto}.tvm .tst .d6tbl{background:rgba(255,255,255,.95);padding:8px;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.3)}.tvm .tst .hilosum{color:#fff;-webkit-text-stroke:3px #1d1530;paint-order:stroke fill;text-shadow:0 6px 0 #e2571e}
+.tvm .tsi .htrack,.tvm .tsi .slotm,.tvm .tsi .d6tbl,.tvm .tsi .hilosum{box-shadow:0 8px 22px rgba(0,0,0,.28)}
 .tvm .tq{max-width:min(88%,1000px);font:800 clamp(24px,2.4vw,44px)/1.3 "Pretendard",sans-serif;color:#fff;text-align:center;background:rgba(24,16,44,.86);padding:12px 24px;border-radius:20px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
 .tvm .tq:empty,.tvm .tb:empty,.tvm .tw:empty,.tvm .tc:empty{display:none}
 .tvm .tb{font:400 clamp(72px,10vw,180px)/1 "Black Han Sans",sans-serif;color:#fff;-webkit-text-stroke:4px #1d1530;paint-order:stroke fill;text-shadow:0 8px 0 #e2571e,0 16px 30px rgba(0,0,0,.4);letter-spacing:.06em;white-space:nowrap}
@@ -980,7 +994,7 @@ body.simple .fac-row{display:none}
 #sndHint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;font:inherit;font-size:22px;font-weight:900;padding:14px 26px;border-radius:999px;border:3px solid #fff;background:#e2571e;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:sndP 1.4s ease-in-out infinite;cursor:pointer}@keyframes sndP{50%{transform:translateX(-50%) scale(1.06)}}
 .coinrow{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:8px 0}.coinc{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;transition:transform .3s}.coinc.hitc{transform:scale(1.12)}.coinc.hitc b{color:#d62828}.coinc.safec{opacity:.6}
 .coin{width:72px;height:72px;position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,1.6,.4,1)}.coin span{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:24px;backface-visibility:hidden;border:5px solid #c9a227;box-shadow:inset 0 0 0 3px rgba(255,255,255,.5)}.coin .cf{background:radial-gradient(#ffe9a3,#f2c94c);color:#7a5a00}.coin .cb{background:radial-gradient(#ffb3b3,#e05555);color:#fff;transform:rotateY(180deg)}
-.coin.spin{animation:coinSpin .35s linear infinite}@keyframes coinSpin{from{transform:translateY(-10px) rotateY(0)}50%{transform:translateY(-22px) rotateY(180deg)}to{transform:translateY(-10px) rotateY(360deg)}}.coin.land-f{transform:rotateY(0)}.coin.land-b{transform:rotateY(180deg)}
+.coin.cspin{animation:coinSpin .35s linear infinite}@keyframes coinSpin{from{transform:translateY(-10px) rotateY(0)}50%{transform:translateY(-22px) rotateY(180deg)}to{transform:translateY(-10px) rotateY(360deg)}}.coin.land-f{transform:rotateY(0)}.coin.land-b{transform:rotateY(180deg)}
 .slotm{display:flex;gap:10px;justify-content:center;margin:6px 0 4px}.slotc{display:flex;flex-direction:column;align-items:center;gap:4px}.slotl{font-size:14px;font-weight:800;opacity:.75}.slotr{width:min(22vw,110px);height:min(22vw,110px);display:grid;place-items:center;font-size:min(13vw,64px);background:linear-gradient(#fff,#f1e4c8);border:4px solid #c9a227;border-radius:18px;box-shadow:inset 0 6px 10px rgba(0,0,0,.18)}.slotr.stop{animation:slotStop .35s ease-out}@keyframes slotStop{0%{transform:translateY(-14px)}60%{transform:translateY(5px)}100%{transform:none}}
 .lvnote{margin:-4px 0 10px;font-size:14px;opacity:.85;font-weight:700}
 </style>
@@ -1874,7 +1888,7 @@ function makeAct(k,t,ctx){window.__lastMissionKind=k;
   if(k==='magnet')return{custom:box=>{
     const targets=S.teams.filter(o=>!lostStop(o));
     targets.forEach(o=>{o.pos=t.pos;o.isle=false;o.isleTry=false;o.skip=0});
-    renderBoard();sfx('flip');cutIn('🧲 전원 소환! 다 같이 모여 건배!',t.color);spotTeams(targets.map(o=>S.teams.indexOf(o)));clinkFx();mDone();
+    renderBoard();sfx('flip');cutIn('🧲 전원 소환! 다 같이 모여 건배!',t.color);spotTeams(targets.map(o=>S.teams.indexOf(o)),true);clinkFx();mDone();
     box.appendChild(mk('div','res',`🧲 모든 팀이 ${t.name}의 칸으로 소환됐습니다! 다 같이 짠!`))}};
   if(k==='chase')return{custom:box=>{
     const top=juruFirst();const ti=S.teams.indexOf(t);
@@ -1949,7 +1963,7 @@ function makeAct(k,t,ctx){window.__lastMissionKind=k;
         (losers.length?`💥 다수결 당첨(${topNums.join(',')}번): ${losers.map(o=>o.name).join('·')} ${JURU()?'통과!':'원샷!'}
 `:'')+
         (winObjs.length?`✨ 소수결 성공(${minNums.join(',')}번): ${winObjs.map(o=>o.name).join('·')} ${JURU()?'🍻 상으로 한 잔!':'🧩 방패 조각 +1'}`:'');
-      mDone();if(JURU()){winObjs.forEach(o=>markWin(o))}else{losers.forEach(o=>markRec(o))}if(losers.length)spotTeams(losers.map(o=>S.teams.indexOf(o)))}
+      mDone();if(JURU()){winObjs.forEach(o=>markWin(o))}else{losers.forEach(o=>markRec(o))}if(losers.length)spotTeams(losers.map(o=>S.teams.indexOf(o)),true)}
   }};
   if(k==='timebomb')return{custom:box=>{
     // 💣 전원 참여 디지털 시한폭탄 (15~25초 랜덤, 마지막 3초 암전) — 화면 버튼 + 폰 모두 지원
@@ -2013,7 +2027,7 @@ function makeAct(k,t,ctx){window.__lastMissionKind=k;
 `+(win?(JURU()?`🏆 1등 ${win.name} 🍻 상으로 한 잔!
 `:`🏆 1등 ${win.name} 🧩 방패 조각 +2!
 `):'')+(losers.length?`🐢 꼴찌: ${losers.map(o=>o.name).join('·')} ${JURU()?'통과!':'원샷!'}`:'모두 해독 완료!');
-      mDone();if(JURU()){if(win)markWin(win)}else{losers.forEach(o=>markRec(o))}if(losers.length)spotTeams(losers.map(o=>S.teams.indexOf(o)))}
+      mDone();if(JURU()){if(win)markWin(win)}else{losers.forEach(o=>markRec(o))}if(losers.length)spotTeams(losers.map(o=>S.teams.indexOf(o)),true)}
   }};
   if(k==='finger')return withCount(twoWay(t,'✅ 같은 숫자!','❌ 달랐어요'),'🔔 셋 세기 (3·2·1)',COUNT3);
   if(k==='jackpot')return{custom:box=>{const go=mbtn('🎰 레버 당기기',null,'btn fill');go.style.cssText='width:100%;font-size:20px';const stage=mk('div','stage');const rr=mk('div','res');rr.style.minHeight='3em';box.append(go,stage,rr);
@@ -2093,7 +2107,7 @@ if(dv0<=0.03&&!JURU()){toast(`🎯 칼박 신기록! ${pnm}(${t.name}) 오차 ${
       const real=sum>7?'hi':sum<7?'lo':'seven',win=real===v;const r=rr;const realLab=real==='hi'?'⬆️ 8 이상':real==='lo'?'⬇️ 6 이하':'🎯 7';
       sumEl.style.color=win?'#13A36B':'#d62828';
       if(win&&!JURU()&&v!=='seven'){r.textContent=`🎲 ${a}+${b2}=${sum} (${realLab}) 적중! 통과`;mDone();try{sfx('win');confetti(40);stagePop('🎉',`${sum}! 적중 · 통과!`,'#13A36B','win',1800);pushFx('reveal',`🎉 ${sum}! ${t.name} 적중`,'#13A36B',[t])}catch(e){}}
-      else if(win&&!JURU()&&SIMPLE()){const os=S.teams.filter(o=>o!==t&&!lostT(o));r.textContent=`🎲 ${a}+${b2}=${sum} 7 적중! 우리 빼고 모두 원샷!`;os.forEach(o=>markLuck(o));try{sfx('fanfare');confetti(90);stagePop('🎯','7 적중!! 우리 빼고 모두 원샷!',t.color,'boom',2300);spotTeams(os.map(o=>S.teams.indexOf(o)));pushFx('reveal','🎯 7 적중! 우리 빼고 모두',t.color,os)}catch(e){}}
+      else if(win&&!JURU()&&SIMPLE()){const os=S.teams.filter(o=>o!==t&&!lostT(o));r.textContent=`🎲 ${a}+${b2}=${sum} 7 적중! 우리 빼고 모두 원샷!`;os.forEach(o=>markLuck(o));try{sfx('fanfare');confetti(90);stagePop('🎯','7 적중!! 우리 빼고 모두 원샷!',t.color,'boom',2300);bigHit(os,t.color,'🎯 7 적중! 우리 빼고 모두!');pushFx('reveal','🎯 7 적중! 우리 빼고 모두',t.color,os)}catch(e){}}
       else if(win&&!JURU()){r.textContent=`🎲 ${a}+${b2}=${sum} 7 적중! 🧩 방패 조각 +2`;shardOr(t,2);try{sfx('fanfare');confetti(90);stagePop('🎯','7 적중!!',t.color,'boom',2000)}catch(e){}}
       else if(win){r.textContent=`🎲 ${a}+${b2}=${sum} 적중! 🛡️ 면제권 ${v==='seven'?'2개':''} 획득`;grantPass(t);if(v==='seven')grantPass(t);try{sfx('win');confetti(40)}catch(e){}}
       else{r.textContent=`🎲 ${a}+${b2}=${sum} (${realLab}) 꽝! ${t.name} 걸린 사람 원샷`;markRec(t);try{sfx('boom');stagePop('💥',`${sum}! 꽝 · ${t.name} 원샷!`,'#d62828','boom',1900);pushFx('reveal',`💥 ${sum}! ${t.name} 꽝`,'#d62828',[t])}catch(e){}}});
@@ -2415,7 +2429,7 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
       const lines=[`🎯 정답: ${Q.a}${Q.u}${Q.note?` (${Q.note})`:''}`,...pool.map(tm=>`${tm.name}: ${ans.has(tm)?ans.get(tm)+` (차이 ${d(tm)})`:'(못 씀)'}`),losers.length?`💥 ${why}가장 먼 팀: ${losers.map(o=>o.name).join('·')} → 걸린 사람 ${JURU()?'🍻 한 잔!':amt('원샷')}`:'🤝 모두 같은 거리! 이번엔 아무도 안 마셔요'];
       bulls.forEach(o=>{grantPass(o);lines.push(`🎯 ${o.name} 딱 맞힘! 🛡️ 면제권`)});
       rr.textContent=lines.join('\n');
-      mDone();losers.forEach(o=>JURU()?markLuck(o):markRec(o));if(losers.length)spotTeams(losers.map(o=>S.teams.indexOf(o)));_ST(()=>seeIt(rr),450)} // 📺 결과 줄이 카드 아래 숨지 않게
+      mDone();losers.forEach(o=>JURU()?markLuck(o):markRec(o));if(losers.length)spotTeams(losers.map(o=>S.teams.indexOf(o)),true);_ST(()=>seeIt(rr),450)} // 📺 결과 줄이 카드 아래 숨지 않게
   }};
   if(k==='diceall')return{custom:box=>{
     // 🎲 주사위 서바이벌: 모든 팀이 자기 폰으로 굴리고, 가장 낮은 팀이 걸려요 (꼴찌 동점이면 그 팀들끼리 다시)
@@ -2518,7 +2532,7 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
         _ST(()=>{try{sfx('roll');const D1=$('d1');if(D1)setDie(D1,r.d6.v,true)}catch(e){}setDie(dd,r.d6.v,true)},reduce?50:1300);
         _ST(()=>{clearInterval(iv);if(MSEQ!==s0)return;rows.forEach(x=>x.classList.remove('on'));const row=rows[r.d6.v-1];row.classList.add('on','fin');const f=r.d6.fc[r.d6.v-1];
           mDone();if(f==='무효'){rr.textContent=`⚅ 무효! 아무도 안 마셔요`;try{stagePop('🙅','무효!','#13A36B','win',1500)}catch(e){}}
-          else{const tx=f==='전체'?'전체 다 마셔!':`${f} 마셔!`;rr.textContent=`🎲 ${r.d6.v} → ${r.d6.tp.replace(/^\S+\s/,'')} ${tx} (해당하는 사람 모두)`;try{sfx(f==='전체'?'fanfare':'boom');stagePop('🎲',tx,f==='전체'?'#d62828':t.color,'boom',2000);pushFx('reveal',`🎲 ${tx}`,t.color,[])}catch(e){}}},reduce?150:2700);return}
+          else{const tx=f==='전체'?'전체 다 마셔!':`${f} 마셔!`;if(f==='전체'&&recSel){recSel.only=al.map(o=>S.teams.indexOf(o));al.forEach(o=>markLuck(o))} /* 전체만 기록 */rr.textContent=`🎲 ${r.d6.v} → ${r.d6.tp.replace(/^\S+\s/,'')} ${tx} ${f==='전체'?'(모든 팀 기록)':'(해당하는 사람 모두 · 기록 없이 그냥 마셔요)'}`;try{sfx(f==='전체'?'fanfare':'boom');stagePop('🎲',tx,f==='전체'?'#d62828':t.color,'boom',2000);pushFx('reveal',`🎲 ${tx}`,t.color,[]);if(f==='전체')bigHit(al,'#d62828','🎲 전체 다 마셔!')}catch(e){}}},reduce?150:2700);return}
       if(r.choose2){ // 🔁 마시고 한 번 더? (우리 팀이 고름)
         big.textContent='🔁';const ti=S.teams.indexOf(t);const row=mk('div','row2');row.dataset.teams=String(ti);let dn=false;$('mBox').dataset.eatpick='1';updOk();
         const pc=mk('p','cap',`${t.name}, 골라요 👇`);pc.style.cssText='font-size:20px;font-weight:800';box.insertBefore(pc,rr);
@@ -2530,17 +2544,17 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
         _ST(()=>{if(MSEQ!==s0)return;setDie(dd,r.die,true)},40);_ST(()=>{if(MSEQ!==s0)return;r._shown=1;go2()},reduce?200:1500);return}
       if(r.coins&&!r._shown){ // 🪙 팀마다 동전이 빙글빙글 돌다가 하나씩 떨어져요 (뒷면 = 마심)
         big.textContent='🪙';const cw=mk('div','coinrow');box.insertBefore(cw,rr);
-        const cs=r.coins.map(({o,back,hit:hh})=>{const c=mk('div','coinc');const coin=mk('div','coin spin');coin.style.setProperty('--c',o.color);coin.append(mk('span','cf','앞'),mk('span','cb','뒤'));const nm=mk('b',null,o.name);c.append(coin,nm);cw.appendChild(c);return {coin,back,o,c,hh}});
+        const cs=r.coins.map(({o,back,hit:hh})=>{const c=mk('div','coinc');const coin=mk('div','coin cspin');coin.style.setProperty('--c',o.color);coin.append(mk('span','cf','앞'),mk('span','cb','뒤'));const nm=mk('b',null,o.name);c.append(coin,nm);cw.appendChild(c);return {coin,back,o,c,hh}});
         const fc=mk('p','cap',`이번엔 ${r.face||'뒷면'}이 마셔요!`);fc.style.cssText='font-size:22px;font-weight:900;color:#d62828';box.insertBefore(fc,cw);
         try{sfx('drum');stagePop('🪙',`이번엔 ${r.face||'뒷면'}이 마셔요!`,t.color,'enter',1300)}catch(e){}
-        cs.forEach((x,k)=>_ST(()=>{if(MSEQ!==s0)return;x.coin.classList.remove('spin');x.coin.classList.add(x.back?'land-b':'land-f');x.c.classList.add(x.hh?'hitc':'safec');try{sfx(x.hh?'boom':'ding')}catch(e){}},(reduce?100:1900)+k*(reduce?50:550)));
+        cs.forEach((x,k)=>_ST(()=>{if(MSEQ!==s0)return;x.coin.classList.remove('cspin');x.coin.classList.add(x.back?'land-b':'land-f');x.c.classList.add(x.hh?'hitc':'safec');try{sfx(x.hh?'boom':'ding')}catch(e){}},(reduce?100:1900)+k*(reduce?50:550)));
         _ST(()=>{if(MSEQ!==s0)return;r._shown=1;go2()},(reduce?200:1900)+cs.length*(reduce?50:550)+500);return}
       go2();function go2(){
       if(r.mwheel&&!r._fl){ // 🎡 우리 팀 이름 룰렛
         r._fl=1;const mem=(t.members||[]).filter(n=>!(t.out&&t.out[n]));if(mem.length<2){r.mwheel=0;return go2()}
         const shade=k=>k%2?t.color:'#333';const W=makeWheel(mem.map((n,k)=>({name:n,color:shade(k)})));box.insertBefore(W.wrap,rr);const w=Math.floor(Math.random()*mem.length);
         try{stagePop('🎡',`${t.name} 팀원 룰렛!`,t.color,'enter',1200)}catch(e){}
-        W.spin(w,reduce?400:3800).then(()=>{if(MSEQ!==s0)return;const nm=mem[w];if(recSel){recSel.who=recSel.who||{};recSel.who[S.teams.indexOf(t)]=nm;recSel.hitOv='one'}markLuck(t);spotTeams([S.teams.indexOf(t)]);big.textContent='🎡';rr.textContent=`🎡 ${t.name} ${nm} 당첨! ${amt('원샷')}`;try{sfx('boom');stagePop('🎡',`${nm} 당첨!`,t.color,'boom',1900);pushFx('reveal',`🎡 ${t.name} ${nm} 당첨!`,t.color,[t])}catch(e){}});return}
+        W.spin(w,reduce?400:3800).then(()=>{if(MSEQ!==s0)return;const nm=mem[w];if(recSel){recSel.who=recSel.who||{};recSel.who[S.teams.indexOf(t)]=nm;recSel.hitOv='one'}markLuck(t);spotTeams([S.teams.indexOf(t)],`🎡 ${nm} 당첨!`);big.textContent='🎡';rr.textContent=`🎡 ${t.name} ${nm} 당첨! ${amt('원샷')}`;try{sfx('boom');stagePop('🎡',`${nm} 당첨!`,t.color,'boom',1900);pushFx('reveal',`🎡 ${t.name} ${nm} 당첨!`,t.color,[t])}catch(e){}});return}
       if(!r.pick&&!r.mwheel&&!r.coins&&!r.die&&!r._fl){ // ✨ 공통 연출: 팀 이름이 번쩍번쩍 돌다가 걸린 팀에서 멈춰요 (모두면 차례로 켜지며 건배)
         r._fl=1;const row=mk('div','flkrow');box.insertBefore(row,rr);const paint=(c,on,st)=>{const o=c._o;c.style.background=on?o.color:'#fff';c.style.color=on?onColor(o.color):o.color;c.style.borderColor=o.color;c.style.opacity=st==='off'?'.25':'1';c.style.transform=st==='fin'?'scale(1.22)':on?'scale(1.1)':'none';c.style.boxShadow=st==='fin'?'0 0 0 5px rgba(214,40,40,.3)':'none'};
         const chips=al.map(o=>{const c=mk('div','flk',o.name);c._o=o;paint(c,false);row.appendChild(c);return c});
@@ -2550,19 +2564,19 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
         _ST(()=>{clearInterval(iv);if(MSEQ!==s0)return;chips.forEach((c,i)=>{if(hs.has(al[i])){paint(c,true,'fin');c.classList.add('fin')}else paint(c,false,'off')});try{sfx(hit.length?'boom':'ding')}catch(e){}_ST(()=>{if(MSEQ===s0)go2()},reduce?50:550)},reduce?150:1300);return}
       if(r.pick){ // 👉 우리 팀이 먹일 팀을 골라요 (팀 폰·게임판) · 아무도 안 고르면 자동 진행이 대신 눌러요
         const ti=S.teams.indexOf(t),cand=al.filter(o=>o!==t);if(!cand.length){if(hit.length){hit.forEach(o=>markLuck(o))}else mDone();rr.textContent='먹일 팀이 없어요!';return}
-        if(hit.length)spotTeams(hit.map(o=>S.teams.indexOf(o))); /* 우리 팀 기록은 먹일 팀을 고른 다음에 (고르기 전에 '확인'으로 넘어가지 않게) */
+        if(hit.length)spotTeams(hit.map(o=>S.teams.indexOf(o)),true); /* 우리 팀 기록은 먹일 팀을 고른 다음에 (고르기 전에 '확인'으로 넘어가지 않게) */
         big.textContent=g.e;const pc=mk('p','cap',hit.length?`${t.name} 원샷! 이제 먹일 팀을 골라요 👇`:'먹일 팀을 골라요 👇');pc.style.cssText='font-size:20px;font-weight:800';box.insertBefore(pc,rr); /* 결과 줄(.res)은 고른 다음에 써요 (먼저 쓰면 '확인'이 바로 풀려요) */
         const row=mk('div','row2');row.dataset.teams=String(ti);let done=false;$('mBox').dataset.eatpick='1';updOk(); /* 고를 때까지 '확인' 대신 기다려요 */
         cand.forEach(o=>{const b=mbtn(`👉 ${o.name}`,()=>{if(done||MSEQ!==s0)return;done=true;delete $('mBox').dataset.eatpick;row.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('selO');
-          hit.forEach(x=>markLuck(x));markLuck(o);spotTeams([...hit,o].map(x=>S.teams.indexOf(x)));rr.textContent=`${hit.length?t.name+' + ':''}${o.name} ${amt('원샷')}`;
+          hit.forEach(x=>markLuck(x));markLuck(o);spotTeams([...hit,o].map(x=>S.teams.indexOf(x)),true);rr.textContent=`${hit.length?t.name+' + ':''}${o.name} ${amt('원샷')}`;
           try{stagePop('👉',`${o.name} 먹어라!`,o.color,'res',1600);pushFx('reveal',`👉 ${o.name} 먹어라!`,o.color,[o])}catch(e){}});
           b.dataset.teams=String(ti);b.style.background=o.color;b.style.color=onColor(o.color);row.appendChild(b)});
         box.appendChild(row);try{stagePop(g.e,'먹일 팀을 골라요!',t.color,'enter',1400)}catch(e){}return}
       if(!hit.length){mDone();big.textContent='🙅';rr.textContent=`${r.m?r.m+' · ':''}아무도 안 마셔요!`;try{stagePop('🙅','패스!','#13A36B','win',1500)}catch(e){}return}
-      hit.forEach(o=>markLuck(o));spotTeams(hit.map(o=>S.teams.indexOf(o)));
+      hit.forEach(o=>markLuck(o));spotTeams(hit.map(o=>S.teams.indexOf(o)),true);
       const ov=r.ov==='all'?' 전원':r.ov==='two'?' 2명':r.ov==='one'?(hit.length>1?' 1명씩':' 1명'):'';const names=hit.length===al.length&&hit.length>1?'모두':hit.map(o=>o.name).join('·');
       big.textContent=g.e;rr.textContent=`${r.m?r.m+' → ':''}${names}${ov} ${r.dbl?'두 번!':amt('원샷')}`;
-      try{stagePop(g.e,`${names}${ov}!`,r.dbl?'#d62828':t.color,r.dbl?'boom':'res',1800);pushFx('reveal',`${g.e} ${names}${ov}`,t.color,hit)}catch(e){}}},reduce?150:900)}};
+      try{stagePop(g.e,`${names}${ov}!`,r.dbl?'#d62828':t.color,r.dbl?'boom':'res',1800);pushFx('reveal',`${g.e} ${names}${ov}`,t.color,hit);if(r.dbl||(hit.length===al.length&&hit.length>1))bigHit(hit,r.dbl?'#d62828':'#f2b705',r.dbl?'💀 두 번 마셔라!':null)}catch(e){}}},reduce?150:900)}};
   if(k==='horse')return{custom:box=>{
     // 🐎 경마: 팀마다 말 한 마리가 랜덤으로 달려요. 누를 건 '출발'뿐, 꼴찌 말 팀 원샷
     let pool=S.teams.filter(o=>!isleEx(o)&&!lostT(o));if(pool.length<2)pool=S.teams.slice();const ti=S.teams.indexOf(t);
@@ -2573,7 +2587,7 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
         lanes.forEach(L=>{if(L.done)return;L.x=Math.min(100,L.x+Math.random()*(reduce?20:4.2)+(Math.random()<.06?6:0));L.hs.style.left=`calc(${L.x*0.86}% + 52px)`;if(L.x>=100){L.done=1;order.push(L);try{sfx('ding')}catch(e){}}});
         try{if(Math.random()<.25)sfx('tick')}catch(e){}if(order.length>=lanes.length-1){lanes.forEach(L=>{if(!L.done){L.done=1;order.push(L)}});clearInterval(iv);res()}},90)});
       if(MSEQ!==s0)return;const last=order[order.length-1];lanes.forEach(L=>{if(L===last)L.hs.textContent='🐢'});const rank=order.map((L,k)=>`${k+1}등 ${L.o.name}`).join(' · ');
-      markLuck(last.o);spotTeams([S.teams.indexOf(last.o)]);rr.textContent=`🏁 ${rank} → 꼴찌 ${last.o.name} ${amt('원샷')}`;go.textContent=`🐢 꼴찌 ${last.o.name}`;
+      markLuck(last.o);spotTeams([S.teams.indexOf(last.o)],true);rr.textContent=`🏁 ${rank} → 꼴찌 ${last.o.name} ${amt('원샷')}`;go.textContent=`🐢 꼴찌 ${last.o.name}`;
       try{sfx('boom');stagePop('🐢',`꼴찌 ${last.o.name} 원샷!`,last.o.color,'boom',2000);pushFx('reveal',`🐎 꼴찌 ${last.o.name}!`,last.o.color,[last.o])}catch(e){}}}};
   if(k==='cups')return{custom:box=>{
     // 🥤 복불복 컵: 컵 5개가 섞이고, 우리 팀이 하나 골라요 (💀 우리 원샷 · 🎯 다른 팀 원샷 · 💧 꽝 3개)
@@ -2586,8 +2600,8 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
     let dn=false;cups.forEach((b,k)=>{b.onclick=()=>{if(dn||b.disabled||MSEQ!==s0)return;dn=true;delete $('mBox').dataset.eatpick;cups.forEach(x=>x.disabled=true);
       b.style.transform='translateY(-26px) scale(1.15)';const it=items[k];
       _ST(()=>{if(MSEQ!==s0)return;b.textContent=it;cups.forEach((x,j)=>{if(j!==k){x.textContent=items[j];x.style.opacity='.35'}});
-        if(it==='💀'){markLuck(t);spotTeams([ti]);rr.textContent=`💀 벌주 컵! ${t.name} ${amt('원샷')}`;try{sfx('boom');stagePop('💀',`${t.name} 벌주 컵!`,'#d62828','boom',1900)}catch(e){}}
-        else if(it==='🎯'){const oth=S.teams.filter(o=>o!==t&&!isleEx(o)&&!lostT(o));try{sfx('win');stagePop('🎯','저격 컵! 먹일 팀을 골라요',t.color,'res',1400)}catch(e){}chooseOrRandom(box,rr,t,oth,1,'먹일 팀').then(sel=>{if(MSEQ!==s0)return;const o=sel[0];if(!o){mDone();return}markLuck(o);spotTeams([S.teams.indexOf(o)]);rr.textContent=`🎯 저격 컵! ${o.name} ${amt('원샷')}`;try{sfx('boom');stagePop('🎯',`${o.name} 원샷!`,o.color,'boom',1800)}catch(e){}})}
+        if(it==='💀'){markLuck(t);spotTeams([ti],true);rr.textContent=`💀 벌주 컵! ${t.name} ${amt('원샷')}`;try{sfx('boom');stagePop('💀',`${t.name} 벌주 컵!`,'#d62828','boom',1900)}catch(e){}}
+        else if(it==='🎯'){const oth=S.teams.filter(o=>o!==t&&!isleEx(o)&&!lostT(o));try{sfx('win');stagePop('🎯','저격 컵! 먹일 팀을 골라요',t.color,'res',1400)}catch(e){}chooseOrRandom(box,rr,t,oth,1,'먹일 팀').then(sel=>{if(MSEQ!==s0)return;const o=sel[0];if(!o){mDone();return}markLuck(o);spotTeams([S.teams.indexOf(o)],true);rr.textContent=`🎯 저격 컵! ${o.name} ${amt('원샷')}`;try{sfx('boom');stagePop('🎯',`${o.name} 원샷!`,o.color,'boom',1800)}catch(e){}})}
         else{mDone();rr.textContent=`💧 꽝! ${t.name} 통과`;try{sfx('ding');stagePop('💧','꽝! 통과~','#13A36B','win',1500)}catch(e){}}
         pushFx('reveal',`🥤 ${it==='💀'?t.name+' 벌주':it==='🎯'?'저격 컵':'꽝'}`,t.color,[t])},reduce?100:700)}});
   }};
@@ -2615,11 +2629,11 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
       const what=`${am.n}${who.dbl?' × 2번':''}`;
       if(who.dbl&&recSel)recSel.double=true;
       if(recSel)recSel.slotNote=`🎰 ${am.s} ${what}!`;
-      hit.forEach(o=>markLuck(o));spotTeams(hit.map(o=>S.teams.indexOf(o)));
+      hit.forEach(o=>markLuck(o));spotTeams(hit.map(o=>S.teams.indexOf(o)),true);
       const names=hit.length===pool0.length&&hit.length>1?'모두':hit.map(o=>o.name).join('·');
       go.disabled=true;go.textContent=`${who.s} ${am.s}`;
       rr.textContent=`${who.s} ${who.n} → ${names} ${what}!`;
-      try{stagePop(am.s,`${names} ${what}!`,who.dbl?'#d62828':t.color,who.dbl?'boom':'res',2000);pushFx('reveal',`${am.s} ${names} ${what}`,t.color,hit)}catch(e){}}}};
+      try{stagePop(am.s,`${names} ${what}!`,who.dbl?'#d62828':t.color,who.dbl?'boom':'res',2000);pushFx('reveal',`${am.s} ${names} ${what}`,t.color,hit);if(who.dbl||(hit.length>1&&hit.length>=pool0.length))bigHit(hit,who.dbl?'#d62828':'#f2b705',who.dbl?'💀 독박! 두 번!':null);else spotTeams(hit.map(o=>S.teams.indexOf(o)),true)}catch(e){}}}};
   if(k==='roulette')return{custom:box=>{
     // 🎡 진짜 돌림판: 팀 색으로 나눈 원판이 돌다가 째깍째깍 느려지며 멈춰요
     let pool=S.teams.filter(o=>!isleEx(o)&&!lostT(o));if(!pool.length)pool=S.teams.filter(o=>!isleEx(o));if(!pool.length)pool=S.teams.slice();
@@ -2630,7 +2644,7 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
       const w=Math.floor(Math.random()*pool.length),tm=pool[w];const s0=MSEQ;
       await W.spin(w,reduce?400:4600);if(MSEQ!==s0)return;
       go.textContent=JURU()?`🎡 ${tm.name} 당첨! 🍻 한 잔`:`🎡 ${tm.name} 당첨!`;go.disabled=true;
-      rr.textContent=JURU()?`🎉 ${tm.name} 당첨! 🍻 한 잔`:`🎯 ${tm.name} 당첨! ${amt('원샷')}`;markLuck(tm);spotTeams([S.teams.indexOf(tm)]);pushFx('reveal',`🎡 ${tm.name} 당첨!`,tm.color,[tm])}}};
+      rr.textContent=JURU()?`🎉 ${tm.name} 당첨! 🍻 한 잔`:`🎯 ${tm.name} 당첨! ${amt('원샷')}`;markLuck(tm);spotTeams([S.teams.indexOf(tm)],true);pushFx('reveal',`🎡 ${tm.name} 당첨!`,tm.color,[tm])}}};
   if(k==='nunchi')return twoWay(t,'✅ 끝까지 안 겹침 → 면제권','❌ 겹쳤어요 → 한 잔');
   if(k==='snack')return withCount(twoWay(t,'✅ 두 명 이상 같음 → 면제권','❌ 모두 달랐어요 → 한 잔'),'🔔 셋 세기 (3·2·1)',COUNT3);
   if(k==='bal')return withCount(twoWay(t,'✅ 전원 같은 쪽 → 면제권','❌ 한 명이라도 갈림 → 한 잔'),'🔔 셋 세기 (3·2·1)',COUNT3);
@@ -2796,6 +2810,8 @@ function clearUndo(){undoSnap=null;try{_CT(undoT)}catch(e){}const b=$('undoBtn')
 function startGame(){
   if(SIMPLE()){S.facOn=false;S.mixOn=false;S.teams.forEach(t=>{t.fac=''});_goldS=null}
   clearUndo();leadPrev=null;window.__bets={};window.__spot=null;window.__drinkP=null;window.__fx=null;
+  /* 👑 팀장 = 멤버 첫 번째 이름: 팀폰에 적은 팀장 이름이 있으면 멤버 맨 앞으로 (없으면 넣어요) */
+  if(!SOLO())S.teams.forEach((t,i)=>{let ld=null;try{ld=typeof window.__teamLeader==='function'?window.__teamLeader(i):null}catch(e){}ld=(ld||'').trim();if(ld&&Array.isArray(t.members)){t.members=[ld,...t.members.filter(x=>x!==ld)]}});
   S.teams.forEach(t=>{const f=S.facOn!==false?getFaction(t.fac):null;t.pos=0;t.laps=0;t.skip=0;t.mi=0;t.drinks=0;t.pass=0;t.shards=f&&(f.id==='nonalc')?2:0;t.oakStack=0;t.smoked=0;t.curseStep=0;t.peatArmor=false;t.fin=false;t.streak=0;t.dw=0;t.best=0;t.back=0;t.rot=0;t.gl=0;t.isle=false;t.isleTry=false;t.isleTurns=0;t.offHits=0;t.capAt=0;t.viaTaxi=false;t.qz=0;t.pd={};t.pstats={};t.cnt=t.members.map(()=>0)});
   S.gid=Date.now().toString(36);S.cellMix={};S._landed=[];S.moves=[];S.dash=[];S.endRound=false;S.roundOver=false;S.pend=null;S._gHist=[];S.lastGhostTgt=null;
   S.final=false;S.turnNo=0;S.rnd=0;S.toastDue=false;S.toasts=0;S.deckG=null;S.deckJ=null;document.body.classList.remove('final');
@@ -2907,7 +2923,7 @@ function flyTok(k,from){requestAnimationFrame(()=>{try{const to=k.getBoundingCli
   const a=g.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${midX}px,${midY}px) scale(1.45)`},{transform:`translate(${dx}px,${dy}px) scale(1)`}],{duration:900,easing:'ease-in-out'});
   const done=()=>{g.remove();k.style.visibility=''};a.onfinish=done;setTimeout(done,1300)}catch(e){}})}
 // 🔦 걸린 팀 말에 불빛 + 👇 화살표 (지목·양옆·저격 같은 카드가 열릴 때 3.5초)
-function spotTeams(ids){ids=(ids||[]).map(Number).filter(i=>S.teams&&S.teams[i]);if(!ids.length)return;window.__spot={ids,until:Date.now()+3500};renderBoard();setTimeout(()=>{if(window.__spot&&Date.now()>=window.__spot.until){window.__spot=null;if(S.phase==='play')renderBoard()}},3600)}
+function spotTeams(ids,lbl){ids=(ids||[]).map(Number).filter(i=>S.teams&&S.teams[i]);if(!ids.length)return;ids=[...new Set(ids)];window.__spot={ids,until:Date.now()+3500};renderBoard();if(lbl)spotBar(ids,lbl===true?null:lbl);setTimeout(()=>{if(window.__spot&&Date.now()>=window.__spot.until){window.__spot=null;if(S.phase==='play')renderBoard()}},3600)}
 function renderBoard(){{const bw=$('board').offsetWidth;if(bw&&window.__fitW!==bw){window.__fitW=bw;requestAnimationFrame(fitLabels)}}
   fitStage();{const c=$('cast');if(c)c.textContent=castLine()}
   // 🛫 말 이동 연출: 한 칸씩 걷는 게 아니라 순간이동(택시·역전 찬스·카드 이동)이면 말이 날아가요
@@ -2956,6 +2972,7 @@ function passAll(tm){return (tm.pass||0)+memPassTotal(tm)}
 // 쓰려는 만큼 팀 면제권이 모자라면 개인 면제권을 팀 쪽으로 옮겨요 (고른 사람 → 가장 많이 가진 사람 순)
 function takeMemPass(tm,need,prefer){let moved=0;while((tm.pass||0)<need&&memPassTotal(tm)>0){const mp=tm.mpass;let k=prefer&&mp[prefer]>0?prefer:Object.keys(mp).sort((a,b)=>(mp[b]||0)-(mp[a]||0))[0];if(!k||!(mp[k]>0))break;mp[k]--;if(!mp[k])delete mp[k];tm.pass=(tm.pass||0)+1;moved++}return moved}
 function drawRec(){
+  {const mr=$('mRec');if(mr&&recSel)mr.hidden=!!(recSel.only&&recSel.only.length===0);} /* 기록할 팀이 하나도 없으면 기록 줄을 숨겨요 */
   // 팀마다 [패스~ | 🥃 마심 | 🛡️ 면제권 | 🔁 반사] 중 하나를 고르는 방식 (누를 때마다 바뀌는 방식은 헷갈려서 바꿈)
   const bb=$('mRecB');bb.innerHTML='';
   S.teams.forEach((tm,i)=>{
@@ -3635,8 +3652,8 @@ function helpHTML(){
 $('helpBtn').onclick=()=>{$('helpBody').innerHTML=helpHTML();$('help').classList.add('on');setTimeout(()=>$('helpClose').focus(),50)};
 $('helpClose').onclick=()=>$('help').classList.remove('on');
 $('help').onclick=e=>{if(e.target.id==='help')$('help').classList.remove('on')};
-const SIMPLE_CAT={vs:['나 빼고 모두','순발력 대결','선두 견제','너만 먹어라','지목','주사위 결투','술잔 채우기','1등 저격','나 빼고 전원','두 팀 저격','벌주 폭탄'],team:['복불복 컵','팀원 룰렛','우리끼리 러브샷','하이로우','우리 팀 원샷','독박','홀짝 운명','짝꿍 건배','운명의 주사위','거울','러브샷'],all:['경마','건배사','주사위 던져','연타 레이스','꼴찌 위로주','숫자 팀','룰렛','다 같이','숫자 폭탄','반반 운','주사위 서바이벌','홀수 팀 / 짝수 팀']};
-function catOf(c){if(c.k==='gold')return 'gold';if(PARTY()&&!JURU()&&c&&c.t){for(const k in SIMPLE_CAT)if(SIMPLE_CAT[k].includes(c.t))return k}if(PARTY()&&!JURU()&&(c.k==='eatx'||['왼쪽','오른쪽','왼쪽 팀','오른쪽 팀','원샷','우리 팀 원샷','나 빼고 전원','짝꿍 건배','지목'].includes(c.t)))return c.t==='안 먹고 안 먹이기'?'rest':'drink';if(c.k==='eat'||c.k==='slot')return 'drink';
+const SIMPLE_CAT={vs:['1등 + 꼴찌','나 빼고 모두','순발력 대결','선두 견제','너만 먹어라','지목','주사위 결투','술잔 채우기','1등 저격','나 빼고 전원','두 팀 저격','벌주 폭탄'],team:['복불복 컵','팀원 룰렛','우리끼리 러브샷','하이로우','우리 팀 원샷','독박','홀짝 운명','짝꿍 건배','운명의 주사위','거울','러브샷'],all:['경마','건배사','주사위 던져','연타 레이스','꼴찌 위로주','숫자 팀','룰렛','다 같이','숫자 폭탄','반반 운','주사위 서바이벌','홀수 팀 / 짝수 팀']};
+function catOf(c){if(c.k==='gold')return 'gold';if(PARTY()&&c&&c.t){for(const k in SIMPLE_CAT)if(SIMPLE_CAT[k].includes(c.t))return k}if(PARTY()&&(c.k==='eatx'||['왼쪽','오른쪽','왼쪽 팀','오른쪽 팀','원샷','우리 팀 원샷','나 빼고 전원','짝꿍 건배','지목'].includes(c.t)))return c.t==='안 먹고 안 먹이기'?'rest':'drink';if(c.k==='eat'||c.k==='slot')return 'drink';
   if(JURU()){if(c.k==='start')return 'start';if(['무인도'].includes(c.t))return 'rest';
     if(['point1','buddy','taxi'].includes(c.k))return 'choose';if(c.r||c.k==='roulette')return 'drink';return 'game'}if(c.k==='start')return 'start';if(['무인도','체이서','한 번 더'].includes(c.t))return 'rest';return SC_ALL.includes(c.t)||c.t==='다 같이'?'all':SC_VS.includes(c.t)?'vs':'team'}
 // 밝은 팀 색(노랑·청록)을 흰 바탕 글씨로 쓸 땐 조금 어둡게 (색은 그대로 알아보게)
@@ -3714,11 +3731,19 @@ new MutationObserver(()=>{try{const box=$('mBox');if(!box||!$('modal').classList
   const pr=[...box.querySelectorAll('.res')].find(x=>/^펑!/.test(x.textContent)&&!x.dataset.fxb);if(pr){pr.dataset.fxb='1';boomFx()}
   const ch=box.querySelector('.chest.pick:not([data-fx]),.chest.open:not(.dim):not([data-fx])');if(ch&&box.querySelector('.chest.dim')){ch.dataset.fx='1';stagePop((ch.querySelector('.ce')||{}).textContent||'🎁',(ch.querySelector('.ct')||{}).textContent||'',null,'win',1900)}
 }catch(e){}}).observe(document.getElementById('mBox')||document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class'],characterData:true});
+let _sbT=0;function spotBar(ids,lbl){try{let el=$('spotbar');if(!el){el=document.createElement('div');el.id='spotbar';document.body.appendChild(el)}
+  const all=S.teams.filter(o=>!lostT(o)).length;el.innerHTML='';const head=document.createElement('span');head.textContent=lbl||(ids.length>1&&ids.length>=all?'🍻 모두 마셔라!':'🍺 마셔라!');el.appendChild(head);
+  if(!(ids.length>1&&ids.length>=all))ids.forEach(i=>{const o=S.teams[i];const c=document.createElement('span');c.textContent=o.name;c.style.setProperty('--c',o.color);c.style.setProperty('--ink',onColor(o.color));el.appendChild(c)});
+  el.classList.add('on');clearTimeout(_sbT);_sbT=setTimeout(()=>el.classList.remove('on'),3600)}catch(e){}}
+/* 💥 큰 결과 (독박·벌주 폭탄·모두 마시기·7 적중·전체 마셔): 화면 번쩍 + 흔들림 + 걸린 팀 띠 */
+function bigHit(teams,color,lbl){try{const o=document.createElement('div');o.className='bighit';o.style.setProperty('--c',color||'#d62828');document.body.appendChild(o);_ST(()=>o.remove(),1500);
+  document.body.classList.remove('bshake');void document.body.offsetWidth;document.body.classList.add('bshake');_ST(()=>document.body.classList.remove('bshake'),600);confetti(70);
+  const ids=(teams||[]).map(x=>typeof x==='number'?x:S.teams.indexOf(x)).filter(i=>i>=0);if(ids.length)spotTeams(ids,lbl)}catch(e){}}
 function boomFx(){stagePop('💥','펑!','#d62828','boom',1400);document.body.classList.remove('bshake');void document.body.offsetWidth;document.body.classList.add('bshake');_ST(()=>document.body.classList.remove('bshake'),600);try{sfx('boom')}catch(e){}}
 // 📺 폰 없는 사람용: 미션 중 카드의 핵심(문제·큰 숫자·타이머·누가 폰으로 고르는 중인지)을 게임판 위에 크게 띄워요
 let tvmEl=null;
 function tvMirror(){const on=$('modal').classList.contains('on')&&S.phase==='play';
-  if(!tvmEl){tvmEl=document.createElement('div');tvmEl.className='tvm';tvmEl.innerHTML='<div class="tq"></div><div class="tc"></div><div class="tb"></div><div class="tw"></div>';document.body.appendChild(tvmEl)}
+  if(!tvmEl){tvmEl=document.createElement('div');tvmEl.className='tvm';tvmEl.innerHTML='<div class="tq"></div><div class="tc"></div><div class="tb"></div><div class="tst"></div><div class="tw"></div>';document.body.appendChild(tvmEl)}
   if(!on){tvmEl.classList.remove('on');return}
   const box=$('mBox'),vis=e=>e&&e.offsetParent&&getComputedStyle(e).visibility!=='hidden';
   // 문제: OX·위스키 퀴즈·숫자 퀴즈·텔레파시 등
@@ -3736,9 +3761,17 @@ function tvMirror(){const on=$('modal').classList.contains('on')&&S.phase==='pla
   const tw=tvmEl.querySelector('.tw');const wk=[...W].map(([i,st])=>i+st).join();if(tw.dataset.k!==wk){tw.dataset.k=wk;tw.innerHTML='';
     const many=W.size>1;[...W].forEach(([i,st])=>{const tm=S.teams[i];const sp=document.createElement('span');sp.className=st;sp.style.setProperty('--c',tm.color||'#e2571e');sp.style.setProperty('--ink',inkBg(tm.color||'#e2571e'));
       sp.textContent=st==='done'?`✅ ${tm.name}`:many?`📱 ${tm.name}`:`📱 ${tm.name} 폰에서 고르는 중`;tw.appendChild(sp)})}
+  // 📺 TV 무대: 미션 창 안의 연출(동전·경마·컵·슬롯 릴·팀 이름 번쩍·주사위표·룰렛·주사위)을 게임판 가운데에 크게 똑같이 보여줘요
+  {const st=tvmEl.querySelector('.tst');const SEL='.coinrow,.htrack,.cuprow,.slotm,.flkrow,.d6tbl,.wheel,.mdice,.hilosum';
+    const src=[...box.querySelectorAll(SEL)].filter(e=>vis(e)&&!e.parentElement.closest(SEL));
+    const sig=src.map(e=>e.outerHTML).join('|');
+    if(st.dataset.sig!==sig){st.dataset.sig=sig;st.innerHTML='';const inn=document.createElement('div');inn.className='tsi';src.forEach(e=>{const c=e.cloneNode(true);c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.removeAttribute('id');inn.appendChild(c)});if(src.length){st.appendChild(inn);
+      /* 화면에 맞게 키우기: 미션 창 폭(440px)으로 놓고, 판 가운데 남는 자리에 꽉 차게 */const aw=Math.max(300,(tvmEl.clientWidth||innerWidth)*0.86),ah=Math.max(240,innerHeight-tvmEl.getBoundingClientRect().top-(innerHeight*0.24));const nh=inn.offsetHeight||200;const sc=Math.max(1,Math.min(1.75,aw/440,ah/nh));inn.style.transform=`scale(${sc.toFixed(2)})`;st.style.height=Math.ceil(nh*sc)+'px';st.style.marginTop=Math.max(20,Math.round((ah-nh*sc)*0.4))+'px'}}
+    if(src.length){const og=box.querySelector('.wheel .wdisc>g'),cg=st.querySelector('.wheel .wdisc>g');if(og&&cg){cg.style.transition='none';cg.style.transform=getComputedStyle(og).transform}} /* 룰렛은 각도를 그대로 따라가요 */
+    if(src.length)b=''; /* 무대가 있으면 큰 숫자는 숨겨요 (겹치지 않게) */}
   const set=(sel,v)=>{const e=tvmEl.querySelector(sel);if(e.textContent!==v)e.textContent=v};
   set('.tq',q);set('.tb',b);set('.tc',c);tvmEl.querySelector('.tb').className='tb '+cls;{const tb=tvmEl.querySelector('.tb');if(tb.dataset.fit!==b){tb.dataset.fit=b;tb.style.removeProperty('font-size');const av=(tvmEl.clientWidth||innerWidth)*0.9;if(b&&tb.scrollWidth>av){tb.style.fontSize=Math.max(28,Math.floor(parseFloat(getComputedStyle(tb).fontSize)*av/tb.scrollWidth))+'px'}}} /* 긴 글(‘10보다 UP’)도 화면 안에 */tvmEl.querySelector('.tc').classList.toggle('urg',urg);
-  tvmEl.classList.toggle('on',!!(q||b||c||W.size));
+  tvmEl.classList.toggle('on',!!(q||b||c||W.size||tvmEl.querySelector('.tst').children.length));
   tvmEl.classList.toggle('dim',!!document.querySelector('.spop,.bdfx,.reelfx,.raceB,#drinkFx,.stamp,.bigcd,#pick.on,.cut'))}
 setInterval(()=>{try{tvMirror()}catch(e){}},150);
 // 💥 말이 멈춘 칸에 착지 파동 · ➕➖ 카드·대결로 움직일 때 칸 수 · 🏁 한 바퀴 완주 · ⚔️ 대결 VS 컷
@@ -3992,7 +4025,7 @@ const PARTY_CELLS=(()=>{const D=(e,t,d,k)=>k?{e,t,d,k}:{e,t,d};const C=t=>()=>CE
     ()=>({e:'🥤',t:'복불복 컵',d:'컵 5개가 섞여요! 우리 팀이 하나 골라요: 💀 우리 팀 원샷 · 🎯 저격(먹일 팀을 직접 고르거나 랜덤) · 💧 꽝(통과) 3개',k:'cups'}),C('숫자 폭탄'),X('1등 저격'),X('독박'),
     ()=>SLOT_CELL,X('주사위 던져'),()=>VS_DEFS.find(v=>v.k==='vs_pour'),X('운명의 주사위'),X('반반 운'),X('나 빼고 모두'),
     ()=>D('🥤','체이서','물 한 잔 마시고 쉬어가요 💧'),()=>({e:'🐎',t:'경마',d:'팀마다 말 한 마리! 누를 건 출발뿐, 응원만 하세요! 꼴찌로 들어온 말의 팀이 원샷.',k:'horse'}),
-    X('우리끼리 러브샷'),X('벌주 폭탄'),C('순발력 대결'),X('팀원 룰렛')]})();
+    ()=>SOLO()?X('러브샷')():X('우리끼리 러브샷')(),X('벌주 폭탄'),C('순발력 대결'),()=>SOLO()?X('1등 + 꼴찌')():X('팀원 룰렛')() /* 👤 개인전은 팀 안에서 뽑을 사람이 없어서 다른 칸으로 */]})();
 const EAT_CELL={e:'🍺',t:'먹고 먹이기',d:'카드 한 장! 우리 팀이 마시거나, 다른 팀을 먹이거나.',k:'eat'};
 const EAT_L=['우리 빼고','저격','다 같이 짠','동전 내기','운명의 홀짝'],EAT_J=['원샷','더블 원샷','양옆','나 빼고 전원','전원 건배','다음 차례','1등 견제'];
 /* 🍺 심플: 먹고 먹이기 카드 덱 — 앱이 바로 결정 (고르는 것 없음). f(t,al) → {hit:[팀], dbl, ov:'one'|'all', m:설명} */
@@ -4111,8 +4144,7 @@ const JSOLO_C={'나 빼고 전원':()=>JURU_CELLS.find(c=>c.k==='point1'),'다 �
 const JSOLO_G={'나 빼고 전원':()=>JURU_GOLD.find(c=>c.r==='both'),'전원 건배':()=>JURU_GOLD.find(c=>c.k==='diceall'),'1등 견제':()=>JURU_GOLD.find(c=>c.k==='roulette')};
 function applyPackText(c){if(!c)return c;if(c.k==='soloox'&&(S.pack||'drinks')!=='drinks')return Object.assign({},c,{t:S.pack==='hot'?'친목 퀴즈':'상식 퀴즈'});if(c.k==='chosung')return Object.assign({},c,{t:TP().quizTitle,d:(c.d||'').replace('위스키 초성','초성')});if(c.k==='nearall')return Object.assign({},c,{d:(c.d||'').replace('주류 숫자 문제를 내요 (술·음주·일상 상식 숫자 문제)',TP().numSub+'를 내요').replace('주류 숫자 퀴즈!',TP().numSub.replace(/ 문제$/,'')+'!')});return c}
 function cellAt(i){
-  if(PARTY()&&!JURU()){const f=PARTY_CELLS[i];const c=f&&f();if(c)return c}
-  if(PARTY()&&JURU()){const r0=JURU_CELLS[i];if(r0){if(['taxi','pdj','tap','ox','timebomb'].includes(r0.k))return SLOT_CELL;if(r0.k==='duel'||r0.k==='react')return {e:'🎲',t:'주사위 결투',d:'{me} vs {them}! 두 팀 대표가 주사위를 굴려 높은 쪽이 승리! 이긴 팀이 한 잔, 진 쪽은 2칸 뒤로.',k:'dicebattle'}}}
+  if(PARTY()){const f=PARTY_CELLS[i];const c=f&&f();if(c)return c} /* 🍺 심플은 적게·많이 마시기 모두 같은 새 판 */
   if(SIMPLE()){const r0=JURU()?JURU_CELLS[i]:CELLS[i];if(r0&&r0.k==='gold')return EAT_CELL;if(r0&&(r0.k==='memory'||r0.k==='relay'||r0.t==='동맹 혹은 배신'))return SLOT_CELL} /* 🍺 심플: 기억력 게임·작전 게임 → 🎰 슬롯머신 */
   let raw=(S.cellMix&&S.cellMix[i])||(JURU()?(SOLO()&&JSOLO_C[JURU_CELLS[i].t]&&JSOLO_C[JURU_CELLS[i].t]()||JURU_CELLS[i]):(SOLO()&&SOLO_CELL[i]||CELLS[i]));
   if(!hasPersonalPhones()){
@@ -4197,6 +4229,7 @@ function recFor(name,t,o={}){
   if(name==='오른쪽'||name==='오른쪽 팀'){const x=S.teams.indexOf(nb(t,1));return {pre:[x],only:[x]}}
   if(name==='원샷'||name==='우리 팀 원샷')return {pre:[ci],only:[ci]};
   if(name==='체이서')return null;
+  if(name==='주사위 던져')return {pre:[],only:[]}; /* 🎲 해당하는 사람이 알아서 마셔요 · 기록 없음 (🎲5 '전체'만 모든 팀 자동 기록) */
   if(EATX.some(c=>c.t===name)&&SIMPLE()){const al=all.filter(i=>!lostT(S.teams[i]));return {pre:[],only:al.length?al:all}}
   if(name==='경마'||name==='복불복 컵'){const al=all.filter(i=>!lostT(S.teams[i]));return {pre:[],only:al.length?al:all}}
   if(name==='슬롯머신'){const al=all.filter(i=>!lostT(S.teams[i]));return {pre:[],only:al.length?al:all}}
@@ -4303,14 +4336,14 @@ async function ghostTurn(t,dbl){
       const res=mk('div','res');
       if(!alive.length||(g.f==='swap'&&alive.length<2)){cap.textContent=g.f==='swap'?'자리를 바꿀 팀이 두 팀보다 적어서 이번엔 넘어가요':'고를 수 있는 팀이 없어요';mDone();return}
       if(g.f==='drink'){cap.textContent='누가 걸릴까? 앱이 뽑아요 (1등만 노리지 않게)';const b=mbtn('🎰 룰렛 돌리기',()=>{b.disabled=true;let n=0;const iv=setInterval(()=>{const o=alive[Math.floor(Math.random()*alive.length)];b.textContent=`🎰 ${o.name}`;if(++n<14)return;clearInterval(iv);
-          row.remove();cap.remove();box.appendChild(res);sfx('boom');cutIn(`👻 유령의 장난! ${o.name} 당첨!`,'#8E44C9');markLuck(o);spotTeams([S.teams.indexOf(o)]);res.textContent=`💀 ${o.name} 걸린 사람 원샷`;renderBoard()},90)},'btn fill');b.style.width='100%';row.appendChild(b);return}
+          row.remove();cap.remove();box.appendChild(res);sfx('boom');cutIn(`👻 유령의 장난! ${o.name} 당첨!`,'#8E44C9');markLuck(o);spotTeams([S.teams.indexOf(o)],true);res.textContent=`💀 ${o.name} 걸린 사람 원샷`;renderBoard()},90)},'btn fill');b.style.width='100%';row.appendChild(b);return}
       if(g.f==='swap'&&alive.length<2){cap.textContent='자리를 바꿀 팀이 두 팀보다 적어서 이번엔 넘어가요';mDone();return}
       alive.forEach(o=>{const b=mbtn(o.name,()=>{if(picked.includes(o)||picked.length>=(g.f==='swap'?2:1))return;picked.push(o);b.disabled=true;
         if(g.f==='swap'&&picked.length<2){cap.textContent=`${JWA(o.name)} 바꿀 팀은?`;return}
         row.remove();cap.remove();box.appendChild(res);const [x,y]=picked;
         if(g.f==='back'){backN(x,2);spotTeams([S.teams.indexOf(x)]);res.textContent=`👻 ${x.name} 2칸 뒤로!`}
         if(g.f==='skip'){x.skip=(x.skip||0)+1;spotTeams([S.teams.indexOf(x)]);res.textContent=`🕸️ ${x.name} 다음 차례 쉬기`}
-        if(g.f==='drink'){markLuck(x);spotTeams([S.teams.indexOf(x)]);res.textContent=`💀 ${x.name} 걸린 사람 원샷`}
+        if(g.f==='drink'){markLuck(x);spotTeams([S.teams.indexOf(x)],true);res.textContent=`💀 ${x.name} 걸린 사람 원샷`}
         if(g.f==='steal'){if((x.pass||0)>0){safeDeductPass(x,1);res.textContent=`👐 ${x.name} 면제권 −1`}else if((x.shards||0)>0){safeDeductShard(x,1);res.textContent=`👐 ${x.name} 방패 조각 −1`}else{backN(x,2);res.textContent=`👐 훔칠 게 없어서 ${x.name} 2칸 뒤로`}}
         if(g.f==='gift'){grantPass(x);res.textContent=`😇 ${x.name}에 면제권 선물`}
         if(g.f==='swap'&&y){swapSpots(x,y);spotTeams([S.teams.indexOf(x),S.teams.indexOf(y)]);res.textContent=`🔀 ${x.name} ↔ ${y.name} 자리 바꿈`}if(g.f!=='gift'&&g.f!=='swap')S.lastGhostTgt=S.teams.indexOf(x);
@@ -4575,7 +4608,7 @@ function show(){
   setSub();watchSolo();
   document.body.classList.toggle('juru',JURU());document.body.classList.toggle('final',!!S.final&&S.phase==='play');$('muteBtn').textContent=S.mute?'🔇':'🔊';
   {const lg=document.querySelector('.legend');lg.innerHTML=JURU()?'<span><i style="background:#E8436A"></i>🍺 마시기</span><span><i style="background:#3E7BFA"></i>🎮 게임</span><span><i style="background:#9B51E0"></i>🎯 지목·선택</span><span><i style="background:#22B8D8"></i>쉬어가기</span><span><i style="background:#F6B90B"></i>황금카드</span>'
-    :`<span><i style="background:#F0524F"></i>⚔️ ${SOLO()?'1:1 대결':'상대 팀과'}</span><span><i style="background:#2FB36B"></i>🏠 ${SOLO()?'나 혼자':'우리 팀'}</span><span><i style="background:#3E7BFA"></i>👥 ${SOLO()?'모두':'모든 팀'}</span><span><i style="background:#22B8D8"></i>쉬어가기</span><span><i style="background:#F6B90B"></i>황금카드</span>`;if(SIMPLE())lg.innerHTML=lg.innerHTML.replace(/<span><i style="background:#F6B90B"><\/i>황금카드<\/span>/,'<span><i style="background:#E8436A"></i>🍺 먹고 먹이기</span>')}
+    :`<span><i style="background:#F0524F"></i>⚔️ ${SOLO()?'1:1 대결':'상대 팀과'}</span><span><i style="background:#2FB36B"></i>🏠 ${SOLO()?'나 혼자':'우리 팀'}</span><span><i style="background:#3E7BFA"></i>👥 ${SOLO()?'모두':'모든 팀'}</span><span><i style="background:#22B8D8"></i>쉬어가기</span><span><i style="background:#F6B90B"></i>황금카드</span>`;if(SIMPLE())lg.innerHTML='<span><i style="background:#F0524F"></i>⚔️ 상대 팀</span><span><i style="background:#2FB36B"></i>🏠 우리 팀</span><span><i style="background:#3E7BFA"></i>👥 모든 팀</span><span><i style="background:#E8436A"></i>🍺 먹고 먹이기·🎰 슬롯</span><span><i style="background:#22B8D8"></i>쉬어가기</span>'}
   const ok=S.teams&&S.teams.length>=2;
   const over=S.phase==='over'&&ok, play=S.phase==='play'&&ok;
   $('setup').hidden=play||over;$('game').hidden=!play;$('over').hidden=!over;$('resetBtn').hidden=!play;$('pauseBtn').hidden=!play;
