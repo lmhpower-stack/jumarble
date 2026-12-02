@@ -121,11 +121,13 @@ function sayBox(big) {
   const sendSay = (o) => { const n = Date.now(); if (n - saidAt < (o.txt != null ? 4000 : 2500)) return; saidAt = n; send({ op: 'say', ...o }); render(); while (sayTimers.length) clearTimeout(sayTimers.pop()); sayTimers.push(setTimeout(() => { if (!$('live').hidden) render(); }, 1600), setTimeout(() => { if (!$('live').hidden) render(); }, 4100)); };
   const body = h('div', {}, h('div', { class: 'saygrid' }, (S.phrases || []).map((t) => h('button', { class: 'btn', onclick: () => sendSay({ p: t }) }, t))));
   if (S.chatOn) {
-    const inp = h('input', { type: 'text', maxlength: 20, placeholder: '직접 쓰기 (20자까지)', 'data-keep': '1', 'aria-label': '한마디 직접 쓰기', value: drafts.__say || '' });
-    inp.oninput = () => { drafts.__say = inp.value; };
-    const go = () => { const v = inp.value.trim(); if (!v) return; drafts.__say = ''; inp.value = ''; inp.blur(); sendSay({ txt: v }); };
-    inp.onkeydown = (e) => { if (e.key === 'Enter') go(); };
-    body.append(h('div', { class: 'sayrow' }, inp, h('button', { class: 'btn', disabled: left > 0, onclick: go }, left > 0 ? `${left}초` : '보내기')));
+    const inp = h('input', { type: 'text', maxlength: 20, placeholder: '직접 쓰기 (20자까지)', 'data-keep': 'say', enterkeyhint: 'send', 'aria-label': '한마디 직접 쓰기', value: drafts.__say || '' });
+    inp.oninput = () => { drafts.__say = inp.value; local.sayTyped = Date.now(); };
+    inp.onfocus = () => { local.sayTyped = Date.now(); };
+    inp.onblur = () => { setTimeout(() => { if (local.sayDirty && document.activeElement !== inp) { local.sayDirty = false; render(); } }, 250); };
+    const go = () => { const v = inp.value.trim(); if (!v) return; const wait = 4000 - (Date.now() - saidAt); if (wait > 0) { alertMsg(`💬 ${Math.ceil(wait / 1000)}초 뒤에 다시 보낼 수 있어요 (글은 그대로 있어요)`); return; } drafts.__say = ''; inp.value = ''; local.sayTyped = 0; inp.blur(); sendSay({ txt: v }); }; // ⏳ 너무 빨리 보내면 글을 지우지 않고 기다리라고 알려요
+    inp.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); go(); } }; // 한글 조합 중 Enter는 무시 (마지막 글자가 빠지던 문제)
+    body.append(h('div', { class: 'sayrow' }, inp, h('button', { class: 'btn', onclick: go }, '보내기')));
   }
   if (Date.now() - saidAt < 1600) body.append(h('p', { class: 'small', style: 'margin:6px 0 0;color:#13A36B;font-weight:700;text-align:center' }, '✅ TV로 보냈어요!'));
   if (big) return h('div', { class: 'panel' }, h('p', { class: 'sec' }, '💬 한마디 → TV에 흘러가요'), body);
@@ -246,7 +248,7 @@ $('leave').onclick = (e) => {
 function checkRoom() { if (!/^[A-Z0-9]{3,8}$/.test(me.room)) { alert('방 코드를 확인해 주세요'); return false; } return true; }
 
 let wantNew = false;
-let joinStep = null;
+let joinStep = null, pickPhase = null;
 
 function drawTeamPick() {
   drawTeamPick0();
@@ -261,6 +263,11 @@ function drawTeamPick0() {
   const box = $('teamBtns'); box.innerHTML = '';
   const desc = $('teamPick').querySelector('p');
   if (!S || !S.teams) { box.append(h('p', { class: 'muted small' }, '게임판과 연결하는 중…')); return; }
+  const joinLeader = (t) => {
+    wantNew = false; me.team = t.i; me.sub = false; me.sig = S.phase === 'play' ? sigOf(S) : '';
+    save(); goLive(); hello();
+  };
+  if (S.phase !== pickPhase) { pickPhase = S.phase; joinStep = null; } // 🔄 지난 판에서 눌러 둔 '팀원 합류' 화면이 새 판 팀 만들기를 가리지 않게
 
   if (joinStep != null && S.teams[joinStep]) {
     const t = S.teams[joinStep];
@@ -300,16 +307,18 @@ function drawTeamPick0() {
       h('button', { class: 'big', style: 'width:100%;margin-top:10px', onclick: () => enterAsMember(inp.value) }, `🙋 ${t.name} 팀원으로 합류`),
       h('button', { class: 'btn', style: 'width:100%;margin-top:8px', onclick: () => { joinStep = null; drawTeamPick(); } }, '← 뒤로 가기')
     );
+    { const hasLead = ((S.phones || {})[String(t.i)] || []).some((x) => x.on && !x.sub);
+      if (S.phase === 'setup') wrap.prepend(h('div', { style: 'margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed #ccc' },
+        h('p', { class: 'small muted', style: 'margin:0 0 6px' }, '팀원이 아니라 팀장(팀폰)이라면 👇'),
+        h('button', { class: 'big', style: 'width:100%', onclick: () => { joinStep = null; wantNew = true; if (tp) tp.send({ t: 'cmd', from: 'player', team: null, pid: me.pid, op: 'newteam' }); drawTeamPick(); } }, '👑 팀장으로 새 팀 만들기'),
+        hasLead ? null : h('button', { class: 'btn', style: `width:100%;margin-top:8px;border-color:${t.color};border-width:3px`, onclick: () => { joinStep = null; joinLeader(t); } }, `👑 ${t.name} 팀장으로 들어가기`)));
+      else if (!hasLead) wrap.prepend(h('button', { class: 'btn', style: `width:100%;margin-bottom:12px;border-color:${t.color};border-width:3px`, onclick: () => { joinStep = null; joinLeader(t); } }, `👑 ${t.name} 팀폰(팀장)으로 들어가기`)); }
     box.append(wrap);
     return;
   }
 
   if (desc) desc.textContent = S.solo ? '나로 참가하거나 기존 칸을 고르세요' : '팀장(방 생성) 또는 팀원(기존 팀 합류)으로 들어갈 수 있어요';
 
-  const joinLeader = (t) => {
-    wantNew = false; me.team = t.i; me.sub = false; me.sig = S.phase === 'play' ? sigOf(S) : '';
-    save(); goLive(); hello();
-  };
 
   if (S.phase === 'setup') {
     box.append(h('div', { style: 'grid-column:1/-1' },
@@ -343,6 +352,15 @@ function drawTeamPick0() {
     box.append(h('button', { class: 'btn', style: `border-color:${t.color};border-width:3px`, onclick: () => { if (S.solo) joinLeader(t); else { joinStep = t.i; drawTeamPick(); } } },
       h('b', {}, t.name), h('br'), h('span', { class: 'small muted' }, S.solo ? '참가하기' : `🙋 팀원 합류${cnt ? ` (${cnt}대)` : ''}`)));
   });
+  // 👑 게임이 이미 시작됐어도 팀폰(팀장 폰)이 없는 팀은 여기서 팀폰으로 들어갈 수 있어요
+  if (!S.solo) {
+    const noLead = S.teams.filter((t) => !((S.phones || {})[String(t.i)] || []).some((x) => x.on && !x.sub));
+    if (noLead.length) {
+      box.append(h('p', { class: 'small', style: 'grid-column:1/-1;margin:12px 0 4px;font-weight:800;color:var(--tarp)' }, '👑 팀폰이 아직 없는 팀 · 팀장 폰으로 들어가기 (주사위·미션 버튼)'));
+      noLead.forEach((t) => box.append(h('button', { class: 'btn', style: `border-color:${t.color};font-size:15px;padding:8px`, onclick: () => joinLeader(t) },
+        h('b', {}, t.name), h('br'), h('span', { class: 'small muted' }, '👑 팀폰으로 입장'))));
+    }
+  }
 }
 
 const sigOf = (st) => (st && st.teams || []).map((t) => t.name).join('|');
@@ -473,7 +491,9 @@ function render() {
   {
     const gk = JSON.stringify([S.phase, S.cur, !!S.roll, S.mseq, MDONE_FLAG(), S.now, S.modal ? S.modal.t + '|' + (S.modal.box || []).length : '', S.pick ? S.pick.title : '', !!S.taxi, !!S.drink, !!S.over, !!S.paused, !!S.intro, S.subTm]);
     const ae = document.activeElement; const keep = ae && ae.tagName === 'INPUT' && ae.dataset.keep && main.contains(ae);
-    if (keep && (me.role === 'watch' || gk === lastGK)) { renderTeams(); return; } lastGK = gk;
+    const inStill = keep && ae.dataset.keep === 'in' && S.modal && String(S.mseq) === ae.dataset.ms && (S.modal.box || []).some((x) => x && x.k === 'in' && String(x.rid) === ae.dataset.rid && !x.dis); // ✏️ 미션 답 쓰는 중(초성 등): 같은 미션이면 화면을 다시 그리지 않아요 (매초 다시 그려서 한글이 끊기던 문제)
+    const typingSay = keep && ((ae.dataset.keep === 'say' && Date.now() - (local.sayTyped || 0) < 20000) || inStill); // 💬 한마디 쓰는 중이면 화면을 다시 그리지 않아요 (한글 입력이 끊기던 문제) · 다 쓰거나 20초 지나면 다시 그려요
+    if (keep && (me.role === 'watch' || gk === lastGK || typingSay)) { renderTeams(); if (gk !== lastGK) local.sayDirty = true; return; } lastGK = gk;
   }
 
   setupEd = null; main.innerHTML = '';
@@ -557,7 +577,7 @@ function render() {
   renderTeams();
 }
 
-let lastReAsk = '', lastScrollK = '', lastDrinkScroll = '', extrasOpen = false, quizOpen = false;
+let lastReAsk = '', lastScrollK = '', lastDrinkScroll = '', extrasOpen = false, quizOpen = false, teamsOpen = false;
 
 function restChip(t, n, pd) {
   const out = !!(t.out && t.out[n]);
@@ -607,8 +627,9 @@ function renderTeams() {
     (S.teams || []).forEach((t) => tb.append(h('div', { class: 'tm' + (t.i === me.team ? ' me' : ''), style: `--c:${t.color}` }, h('b', {}, t.name), h('br'), h('span', { class: 'small muted' }, S.solo ? (t.i === me.team ? '나' : '') : (t.mem ? `👥 ${t.mem.split(/[\s,]+/).filter(Boolean).length}명 · ${t.mem}` : '멤버 아직 없음')), isHost() ? phoneLine(t.i) : null)));
     return;
   }
-  if (S.phase === 'play' && (S.teams || []).length > 1) tb.append(raceTrack());
   const myT = !isHost() && me.team != null ? S.teams[me.team] : null;
+  const tBox = (!isHost() && S.phase === 'play') ? h('details', { class: 'teamsbox' }, h('summary', {}, '📊 판 위치 · 다른 팀 보기')) : null; if (tBox && teamsOpen) tBox.open = true; if (tBox) tBox.ontoggle = () => { teamsOpen = tBox.open; };
+  if (S.phase === 'play' && (S.teams || []).length > 1) (tBox || tb).append(raceTrack());
   if (myT) {
     const pd = myT.pd || {}, mem = (myT.mem || '').split(/[\s,]+/).filter(Boolean);
     const left = myT.lim ? Math.max(0, myT.lim - myT.drinks) : null;
@@ -617,10 +638,10 @@ function renderTeams() {
       myT.facInfo ? h('div', { class: 'small', style: 'margin:2px 0 6px;color:#e2571e;font-weight:800' }, `🏷️ ${myT.facInfo.nick}${S.facOn ? ' · ' + myT.facInfo.desc : ''}`) : null,
       h('div', { class: 'mt-s' },
         h('span', {}, `🏁 ${Math.min(myT.laps, S.goal)}/${S.goal}바퀴`),
-        myT.lost ? h('span', {}, '👻 유령 모드') : drinkGauge(myT),
+        myT.lost ? h('span', {}, S.simple ? '⏸️ 멈춤 (한도)' : '👻 유령 모드') : drinkGauge(myT),
         (!S.juru && !S.solo && myT.mpass && me.nick)
           ? h('span', { class: 'shd' }, `🛡️ 내 면제권 ${myT.mpass[me.nick] || 0}개${myT.mshards && myT.mshards[me.nick] ? ` (🧩${myT.mshards[me.nick]}/4)` : ''} · 팀 합계 ${myT.pass || 0}`)
-          : shields(myT.pass, true, myT.shards),
+          : (S.simple ? null : shields(myT.pass, true, myT.shards)),
         left != null && !myT.lost && left <= 2 ? h('span', { class: 'warn' }, `⚠️ ${left}번 더 걸리면 탈락`) : null),
       (() => {
         const myName = me.nick || (S.solo ? myT.name : '');
@@ -643,7 +664,7 @@ function renderTeams() {
       tb.append(h('div', { class: 'tmrow' + (t.i === S.cur ? ' cur' : ''), style: `--c:${t.color}` },
         h('b', {}, t.name, t.i === S.cur ? h('span', { class: 'turnb' }, '🎲') : null),
         h('span', {}, `🏁${Math.min(t.laps, S.goal)}/${S.goal}${t.fin ? ' 골인' : ''}`),
-        S.juru ? h('span', {}, `🍻${t.drinks}`) : (t.lost ? h('span', {}, '👻유령') : drinkGauge(t)),
+        S.juru ? h('span', {}, `🍻${t.drinks}`) : (t.lost ? h('span', {}, S.simple ? '⏸️멈춤' : '👻유령') : drinkGauge(t)),
         shields(t.pass, false, t.shards),
         h('span', { class: 'pst ' + (f ? 'f' : on ? 'on' : arr.length ? 'off' : 'none') }, f ? '⏭️ 대신 중' : on ? `📱${arr.filter((x) => x.on).length}` : arr.length ? '📵' : '폰 없음'),
         (on || f) ? h('button', { class: 'btn tko', onclick: () => send({ op: 'takeover', ti: t.i, on: !f }) }, f ? '돌려주기' : '대신') : null));
@@ -656,11 +677,12 @@ function renderTeams() {
     return;
   }
   if (!isHost()) {
-    (S.teams || []).filter((t) => !myT || t.i !== myT.i).forEach((t) => tb.append(h('div', { class: 'tmrow' + (t.i === S.cur && S.phase === 'play' ? ' cur' : ''), style: `--c:${t.color}` },
+    (S.teams || []).filter((t) => !myT || t.i !== myT.i).forEach((t) => (tBox || tb).append(h('div', { class: 'tmrow' + (t.i === S.cur && S.phase === 'play' ? ' cur' : ''), style: `--c:${t.color}` },
       h('b', {}, `${t.facInfo ? t.facInfo.e + ' ' : ''}${t.name}`, t.facInfo ? h('span', { class: 'small muted', style: 'font-weight:600;margin-left:4px' }, `(${t.facInfo.nick})`) : null, t.i === S.cur && S.phase === 'play' ? h('span', { class: 'turnb' }, '🎲') : null),
       h('span', {}, `🏁${Math.min(t.laps, S.goal)}/${S.goal}${t.fin ? ' 골인' : ''}`),
-      S.juru ? h('span', {}, `🍻${t.drinks}${t.fire ? '🔥'.repeat(t.fire) : ''}`) : (t.lost ? h('span', {}, '👻유령') : drinkGauge(t)),
-      shields(t.pass, false, t.shards), t.island ? h('span', {}, '🏝️') : null)));
+      S.juru ? h('span', {}, `🍻${t.drinks}${t.fire ? '🔥'.repeat(t.fire) : ''}`) : (t.lost ? h('span', {}, S.simple ? '⏸️멈춤' : '👻유령') : drinkGauge(t)),
+      S.simple ? null : shields(t.pass, false, t.shards), t.island ? h('span', {}, '🏝️') : null)));
+    if (tBox) tb.append(tBox);
     return;
   }
 }
@@ -751,7 +773,7 @@ function cardView(m) {
     p.classList.add('smoked-card');
     p.append(h('div', { style: 'background:#1e242a;color:#ffd84d;padding:12px;border-radius:12px;text-align:center;font-weight:800;margin-bottom:8px;border:2px solid #ffd84d' }, '🌫️ 피트 연막탄 중독! 내 차례 주사위를 굴릴 때까지 화면이 흐려집니다!'));
   }
-  const isGoldCard = /황금카드/.test(m.who || '') || m.e === '🃏';
+  const isGoldCard = /황금카드/.test(m.who || '');
   p.append(h('div', { class: 'who', style: isGoldCard ? 'color:#d99b00;font-weight:800' : '' }, isGoldCard ? '✨ 황금카드 · ' + (m.who || '') : m.who), h('div', { class: 'card-e' }, m.e), h('div', { class: 'card-t', style: isGoldCard ? 'color:#b87d00' : '' }, m.t));
 
   let amISelected = false, otherMemberSelected = '';
@@ -864,7 +886,7 @@ function cardView(m) {
       const teamBet = Object.values(m.betBy || {}).find((x) => x && x.ti === me.team); // 🔮 팀마다 한 번만: 팀원이 이미 골랐으면 그 예측을 보여 주고 잠가요
       if (teamBet) { local.bet.pick = teamBet.pick; local.bet.by = teamBet.nick; } // 게임판이 받은 예측이 진짜
       p.append(h('div', { class: 'passpick', style: 'margin-top:10px' },
-        h('p', { class: 'sec' }, '🔮 승자 예측 (적중 시 🧩 방패 조각 +1 · 4개 모이면 🛡️ 면제권!)'),
+        h('p', { class: 'sec' }, '🔮 재미로 승자 맞히기 (보상 없음 · 맞히면 TV에 이름이 떠요)'),
         h('div', { class: 'choice' }, [tA, tB].map((tm) =>
           h('button', {
             class: 'btn' + (local.bet.pick === tm.i ? ' on' : ''),
@@ -906,29 +928,36 @@ function cardView(m) {
 
   const skipLocal = (b) => (m.sw && /시작|멈춤/.test(b.label)) || (m.react && (b.cls || '').includes('react-pad') || (m.react && /판 시작/.test(b.label)));
   let jNote = false, prevIn = false;
+  const mirror = isHost() ? null : h('details', { class: 'mirror' }, h('summary', {}, '📺 게임판 화면 내용 보기')); let mirN = 0; // 📱 팀폰은 크게·간단하게: 게임판 글자는 접어 두고, 결과와 누를 버튼만 크게
   for (const b of m.box) {
     const afterIn = prevIn; prevIn = b.k === 'in';
     if (afterIn && b.k === 'btn' && /^(입력|확인|제출)$/.test(b.label)) continue;
-    if (b.k === 'txt') { if (m.sw && canTeamAct() && /big-num/.test(b.cls || '')) continue; if (!(m.react && /react/.test(b.cls))) p.append(h('div', { class: 'txt ' + (b.cls || '') }, b.text)); continue; }
+    if (b.k === 'txt') { if (m.sw && canTeamAct() && /big-num/.test(b.cls || '')) continue; if (m.react && /react/.test(b.cls)) continue;
+      if (mirror && /(^|\s)res(\s|$)/.test(b.cls || '') && (b.text || '').trim()) p.append(h('div', { class: 'resbig' }, b.text));
+      else if (mirror && /👇/.test(b.text || '')) p.append(h('div', { class: 'sec', style: 'font-size:20px;font-weight:900;text-align:center;margin:8px 0' }, b.text)); // 👇 안내 문구는 크게 보여줘요
+      else if (mirror) { mirror.append(h('div', { class: 'txt ' + (b.cls || '') }, b.text)); mirN++; }
+      else p.append(h('div', { class: 'txt ' + (b.cls || '') }, b.text)); continue; }
     const okMine = b.j && !isHost() ? (!S.hostOn && me.team != null && (S.judge === me.team || (S.judge === -1 && (S.judgeAll || []).includes(me.team)))) : mine(b.teams);
     if (b.j && !okMine && !isHost() && !S.hostOn && S.judge === -2 && !jNote) { jNote = true; p.append(h('p', { class: 'sec' }, '⚖️ 판정할 다른 팀 폰이 없어요 · 게임판에서 다 같이 보고 눌러요')); }
     if (!okMine || skipLocal(b)) continue;
     if (!acted && !isHost()) p.append(h('p', { class: 'sec' }, b.j ? (S.judge === -1 ? ((S.jv || []).includes(me.team) ? '⚖️ 우리 팀은 골랐어요 · 상대 팀도 같은 답을 고르면 정해져요' : '⚖️ 두 팀이 같은 답을 골라야 정해져요 · 다 같이 보고 눌러요') : '⚖️ 진행폰 연결 없이도 우리 팀이 판정해요 · 다 같이 보고 눌러요') : '👇 우리 팀이 눌러요'));
     acted = true;
-    if (b.k === 'btn') p.append(h('div', { style: 'margin:6px 0' }, h('button', { class: 'btn ' + (b.cls || '').replace(/ghost|cbtn|btn fill/g, '').replace(isHost() ? /selO|selX/g : /$^/, '') + (oxPick[S.mseq + ':' + b.teams] === b.rid ? ' selO' : ''), style: 'width:100%', disabled: b.dis, onclick: () => { if (/^[⭕❌]$/.test(b.label)) { oxPick[S.mseq + ':' + b.teams] = b.rid; } send({ op: 'click', rid: b.rid }); } }, b.label.replace(/👉 (.+?) 대표에게 폰 넘기기/, '👉 $1 선택하기'))));
-    else if (b.k === 'grid') p.append(h('div', { class: 'grid' }, b.btns.map((x) => h('button', { class: 'btn', disabled: x.dis, onclick: () => send({ op: 'click', rid: x.rid }) }, x.label))));
+    const tmB = (() => { const mm = /^👉\s*(.+)$/.exec(b.label || ''); return mm && (S.teams || []).find((t) => t.name === mm[1].trim()); })();
+    if (b.k === 'btn') p.append(h('div', { style: 'margin:6px 0' }, h('button', { class: (isHost() ? 'btn ' : 'btn huge ') + (b.cls || '').replace(/ghost|cbtn|btn fill/g, '').replace(isHost() ? /selO|selX/g : /$^/, '') + (oxPick[S.mseq + ':' + b.teams] === b.rid ? ' selO' : ''), style: 'width:100%' + (tmB && !b.dis ? `;background:${tmB.color};color:${inkOn(tmB.color)};border-color:${tmB.color}` : ''), disabled: b.dis, onclick: () => { if (/^[⭕❌]$/.test(b.label)) { oxPick[S.mseq + ':' + b.teams] = b.rid; } send({ op: 'click', rid: b.rid }); } }, b.label.replace(/👉 (.+?) 대표에게 폰 넘기기/, '👉 $1 선택하기'))));
+    else if (b.k === 'grid') p.append(h('div', { class: 'grid' }, b.btns.map((x) => h('button', { class: isHost() ? 'btn' : 'btn huge', disabled: x.dis, onclick: () => send({ op: 'click', rid: x.rid }) }, x.label))));
     else if (b.k === 'in') {
-      const i = h('input', { type: 'text', placeholder: b.ph, disabled: b.dis, enterkeyhint: 'done', autocomplete: 'off' }); i.dataset.rid = b.rid;
+      const i = h('input', { type: 'text', placeholder: b.ph, disabled: b.dis, enterkeyhint: 'done', autocomplete: 'off', 'data-keep': 'in' }); i.dataset.rid = b.rid; i.dataset.ms = String(S.mseq);
       i.value = drafts[b.rid] || '';
-      i.oninput = () => { drafts[b.rid] = i.value; };
-      i.onfocus = () => { focusRid = b.rid; }; i.onblur = () => { if (focusRid === b.rid) focusRid = null; };
+      i.oninput = () => { drafts[b.rid] = i.value; local.sayTyped = Date.now(); };
+      i.onfocus = () => { focusRid = b.rid; local.sayTyped = Date.now(); }; i.onblur = () => { if (focusRid === b.rid) focusRid = null; setTimeout(() => { if (local.sayDirty && !(document.activeElement && document.activeElement.dataset && document.activeElement.dataset.keep)) { local.sayDirty = false; render(); } }, 250); };
       if (focusRid === b.rid) { clearTimeout(i._ft); i._ft = setTimeout(() => { if (document.activeElement !== i && i.isConnected) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 0); }
       const go = () => { if (i.value.trim()) { send({ op: 'fill', rid: b.rid, value: i.value.trim() }); i.value = ''; drafts[b.rid] = ''; if (focusRid === b.rid) focusRid = null; } };
-      i.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); go(); } };
+      i.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); go(); } };
       p.append(i, h('button', { class: 'big', style: 'margin-top:8px', disabled: b.dis, onmousedown: (e) => e.preventDefault(), ontouchstart: () => { tapGo = Date.now(); go(); }, onclick: () => { if (Date.now() - tapGo > 800) go(); } }, '입력'));
     }
   }
-  if (m.act && (isHost() || sub())) { p.append(h('div', { style: 'margin:8px 0' }, h('button', { class: 'btn', style: 'width:100%', disabled: m.act.dis, onclick: () => send({ op: 'click', rid: m.act.rid }) }, m.act.label))); acted = true; }
+  if (mirror && mirN) p.append(mirror);
+  if (m.act && (isHost() || sub())) { p.append(h('div', { style: 'margin:8px 0' }, h('button', { class: isHost() ? 'btn' : 'btn huge', style: 'width:100%', disabled: m.act.dis, onclick: () => send({ op: 'click', rid: m.act.rid }) }, m.act.label))); acted = true; }
   if (m.timer && (isHost() || sub())) p.append(h('div', { style: 'margin:6px 0' }, h('button', { class: 'btn', style: 'width:100%', onclick: () => send({ op: 'click', rid: m.timer.rid }) }, m.timer.label)));
 
   if (!isHost() && m.rec) {
@@ -999,7 +1028,7 @@ function cardView(m) {
     if (okShow) p.append(h('p', { class: 'small muted', style: 'text-align:center;margin:10px 0 0' }, S.cur === me.team ? '🎮 진행폰 연결 없이도 우리 팀이 진행 버튼도 눌러요' : `🎮 진행폰도 ${S.teams[S.cur] ? S.teams[S.cur].name : '차례 팀'} 폰도 없어서 우리 팀이 진행 버튼을 대신 눌러요`));
     const revealing = (m.box || []).some((b) => b.k === 'txt' && /rvCd|\brv\b/.test(b.cls || '') && /공개 중|^\d$|공개!/.test(b.text || ''));
     if (okShow && !revealing) p.append(h('button', { class: 'big', style: 'margin-top:8px', onclick: () => send({ op: 'click', rid: m.ok.rid }) }, m.ok.label));
-  } else if (!acted) p.append(h('p', { class: 'wait' }, '👀 지금은 누를 게 없어요. 게임판을 봐 주세요'));
+  } else if (!acted) p.append(h('div', { class: 'lookbig' }, h('div', { class: 'e' }, '👀'), h('div', { class: 't' }, '게임판을 봐 주세요'), h('div', { class: 'small muted' }, '지금은 누를 게 없어요')));
   return p;
 }
 
