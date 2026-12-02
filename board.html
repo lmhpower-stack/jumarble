@@ -2135,7 +2135,7 @@ if(dv0<=0.03&&!JURU()){toast(`🎯 칼박 신기록! ${pnm}(${t.name}) 오차 ${
       const real=sum>7?'hi':sum<7?'lo':'seven',win=real===v;const r=rr;const realLab=real==='hi'?'⬆️ 8 이상':real==='lo'?'⬇️ 6 이하':'🎯 7';
       sumEl.style.color=win?'#13A36B':'#d62828';
       if(win&&!JURU()&&v!=='seven'){r.textContent=`🎲 ${a}+${b2}=${sum} (${realLab}) 적중! 통과`;mDone();try{sfx('win');confetti(40);stagePop('🎉',`${sum}! 적중 · 통과!`,'#13A36B','win',1800);pushFx('reveal',`🎉 ${sum}! ${t.name} 적중`,'#13A36B',[t])}catch(e){}}
-      else if(win&&!JURU()&&SIMPLE()){const os=S.teams.filter(o=>o!==t&&!lostT(o)&&!o.fin);r.textContent=`🎲 ${a}+${b2}=${sum} 7 적중! 우리 빼고 모두 원샷!`;os.forEach(o=>markLuck(o));try{sfx('fanfare');confetti(90);stagePop('🎯','7 적중!! 우리 빼고 모두 원샷!',t.color,'boom',2300);bigHit(os,t.color,'🎯 7 적중! 우리 빼고 모두!');pushFx('reveal','🎯 7 적중! 우리 빼고 모두',t.color,os)}catch(e){}}
+      else if(win&&!JURU()&&SIMPLE()){const os=S.teams.filter(o=>o!==t&&!lostT(o)&&!o.fin);r.textContent=`🎲 ${a}+${b2}=${sum} 7 적중! 우리 빼고 모두 원샷!`;if(recSel){recSel.only=os.map(o=>S.teams.indexOf(o));recSel.st={}}os.forEach(o=>markLuck(o));try{drawRec()}catch(e){} /* 기록 칸도 '우리 빼고 모두'로 바꿔요 (예전엔 우리 팀만 떠 있었어요) */try{sfx('fanfare');confetti(90);stagePop('🎯','7 적중!! 우리 빼고 모두 원샷!',t.color,'boom',2300);bigHit(os,t.color,'🎯 7 적중! 우리 빼고 모두!');pushFx('reveal','🎯 7 적중! 우리 빼고 모두',t.color,os)}catch(e){}}
       else if(win&&!JURU()){r.textContent=`🎲 ${a}+${b2}=${sum} 7 적중! 🧩 방패 조각 +2`;shardOr(t,2);try{sfx('fanfare');confetti(90);stagePop('🎯','7 적중!!',t.color,'boom',2000)}catch(e){}}
       else if(win){r.textContent=`🎲 ${a}+${b2}=${sum} 적중! 🛡️ 면제권 ${v==='seven'?'2개':''} 획득`;grantPass(t);if(v==='seven')grantPass(t);try{sfx('win');confetti(40)}catch(e){}}
       else{r.textContent=`🎲 ${a}+${b2}=${sum} (${realLab}) 꽝! ${t.name} 걸린 사람 원샷`;markRec(t);try{sfx('boom');stagePop('💥',`${sum}! 꽝 · ${t.name} 원샷!`,'#d62828','boom',1900);pushFx('reveal',`💥 ${sum}! ${t.name} 꽝`,'#d62828',[t])}catch(e){}}});
@@ -2549,6 +2549,8 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
     const g=ctx&&ctx.card;const s0=MSEQ;const big=mk('div','big-num','🎲');const rr=mk('div','res');rr.style.minHeight='2.4em';box.append(big,rr);
     _ST(()=>{if(MSEQ!==s0||!g||!g.f)return;let al=S.teams.filter(o=>!isleEx(o)&&!lostT(o));if(!al.length)al=S.teams.slice();
       let r={hit:[]};try{r=g.f(t,al)||{hit:[]}}catch(e){r={hit:[]}}
+      if(r.exMe){const ti0=S.teams.indexOf(t),act=ACT(t),me=act.includes((t.members||[])[0])?t.members[0]:act[0],mine=act.filter(n=>n!==me);r.me=me; /* 🙌 '나 빼고 모두': 나(팀장)만 빼고 우리 팀원도 전원 */
+        if(mine.length){if(recSel){recSel.preDraw=Object.assign({},recSel.preDraw||{},{[ti0]:mine})}}else r.hit=(r.hit||[]).filter(o=>o!==t)}
       const hit=[...new Set((r.hit||[]).filter(Boolean))];
       if(r.ov&&recSel)recSel.hitOv=r.ov;if(r.dbl&&recSel)recSel.double=true;if((r.ov||r.dbl)&&recSel)try{drawRec()}catch(e){} /* 오른쪽 기록 칸의 '→ 누가'도 바로 맞춰요 */
       if(r.d6){ // 🎲 주사위 던져: 주제표 → 주사위 → 해당 줄 반짝
@@ -2611,7 +2613,7 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
       if(!hit.length){mDone();big.textContent='🙅';rr.textContent=`${r.m?r.m+' · ':''}아무도 안 마셔요!`;try{stagePop('🙅','패스!','#13A36B','win',1500)}catch(e){}return}
       hit.forEach(o=>markLuck(o));spotTeams(hit.map(o=>S.teams.indexOf(o)),true);
       const ov=r.ov==='all'?' 전원':r.ov==='two'?' 2명':r.ov==='one'?(hit.length>1?' 1명씩':' 1명'):'';const names=hit.length===al.length&&hit.length>1?'모두':hit.map(o=>o.name).join('·');
-      big.textContent=g.e;rr.textContent=`${r.m?r.m+' → ':''}${names}${ov} ${r.dbl?'두 번!':amt('원샷')}`;
+      big.textContent=g.e;rr.textContent=`${r.m?r.m+' → ':''}${names}${ov} ${r.dbl?'두 번!':amt('원샷')}${r.me?` (🙋 ${r.me}만 빼고!)`:''}`;
       try{stagePop(g.e,`${names}${ov}!`,r.dbl?'#d62828':t.color,r.dbl?'boom':'res',1800);pushFx('reveal',`${g.e} ${names}${ov}`,t.color,hit);if(r.dbl||(hit.length===al.length&&hit.length>1))bigHit(hit,r.dbl?'#d62828':'#f2b705',r.dbl?'💀 두 번 마셔라!':null)}catch(e){}}},reduce?150:900)}};
   if(k==='horse')return{custom:box=>{
     // 🐎 경마: 팀마다 말 한 마리가 랜덤으로 달려요. 누를 건 '출발'뿐, 꼴찌 말 팀 원샷
@@ -3091,7 +3093,7 @@ function commitRec(){
   }
   for(const k in recSel.st){const i=+k,st=recSel.st[k],tm=S.teams[i];
     if(st===1){
-      const wasCap=CAP()>0&&(tm.drinks||0)>=CAP();const nm=whoNow(tm,W[i]);noteSlot(tm,nm,W[i]&&!(tm.out&&tm.out[W[i]]));const prot=offTurnGuard(tm,i);const ln=dblTxt(prot?`🛟 ${tm.name}${nm&&nm.length?' '+nm.join('·'):''} 연속 당첨 방어 (기록만 +1)`:drinkLine(tm,nm));msgs.push(ln);dfx.push(ln);dTi.push(i);const kk=nm?nm.length:null;
+      const wasCap=CAP()>0&&(tm.drinks||0)>=CAP();const nm=whoNow(tm,W[i]);noteSlot(tm,nm,(W[i]&&!(tm.out&&tm.out[W[i]]))||!!(recSel.preDraw&&recSel.preDraw[i])); /* 미션 창에서 이미 뽑아 보여준 사람은 마실 시간에 다시 돌리지 않아요 */const prot=offTurnGuard(tm,i);const ln=dblTxt(prot?`🛟 ${tm.name}${nm&&nm.length?' '+nm.join('·'):''} 연속 당첨 방어 (기록만 +1)`:drinkLine(tm,nm));msgs.push(ln);dfx.push(ln);dTi.push(i);const kk=nm?nm.length:null;
       if(!(JURU()&&allRest(tm))){
         addDrink(i,false,kk);
         if(recSel.double)addDrink(i,false,kk);
@@ -4103,7 +4105,7 @@ const EATX=(()=>{const R=a=>a[Math.floor(Math.random()*a.length)],I=o=>S.teams.i
   {e:'🙅',t:'안 먹고 안 먹이기',d:'이번엔 아무도 안 마셔요. 휴~ 물 한 모금!',f:()=>({hit:[]})},
   {e:'👉',t:'너만 먹어라',d:'우리 팀이 한 팀을 콕 찍어요! 그 팀만 마셔요.',f:()=>({hit:[],pick:1})},
   {e:'🙋',t:'나만 마시기',d:'우리 팀만 마셔요!',f:t=>({hit:[t]})},
-  {e:'🙌',t:'나 빼고 모두',d:'우리 팀 빼고 모든 팀 마셔요!',f:(t,al)=>({hit:others(t,al)})},
+  {e:'🙌',t:'나 빼고 모두',d:'나(주사위 굴린 팀장)만 빼고 모두 원샷! 우리 팀원도 마셔요!',f:(t,al)=>SOLO()?{hit:others(t,al)}:{hit:al,ov:'all',exMe:1}},
   {e:'👥',t:'각 팀 1명!',d:'모든 팀에서 1명씩 마셔요!',f:(t,al)=>({hit:al,ov:'one'})},
   {e:'🌊',t:'파도타기',d:'모든 팀이 차례로 한 잔씩, 파도처럼!',f:(t,al)=>({hit:al})},
   {e:'🎯',t:'1등 저격',d:'지금 가장 덜 마신 팀이 마셔요!',f:(t,al)=>({hit:[R(mn(al,o=>o.drinks||0))]})},
