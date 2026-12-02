@@ -2550,7 +2550,7 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
     _ST(()=>{if(MSEQ!==s0||!g||!g.f)return;let al=S.teams.filter(o=>!isleEx(o)&&!lostT(o));if(!al.length)al=S.teams.slice();
       let r={hit:[]};try{r=g.f(t,al)||{hit:[]}}catch(e){r={hit:[]}}
       const hit=[...new Set((r.hit||[]).filter(Boolean))];
-      if(r.ov&&recSel)recSel.hitOv=r.ov;if(r.dbl&&recSel)recSel.double=true;
+      if(r.ov&&recSel)recSel.hitOv=r.ov;if(r.dbl&&recSel)recSel.double=true;if((r.ov||r.dbl)&&recSel)try{drawRec()}catch(e){} /* 오른쪽 기록 칸의 '→ 누가'도 바로 맞춰요 */
       if(r.d6){ // 🎲 주사위 던져: 주제표 → 주사위 → 해당 줄 반짝
         big.textContent='🎲';const tb=mk('div','d6tbl');const ttl=mk('p','cap',`${r.d6.tp} 주사위!`);ttl.style.cssText='font-size:24px;font-weight:900;margin:2px 0 6px';
         const rows=r.d6.fc.map((f,k)=>{const rw=mk('div','d6row',`${['⚀','⚁','⚂','⚃','⚄','⚅'][k]}  ${f}${f==='전체'?' 마셔':f==='무효'?'':' 마셔'}`);tb.appendChild(rw);return rw});
@@ -3555,7 +3555,7 @@ function modal({who,e,t,d,x,gold,act,rec,free}){window.__mOpenAt=Date.now();PL_P
      if(S.phase==='play'){const oA=own(mm[1],tA),oB=own(mm[2],tB);_ST(()=>vsFx(oA,oB,mm[1],mm[2]),gold?2600:1600)}}} /* ⚔️ 1:1이면 게임판에 ‘B팀 영훈 VS C팀 미란’ 스플래시 */
   const rr=$('mReroll');rr.hidden=rotUsed||!(x&&/🎯 (걸린 사람|걸리면 들이켤 사람|걸리면 들이킬 사람|지면 마실 사람): /.test(x));rr.onclick=()=>{const cur=$('mX').textContent;let p2;do{p2=PICK[Math.floor(Math.random()*PICK.length)]}while(cur.includes(p2));$('mX').textContent=cur.replace(/(🎯 (?:걸린 사람|걸리면 들이켤 사람|걸리면 들이킬 사람|지면 마실 사람): )[^\n]*/,'$1'+p2)};
   setTimerBtn(d,act);
-  recSel=rec?{st:{},tg:{},re:{},payer:{},only:rec.only||null,double:!!rec.double,who:(rec.who||PL_PENDING)?Object.assign({},rec.who||{},PL_PENDING||{}):null}:null;PL_PENDING=null;
+  recSel=rec?{st:{},tg:{},re:{},payer:{},only:rec.only||null,double:!!rec.double,hitOv:rec.ov||undefined,who:(rec.who||PL_PENDING)?Object.assign({},rec.who||{},PL_PENDING||{}):null}:null;PL_PENDING=null;
   if(window.__onlyOverride){if(recSel){recSel.only=window.__onlyOverride;if(recSel.who)Object.keys(recSel.who).forEach(k=>{if(!recSel.only.includes(+k))delete recSel.who[k]})}window.__onlyOverride=null}
   /* 👤 모든 미션: 카드가 열리면 관련 팀마다 담당자를 먼저 정해요 → 그 사람이 게임하고, 지면 그 사람이 마셔요 (끝나고 뽑지 않아요) */
   if(recSel&&!SOLO()&&S.phase==='play'){const kind=window.__lastMissionKind||'';
@@ -4290,7 +4290,7 @@ function recFor(name,t,o={}){
   if(JURU()){const def=[...JURU_CELLS,...JURU_GOLD].find(d=>d.t===name);if(def){const r=juruRec(def,t);if(r!==undefined)return r;if(!def.k&&!def.mv)return null}}
   const all=S.teams.map((_,i)=>i).filter(i=>S.teams[i]===t||!isleEx(S.teams[i])),ci=S.teams.indexOf(t),others=all.filter(i=>i!==ci);
   if(name==='역전 찬스')return null;
-  if(name==='다 같이'&&SIMPLE()){const al=all.filter(i=>!lostT(S.teams[i]));return {pre:al,only:al}} /* 🍻 심플 '다 같이': 모든 팀 전원이 마시고 기록도 남겨요 (예전엔 기록 없음이라 아무도 안 걸린 것처럼 보였어요) */
+  if(name==='다 같이'&&SIMPLE()){const al=all.filter(i=>!lostT(S.teams[i]));return {pre:al,only:al,ov:'all'}} /* 🍻 심플 '다 같이': 모든 팀 전원이 마시고 기록도 남겨요 (예전엔 기록 없음이라 아무도 안 걸린 것처럼 보였어요) */
   if(REC_NONE.includes(name))return null;
   if(name==='다 같이')return {pre:all,only:all};
   if(name==='왼쪽'||name==='왼쪽 팀'){const x=S.teams.indexOf(nb(t,-1));return {pre:[x],only:[x]}}
