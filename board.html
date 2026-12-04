@@ -1287,7 +1287,7 @@ const HAND=['민트초코 좋아하는 사람', '피트 위스키 좋아하는 �
 const FACT=['나는 ○○에 가본 적 있다','나는 ○○을(를) 할 줄 안다','나는 ○○을(를) 해본 적 있다','나는 ○○을(를) 못 먹는다','나는 ○○을(를) 키워본 적 있다','나는 어릴 때 꿈이 ○○였다','나는 ○○ 자격증이 있다','나는 ○○을(를) 모은다','나는 ○○ 팬이다','나는 ○○에서 일해본 적 있다','나는 ○○을(를) 배워본 적 있다','나는 ○○을(를) 직접 만들어본 적 있다'];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const KEY='jumarble-team-v2';
-var S={phase:'setup',setup:[{name:'',mem:''},{name:'',mem:''},{name:'',mem:''},{name:'',mem:''}],teams:[],cur:0,log:'',goal:3,rule:'split',winner:-1};
+var S={phase:'setup',setup:[{name:'',mem:''},{name:'',mem:''},{name:'',mem:''},{name:'',mem:''}],teams:[],cur:0,log:'',goal:3,rule:'split',winner:-1,party:true,simple:true,facOn:false,mixOn:false,passOwn:'team',hit:'one'}; /* 🍺 처음 열면 심플 (술 진탕) 모드로 시작 · 일반은 난이도에서 고를 수 있어요 */
 let busy=false;
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
