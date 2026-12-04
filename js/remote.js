@@ -910,9 +910,9 @@ function cardView(m) {
       local.tapIv = setInterval(() => { if (local.tap && local.tap.q) { send({ op: 'tap', n: local.tap.q }); local.tap.q = 0; } }, 200);
     }
     const L = local.tap; const cnt = h('div', { class: 'txt big-num' }, String(L.n));
-    const pad = h('button', { class: 'tapbig' }, m.cheer ? '📣 응원!' : '👆 연타!');
+    const pad = h('button', { class: 'tapbig' }, m.flick ? '🪙 튕기기!' : m.cheer ? '📣 응원!' : '👆 연타!');
     pad.addEventListener('pointerdown', (e) => { e.preventDefault(); L.n++; L.q++; cnt.textContent = String(L.n); try { buzz(8); } catch (er) {} });
-    p.append(h('p', { class: 'sec' }, m.cheer ? '🐎 우리 말 응원! 누를수록 빨라져요 (팀원 누구나)' : '5초! 내 폰에서 최대한 많이 누르세요'), cnt, pad); acted = true;
+    p.append(h('p', { class: 'sec' }, m.flick ? '👍 우리 팀 동전을 튕겨요! 한 번 누르면 TV에서 날아올라요' : m.cheer ? '🐎 우리 말 응원! 누를수록 빨라져요 (팀원 누구나)' : '5초! 내 폰에서 최대한 많이 누르세요'), cnt, pad); acted = true;
   } else if (local.tap) { if (local.tap.q) send({ op: 'tap', n: local.tap.q }); clearInterval(local.tapIv); local.tap = null; }
 
   const canPlayerControl = !me.sub || amISelected || !otherMemberSelected;
