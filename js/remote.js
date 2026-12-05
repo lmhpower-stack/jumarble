@@ -557,7 +557,7 @@ function render() {
     h('button', { class: 'btn', onclick: () => send({ op: 'mute' }) }, '🔊 소리')));
   if (isHost() && S.phase === 'play') {
     const left = S.mcLeft == null ? 3 : S.mcLeft, ok = !!S.roll && left > 0 && !S.paused;
-    const EV = [['cheers', '🍻 다 같이 한 잔 (모든 팀 +1)'], ['boost', '🚀 꼴찌 팀 1칸 앞으로'], ...(S.juru ? [] : [['pass', '🛡️ 꼴찌 팀 면제권 +1']]), ['lucky', '🎰 행운의 팀 1칸 앞으로']];
+    const EV = [['cheers', '🍻 다 같이 한 잔 (모든 팀 +1)'], ['boost', '🚀 꼴찌 팀 1칸 앞으로'], ...(S.juru || S.simple ? [] : [['pass', '🛡️ 꼴찌 팀 면제권 +1']]), ['lucky', '🎰 행운의 팀 1칸 앞으로']];
     main.append(h('div', { class: 'panel mcev' }, h('p', { class: 'sec', style: 'margin:0 0 6px' }, `🎁 깜짝 이벤트 · 남은 ${left}번`),
       h('div', { class: 'mcgrid' }, EV.map(([k, l]) => h('button', { class: 'btn', disabled: !ok, onclick: () => { send({ op: 'mcev', ev: k }); try { buzz(40); } catch (e) {} } }, l))),
       h('p', { class: 'small muted', style: 'margin:6px 0 0' }, left <= 0 ? '이번 판 이벤트를 다 썼어요' : ok ? '분위기 처질 때 하나 눌러 주세요 · 게임판에 크게 떠요' : '주사위 굴릴 차례일 때 누를 수 있어요')));
