@@ -831,6 +831,12 @@ body.bshake #board{animation:bshake .5s ease}
 .stvres{position:absolute;left:50%;bottom:-74px;transform:translateX(-50%);white-space:nowrap;font:400 clamp(26px,2.6vw,42px)/1 "Black Han Sans",sans-serif;color:#fff;padding:10px 26px;border-radius:999px;background:#1d1530;box-shadow:0 0 0 5px #ffd34d;animation:sbIn .45s cubic-bezier(.2,1.6,.4,1) both}
 .stv.jack .stvm{animation:jackShake .12s linear 8}@keyframes jackShake{50%{transform:translate(4px,-3px) rotate(.6deg)}}
 .stv.jack .stvres{background:#d62828}.stv.lose .stvm{filter:grayscale(.8) brightness(.8);transition:filter .6s}
+.d6call{position:fixed;left:0;right:0;top:110px;z-index:19;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:10px;animation:sbIn .5s cubic-bezier(.2,1.5,.4,1) both}
+@media (min-width:1100px) and (min-aspect-ratio:5/4){body:has(#modal.on) .d6call{right:628px}}
+.d6call .dc-em{font-size:clamp(70px,8vw,120px);line-height:1;animation:sbBob .6s ease-in-out infinite alternate}
+.d6call .dc-q{font:400 clamp(28px,3vw,46px)/1 "Black Han Sans",sans-serif;color:#fff;background:#1d1530;padding:10px 26px;border-radius:999px}
+.d6call .dc-a{font:400 clamp(60px,7vw,110px)/1 "Black Han Sans",sans-serif;color:#d62828;background:#fff;padding:14px 40px;border-radius:28px;box-shadow:0 0 0 8px #d62828,0 18px 40px rgba(0,0,0,.35)}
+.d6call .dc-go{font:400 clamp(26px,2.6vw,40px)/1 "Black Han Sans",sans-serif;color:#fff;background:#d62828;padding:10px 26px;border-radius:999px;animation:sbBob .5s ease-in-out infinite alternate}
 .srain{position:fixed;top:-60px;font-size:clamp(30px,3vw,48px);z-index:19;pointer-events:none;animation:srain linear forwards}@keyframes srain{to{transform:translateY(115vh) rotate(540deg)}}
 /* 🪙 진짜 동전 던지기 (TV 게임판 위): 두께 있는 금화가 엄지로 튕긴 듯 위로 날아가며 앞뒤로 휙휙 뒤집히고, 쨍 떨어져 통통 */
 .ctoss{position:fixed;left:0;right:0;top:0;bottom:0;z-index:18;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:26vh;transition:opacity .5s}
@@ -2592,14 +2598,14 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
       if(r.ov&&recSel)recSel.hitOv=r.ov;if(r.dbl&&recSel)recSel.double=true;if((r.ov||r.dbl)&&recSel)try{drawRec()}catch(e){} /* 오른쪽 기록 칸의 '→ 누가'도 바로 맞춰요 */
       if(r.d6){ // 🎲 주사위 던져: 주제표 → 주사위 → 해당 줄 반짝
         big.textContent='🎲';const tb=mk('div','d6tbl');const ttl=mk('p','cap',`${r.d6.tp} 주사위!`);ttl.style.cssText='font-size:24px;font-weight:900;margin:2px 0 6px';
-        const rows=r.d6.fc.map((f,k)=>{const rw=mk('div','d6row',`${['⚀','⚁','⚂','⚃','⚄','⚅'][k]}  ${f}${f==='전체'?' 마셔':f==='무효'?'':' 마셔'}`);tb.appendChild(rw);return rw});
+        const tpN=r.d6.tp.replace(/^\S+\s/,'');const rows=r.d6.fc.map((f,k)=>{const rw=mk('div','d6row',`${['⚀','⚁','⚂','⚃','⚄','⚅'][k]}  ${f==='전체'?'🍻 전체 다 마셔':f==='무효'?'🙅 무효':`${tpN} ${f} → 🙋 원샷`}`);tb.appendChild(rw);return rw});
         box.insertBefore(ttl,rr);box.insertBefore(tb,rr);const dw=mk('div','mdice');const dd=mk('div','die3');dw.appendChild(dd);box.insertBefore(dw,rr);buildDie(dd);setDie(dd,1);
         try{stagePop('🎲',`${r.d6.tp} 주사위!`,t.color,'enter',1300);sfx('drum')}catch(e){}
         const startD6=()=>{let k3=0;const iv=setInterval(()=>{rows.forEach(x=>x.classList.remove('on'));rows[k3++%6].classList.add('on');try{sfx('tick')}catch(e){}},110);
         _ST(()=>{try{sfx('roll');const D1=$('d1');if(D1)setDie(D1,r.d6.v,true)}catch(e){}setDie(dd,r.d6.v,true)},reduce?50:1300);
         _ST(()=>{clearInterval(iv);if(MSEQ!==s0)return;rows.forEach(x=>x.classList.remove('on'));const row=rows[r.d6.v-1];row.classList.add('on','fin');const f=r.d6.fc[r.d6.v-1];
           mDone();if(f==='무효'){rr.textContent=`⚅ 무효! 아무도 안 마셔요`;try{stagePop('🙅','무효!','#13A36B','win',1500)}catch(e){}}
-          else{const tx=f==='전체'?'전체 다 마셔!':`${f} 마셔!`;if(f==='전체'&&recSel){recSel.only=al.map(o=>S.teams.indexOf(o));al.forEach(o=>markLuck(o))} /* 전체만 기록 */rr.textContent=`🎲 ${r.d6.v} → ${r.d6.tp.replace(/^\S+\s/,'')} ${tx} ${f==='전체'?'(모든 팀 기록)':'(해당하는 사람 모두 · 기록 없이 그냥 마셔요)'}`;try{sfx(f==='전체'?'fanfare':'boom');stagePop('🎲',tx,f==='전체'?'#d62828':t.color,'boom',2000);pushFx('reveal',`🎲 ${tx}`,t.color,[]);if(f==='전체')bigHit(al,'#d62828','🎲 전체 다 마셔!')}catch(e){}}},reduce?150:2700)};
+          else{const tx=f==='전체'?'전체 다 마셔!':`${f} 마셔!`;try{if(f!=='전체')d6Call(r.d6.tp,f)}catch(e){}if(f==='전체'&&recSel){recSel.only=al.map(o=>S.teams.indexOf(o));al.forEach(o=>markLuck(o))} /* 전체만 기록 */rr.textContent=`🎲 ${r.d6.v} → ${r.d6.tp.replace(/^\S+\s/,'')} ${tx} ${f==='전체'?'(모든 팀 기록)':'(해당하는 사람 모두 · 기록 없이 그냥 마셔요)'}`;try{sfx(f==='전체'?'fanfare':'boom');stagePop('🎲',tx,f==='전체'?'#d62828':t.color,'boom',2000);pushFx('reveal',`🎲 ${tx}`,t.color,[]);if(f==='전체')bigHit(al,'#d62828','🎲 전체 다 마셔!')}catch(e){}}},reduce?150:2700)};
         // 🎲 걸린 팀이 직접 굴려요 (팀 폰이나 이 버튼 · 10초 뒤 자동)
         const rb=mbtn('🎲 주사위 굴리기!',null,'btn fill');rb.dataset.teams=String(S.teams.indexOf(t));rb.style.cssText='width:100%;font-size:24px';box.insertBefore(rb,rr);$('mBox').dataset.eatpick='1';
         let gone=false;const roll=()=>{if(gone||MSEQ!==s0)return;gone=true;delete $('mBox').dataset.eatpick;rb.remove();startD6()};rb.onclick=roll;_ST(roll,reduce?300:10000);return}
@@ -3583,7 +3589,7 @@ const seeIt=el=>{try{el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'c
     const mb=$('mBox');if(!mb||mb.hidden)return;const kids=[...mb.children].filter(e=>e.offsetParent&&(e.textContent.trim()||e.children.length));const last=kids.pop();
     if(last)last.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}catch(e){}};
   const start=()=>{const mb=$('mBox');if(!mb)return _ST(start,500);new MutationObserver(()=>{clearTimeout(tm);tm=_ST(follow,200)}).observe(mb,{childList:true,subtree:true,characterData:true})};start()})();
-function clrBox(mb){spotBarOff();coinTossOff();slotTVOff();['sw','swh','react','react2','tap','tapLate','cheer','flick','minority','timebomb','relay','bets','eatpick'].forEach(k=>delete mb.dataset[k]);mb.__sw=mb.__react=mb.__react2=mb.__tap=mb.__swStart=mb.__minority=mb.__passBomb=mb.__relay=null;window.__betPick=null;document.querySelectorAll('.bigcd,.pourtv').forEach(e=>e.remove())}
+function clrBox(mb){spotBarOff();coinTossOff();slotTVOff();d6CallOff();['sw','swh','react','react2','tap','tapLate','cheer','flick','minority','timebomb','relay','bets','eatpick'].forEach(k=>delete mb.dataset[k]);mb.__sw=mb.__react=mb.__react2=mb.__tap=mb.__swStart=mb.__minority=mb.__passBomb=mb.__relay=null;window.__betPick=null;document.querySelectorAll('.bigcd,.pourtv').forEach(e=>e.remove())}
 function modal({who,e,t,d,x,gold,act,rec,free}){window.__mOpenAt=Date.now();PL_PENDING=null;window.__bets={};document.querySelectorAll('#card .pchips.auto').forEach(e=>e.remove());
 
   {const df=$('drinkFx');if(df)df.classList.add('mini')}
@@ -3853,6 +3859,10 @@ function slotTV(labs){slotTVOff();const ov=document.createElement('div');ov.clas
         const em=kind==='jack'?['💀','🍺','🍻','🔥']:['🍺','🍻','🪙','✨'];for(let i=0;i<(kind==='jack'?40:22);i++){const d=document.createElement('div');d.className='srain';d.textContent=em[i%em.length];d.style.left=(Math.random()*96)+'vw';d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(d);_ST(()=>d.remove(),4200)}}
       _ST(()=>{ov.classList.add('bye');_ST(()=>ov.remove(),600)},kind==='jack'?3600:2800)},
     hide(){ov.style.visibility='hidden'},show(){ov.style.visibility=''}}}
+/* 🙋 주사위 던져 결과: '누가 마시는지' 게임판 위에 크게 계속 띄워요 (확인 누를 때까지) */
+function d6CallOff(){document.querySelectorAll('.d6call').forEach(e=>e.remove())}
+function d6Call(tp,f){d6CallOff();const o=document.createElement('div');o.className='d6call';const em=(tp.match(/^\S+/)||['🎲'])[0],nm=tp.replace(/^\S+\s/,'');
+  o.innerHTML='<div class="dc-em"></div><div class="dc-q"></div><div class="dc-a"></div><div class="dc-go">🙋 해당하는 사람 손 들고 원샷!</div>';o.querySelector('.dc-em').textContent=em;o.querySelector('.dc-q').textContent=nm;o.querySelector('.dc-a').textContent=f;document.body.appendChild(o)}
 function coinTossOff(){document.querySelectorAll('.ctoss').forEach(e=>e.remove())}
 function coinToss(coins,s0,face,FL,onTap){coinTossOff();if(!coins||!coins.length)return null;const ov=document.createElement('div');ov.className='ctoss';const row=document.createElement('div');row.className='ctrow';ov.appendChild(row);document.body.appendChild(ov);
   /* 🪙 먼저 앞면·뒷면이 어떻게 생겼는지 보여 주고, 마시는 쪽에 🍺 표시 → 그다음 던지기 */
