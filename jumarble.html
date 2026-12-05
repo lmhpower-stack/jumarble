@@ -2694,7 +2694,7 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
     _ST(()=>{clearInterval(iv);if(MSEQ!==s0)return;cap.textContent=`${t.name}, 컵 하나 골라요 👇`;cups.forEach(b=>b.disabled=false)},reduce?150:1900);
     let dn=false;cups.forEach((b,k)=>{b.onclick=()=>{if(dn||b.disabled||MSEQ!==s0)return;dn=true;delete $('mBox').dataset.eatpick;cups.forEach(x=>x.disabled=true);
       b.style.transform='translateY(-26px) scale(1.15)';const it=items[k];
-      _ST(()=>{if(MSEQ!==s0)return;b.textContent=it;cups.forEach((x,j)=>{if(j!==k){x.textContent=items[j];x.style.opacity='.35'}});
+      _ST(()=>{if(MSEQ!==s0)return;cap.textContent='🥤 결과!';b.textContent=it;cups.forEach((x,j)=>{if(j!==k){x.textContent=items[j];x.style.opacity='.35'}});
         if(it==='💀'){markLuck(t);spotTeams([ti],true);rr.textContent=`💀 벌주 컵! ${t.name} ${amt('원샷')}`;try{sfx('boom');stagePop('💀',`${t.name} 벌주 컵!`,'#d62828','boom',1900)}catch(e){}}
         else if(it==='🎯'){const oth=S.teams.filter(o=>o!==t&&!isleEx(o)&&!lostT(o));try{sfx('win');stagePop('🎯','저격 컵! 먹일 팀을 골라요',t.color,'res',1400)}catch(e){}chooseOrRandom(box,rr,t,oth,1,'먹일 팀').then(sel=>{if(MSEQ!==s0)return;const o=sel[0];if(!o){mDone();return}markLuck(o);spotTeams([S.teams.indexOf(o)],true);rr.textContent=`🎯 저격 컵! ${o.name} ${amt('원샷')}`;try{sfx('boom');stagePop('🎯',`${o.name} 원샷!`,o.color,'boom',1800)}catch(e){}})}
         else{mDone();rr.textContent=`💧 꽝! ${t.name} 통과`;try{sfx('ding');stagePop('💧','꽝! 통과~','#13A36B','win',1500)}catch(e){}}
@@ -3655,10 +3655,11 @@ function resultStamp(txt){
   if(stampSeq!==MSEQ){stampSeq=MSEQ;stampSeen=new Set()}
   txt=(txt||'').trim();if(!txt||stampSeen.has(txt))return;stampSeen.add(txt);
   let head=txt.split(/!|·|\n/)[0].replace(/^[^가-힣A-Za-z0-9]+/,'').trim();
-  const win=WIN_RE.test(head)||(!LOSE_RE.test(head)&&WIN_RE.test(txt)),lose=!win&&LOSE_RE.test(txt);
+  const safe=/통과|아무도 안 마셔/.test(txt)&&!/원샷|한 잔|마셔!/.test(txt); /* 💧 꽝·무효·통과는 '원샷' 도장 대신 '통과' */
+  const win=safe||WIN_RE.test(head)||(!LOSE_RE.test(head)&&WIN_RE.test(txt)),lose=!win&&LOSE_RE.test(txt);
   if(!win&&!lose)return;
   const jw=JURU();let word=win?(/승리|🏆/.test(txt)?`🏆 ${(txt.match(/🏆\s*([^\s!]+)\s*(최종\s*)?승리/)||[])[1]||''} 승리!`:'🎉 성공!'):(jw?'😅 아쉽!':'🥃 원샷!');
-  if(win&&jw&&!/승리/.test(txt))word='🍻 성공! 한 잔';
+  if(win&&jw&&!/승리/.test(txt))word='🍻 성공! 한 잔';if(safe)word='🍀 통과!';
   if(/우정 성립/.test(txt))word='🤝 동맹 성립!';else if(/서로 배신/.test(txt))word='🗡️ 서로 배신!';else if(/의 배신!/.test(txt))word='🗡️ 배신!'; // 동맹 혹은 배신: '성공' 대신 결과 그대로
   const st=mk('div','stamp '+(win?'win':'lose'));st.textContent=word.replace('  ',' ');
   const card=$('card');document.body.appendChild(st);{const r=card.getBoundingClientRect();const n=[...st.textContent].length;if(n>8)st.style.fontSize=Math.max(22,Math.round(560/n))+'px'; // 긴 팀 이름 도장은 글씨를 줄여요
@@ -3668,7 +3669,7 @@ function resultStamp(txt){
   { // 🏆 게임판 위 결과 배너: 결과에 나온 팀 이름 + 성공/한 잔 (팀 색)
     const wseg=(txt.match(/🏆[^!·\n]*?(최종\s*)?(승리|1등)/)||[])[0]||'',src=win?(wseg||txt.split(/[·\n]/)[0]):(wseg?txt.replace(wseg,''):txt); /* 이긴 팀 배너엔 ‘🏆 ○○ 승리’ 부분의 팀만, 한 잔 배너엔 나머지 팀만 */
     const ts=S.teams.filter(o=>src.includes(o.name)).slice(0,3);const nm=ts.map(o=>o.name).join(' · ');const ans=(txt.match(/정답[은:]?\s*([^\s!\n(]+)/)||[])[1];
-    const em=win?(/승리|🏆/.test(txt)?'🏆':'🎉'):(jw?'😅':'🥃');const tx=win?(nm?`${nm} ${/승리/.test(txt)?'승리!':'성공!'}`:word.replace(/^\S+\s/,'')):(nm?`${nm} ${jw?'통과':'원샷!'}`:word.replace(/^\S+\s/,''));
+    const em=safe?'🍀':win?(/승리|🏆/.test(txt)?'🏆':'🎉'):(jw?'😅':'🥃');const tx=safe?(nm?`${nm} 통과!`:'통과!'):win?(nm?`${nm} ${/승리/.test(txt)?'승리!':'성공!'}`:word.replace(/^\S+\s/,'')):(nm?`${nm} ${jw?'통과':'원샷!'}`:word.replace(/^\S+\s/,''));
     let fireTries=0;const fire=()=>{if(Date.now()<stageHold&&fireTries++<25){_ST(fire,Math.min(200,stageHold-Date.now()+30));return}stagePop(em,(ans&&!win?`정답 ${ans} · `:'')+tx,ts[0]&&ts[0].color||(win?'#13A36B':'#d62828'),'res',1900)};_ST(fire,300)}
 }
 new MutationObserver(()=>{if(!MOPEN)return;const box=$('mBox');
