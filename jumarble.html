@@ -3720,7 +3720,7 @@ function helpHTML(){
 $('helpBtn').onclick=()=>{$('helpBody').innerHTML=helpHTML();$('help').classList.add('on');setTimeout(()=>$('helpClose').focus(),50)};
 $('helpClose').onclick=()=>$('help').classList.remove('on');
 $('help').onclick=e=>{if(e.target.id==='help')$('help').classList.remove('on')};
-const SIMPLE_CAT={vs:['1등 + 꼴찌','우리 빼고 모두','순발력 대결','선두 견제','너만 먹어라','지목','주사위 결투','술잔 채우기','1등 저격','나 빼고 전원','두 팀 저격','벌주 폭탄'],team:['복불복 컵','팀원 룰렛','우리끼리 러브샷','하이로우','우리 팀 원샷','독박','홀짝 운명','짝꿍 건배','운명의 주사위','거울','러브샷'],all:['경마','건배사','주사위 던져','연타 레이스','꼴찌 위로주','숫자 팀','룰렛','다 같이','숫자 폭탄','반반 운','주사위 서바이벌','홀수 팀 / 짝수 팀']};
+const SIMPLE_CAT={vs:['1등 + 꼴찌','우리 빼고 모두','순발력 대결','선두 견제','너만 먹어라','지목','주사위 결투','술잔 채우기','1등 저격','나 빼고 전원','두 팀 저격','벌주 폭탄'],team:['복불복 컵','팀원 룰렛','우리끼리 러브샷','하이로우','우리 팀 원샷','독박','홀짝 운명','짝꿍 건배','운명의 주사위','거울','러브샷'],all:['경마','짝꿍 두 팀','건배사','주사위 던져','연타 레이스','꼴찌 위로주','숫자 팀','룰렛','다 같이','숫자 폭탄','반반 운','주사위 서바이벌','홀수 팀 / 짝수 팀']};
 function catOf(c){if(c.k==='gold')return 'gold';if(PARTY()&&c&&c.t){for(const k in SIMPLE_CAT)if(SIMPLE_CAT[k].includes(c.t))return k}if(PARTY()&&(c.k==='eatx'||['왼쪽','오른쪽','왼쪽 팀','오른쪽 팀','원샷','우리 팀 원샷','나 빼고 전원','짝꿍 건배','지목'].includes(c.t)))return c.t==='안 먹고 안 먹이기'?'rest':'drink';if(c.k==='eat'||c.k==='slot')return 'drink';
   if(JURU()){if(c.k==='start')return 'start';if(['무인도'].includes(c.t))return 'rest';
     if(['point1','buddy','taxi'].includes(c.k))return 'choose';if(c.r||c.k==='roulette')return 'drink';return 'game'}if(c.k==='start')return 'start';if(['무인도','체이서','한 번 더'].includes(c.t))return 'rest';return SC_ALL.includes(c.t)||c.t==='다 같이'?'all':SC_VS.includes(c.t)?'vs':'team'}
@@ -4115,7 +4115,7 @@ const PARTY_CELLS=(()=>{const D=(e,t,d,k)=>k?{e,t,d,k}:{e,t,d};const C=t=>()=>CE
     ()=>CELLS.find(c=>c.k==='roulette'),X('다 같이'),
     ()=>D('🎲','주사위 결투','{me} vs {them}! 두 팀 대표가 주사위를 굴려 높은 쪽이 승리! 진 쪽은 원샷 + 1칸 뒤로.','dicebattle'),
     ()=>({e:'🥤',t:'복불복 컵',d:'컵 5개가 섞여요! 우리 팀이 하나 골라요: 💀 우리 팀 원샷 · 🎯 저격(먹일 팀을 직접 고르거나 랜덤) · 💧 꽝(통과) 3개',k:'cups'}),C('숫자 폭탄'),X('1등 저격'),X('독박'),
-    ()=>SLOT_CELL,X('주사위 던져'),()=>VS_DEFS.find(v=>v.k==='vs_pour'),X('운명의 주사위'),X('반반 운'),X('우리 빼고 모두'),
+    ()=>SLOT_CELL,X('주사위 던져'),()=>VS_DEFS.find(v=>v.k==='vs_pour'),X('운명의 주사위'),X('반반 운'),X('짝꿍 두 팀'), /* 17: '우리 빼고 모두'는 너무 큰 이득이라 고정 칸에서 빼고, 운명의 주사위 6·먹고 먹이기 카드로만 가끔 */
     ()=>D('🥤','체이서','물 한 잔 마시고 쉬어가요 💧'),()=>({e:'🐎',t:'경마',d:'팀마다 말 한 마리! 출발하면 팀 폰의 📣 응원 버튼을 마구 눌러요 — 누를수록 우리 말이 빨라져요! 꼴찌로 들어온 말의 팀이 원샷.',k:'horse'}),
     ()=>SOLO()?X('러브샷')():X('우리끼리 러브샷')(),X('벌주 폭탄'),C('순발력 대결'),()=>SOLO()?X('1등 + 꼴찌')():X('팀원 룰렛')() /* 👤 개인전은 팀 안에서 뽑을 사람이 없어서 다른 칸으로 */]})();
 const EAT_CELL={e:'🍺',t:'먹고 먹이기',d:'카드 한 장! 우리 팀이 마시거나, 다른 팀을 먹이거나.',k:'eat'};
@@ -4136,7 +4136,7 @@ const EATX=(()=>{const R=a=>a[Math.floor(Math.random()*a.length)],I=o=>S.teams.i
   {e:'⚖️',t:'1등 + 꼴찌',d:'가장 덜 마신 팀과 가장 많이 마신 팀이 같이 마셔요!',f:(t,al)=>({hit:[R(mn(al,o=>o.drinks||0)),R(mx(al,o=>o.drinks||0))]})},
   {e:'🪞',t:'거울',d:'우리 팀과 맞은편 팀이 같이 마셔요!',f:(t,al)=>{const n=S.teams.length,o=S.teams[(I(t)+Math.floor(n/2))%n];return {hit:[t,o&&!lostT(o)&&!o.fin&&o!==t?o:R(others(t,al))].filter(Boolean)}}},
   {e:'🎲',t:'홀짝 운명',d:'앱이 주사위를 굴려요! 홀이면 우리 팀, 짝이면 나머지 모두 마셔요!',f:(t,al)=>{const v=d6();return v%2?{hit:[t],m:`🎲 ${v} 홀! 우리 팀`,die:v}:{hit:others(t,al),m:`🎲 ${v} 짝! 나머지 모두`,die:v}}},
-  {e:'🎲',t:'운명의 주사위',d:'우리 팀 주사위 하나! 1·2 → 우리 팀 원샷 · 3·4·5 → 통과 · 6 → 우리 빼고 모두 원샷!',f:(t,al)=>{const v=d6();return v<=2?{hit:[t],m:`🎲 ${v}! 우리 팀`,die:v}:v===6?{hit:others(t,al),m:`🎲 6! 우리 빼고 모두`,die:v}:{hit:[],m:`🎲 ${v} 통과!`,die:v}}},
+  {e:'🎲',t:'운명의 주사위',d:'우리 팀 주사위 하나! 1·2 → 우리 팀 원샷 · 3·4·5 → 통과 · 6 → 우리 빼고 다른 팀 전원 원샷!!',f:(t,al)=>{const v=d6();return v<=2?{hit:[t],m:`🎲 ${v}! 우리 팀`,die:v}:v===6?{hit:others(t,al),m:`🎲 6!! 우리 빼고 모두 전원`,die:v,ov:SOLO()?undefined:'all'}:{hit:[],m:`🎲 ${v} 통과!`,die:v}}},
   {e:'💑',t:'짝꿍 두 팀',d:'앱이 두 팀을 뽑아 같이 마셔요!',f:(t,al)=>({hit:shuffle(al.slice()).slice(0,2)})},
   {e:'💞',t:'러브샷',d:'우리 팀 1명과 앱이 뽑은 팀 1명이 러브샷!',f:(t,al)=>({hit:[t,R(others(t,al))].filter(Boolean),ov:'one'})},
   {e:'💀',t:'독박',d:'우리 팀이 두 번 마셔요!',f:t=>({hit:[t],dbl:1})},
