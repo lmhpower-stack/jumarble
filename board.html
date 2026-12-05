@@ -3720,7 +3720,7 @@ function helpHTML(){
 $('helpBtn').onclick=()=>{$('helpBody').innerHTML=helpHTML();$('help').classList.add('on');setTimeout(()=>$('helpClose').focus(),50)};
 $('helpClose').onclick=()=>$('help').classList.remove('on');
 $('help').onclick=e=>{if(e.target.id==='help')$('help').classList.remove('on')};
-const SIMPLE_CAT={vs:['1등 + 꼴찌','순발력 대결','선두 견제','너만 먹어라','지목','주사위 결투','술잔 채우기','1등 저격','나 빼고 전원','두 팀 저격','벌주 폭탄'],team:['복불복 컵','팀원 룰렛','우리끼리 러브샷','하이로우','우리 팀 원샷','독박','홀짝 운명','짝꿍 건배','운명의 주사위','거울','러브샷'],all:['경마','나 빼고 모두','건배사','주사위 던져','연타 레이스','꼴찌 위로주','숫자 팀','룰렛','다 같이','숫자 폭탄','반반 운','주사위 서바이벌','홀수 팀 / 짝수 팀']};
+const SIMPLE_CAT={vs:['1등 + 꼴찌','우리 빼고 모두','순발력 대결','선두 견제','너만 먹어라','지목','주사위 결투','술잔 채우기','1등 저격','나 빼고 전원','두 팀 저격','벌주 폭탄'],team:['복불복 컵','팀원 룰렛','우리끼리 러브샷','하이로우','우리 팀 원샷','독박','홀짝 운명','짝꿍 건배','운명의 주사위','거울','러브샷'],all:['경마','건배사','주사위 던져','연타 레이스','꼴찌 위로주','숫자 팀','룰렛','다 같이','숫자 폭탄','반반 운','주사위 서바이벌','홀수 팀 / 짝수 팀']};
 function catOf(c){if(c.k==='gold')return 'gold';if(PARTY()&&c&&c.t){for(const k in SIMPLE_CAT)if(SIMPLE_CAT[k].includes(c.t))return k}if(PARTY()&&(c.k==='eatx'||['왼쪽','오른쪽','왼쪽 팀','오른쪽 팀','원샷','우리 팀 원샷','나 빼고 전원','짝꿍 건배','지목'].includes(c.t)))return c.t==='안 먹고 안 먹이기'?'rest':'drink';if(c.k==='eat'||c.k==='slot')return 'drink';
   if(JURU()){if(c.k==='start')return 'start';if(['무인도'].includes(c.t))return 'rest';
     if(['point1','buddy','taxi'].includes(c.k))return 'choose';if(c.r||c.k==='roulette')return 'drink';return 'game'}if(c.k==='start')return 'start';if(['무인도','체이서','한 번 더'].includes(c.t))return 'rest';return SC_ALL.includes(c.t)||c.t==='다 같이'?'all':SC_VS.includes(c.t)?'vs':'team'}
@@ -4115,7 +4115,7 @@ const PARTY_CELLS=(()=>{const D=(e,t,d,k)=>k?{e,t,d,k}:{e,t,d};const C=t=>()=>CE
     ()=>CELLS.find(c=>c.k==='roulette'),X('다 같이'),
     ()=>D('🎲','주사위 결투','{me} vs {them}! 두 팀 대표가 주사위를 굴려 높은 쪽이 승리! 진 쪽은 원샷 + 1칸 뒤로.','dicebattle'),
     ()=>({e:'🥤',t:'복불복 컵',d:'컵 5개가 섞여요! 우리 팀이 하나 골라요: 💀 우리 팀 원샷 · 🎯 저격(먹일 팀을 직접 고르거나 랜덤) · 💧 꽝(통과) 3개',k:'cups'}),C('숫자 폭탄'),X('1등 저격'),X('독박'),
-    ()=>SLOT_CELL,X('주사위 던져'),()=>VS_DEFS.find(v=>v.k==='vs_pour'),X('운명의 주사위'),X('반반 운'),X('나 빼고 모두'),
+    ()=>SLOT_CELL,X('주사위 던져'),()=>VS_DEFS.find(v=>v.k==='vs_pour'),X('운명의 주사위'),X('반반 운'),X('우리 빼고 모두'),
     ()=>D('🥤','체이서','물 한 잔 마시고 쉬어가요 💧'),()=>({e:'🐎',t:'경마',d:'팀마다 말 한 마리! 출발하면 팀 폰의 📣 응원 버튼을 마구 눌러요 — 누를수록 우리 말이 빨라져요! 꼴찌로 들어온 말의 팀이 원샷.',k:'horse'}),
     ()=>SOLO()?X('러브샷')():X('우리끼리 러브샷')(),X('벌주 폭탄'),C('순발력 대결'),()=>SOLO()?X('1등 + 꼴찌')():X('팀원 룰렛')() /* 👤 개인전은 팀 안에서 뽑을 사람이 없어서 다른 칸으로 */]})();
 const EAT_CELL={e:'🍺',t:'먹고 먹이기',d:'카드 한 장! 우리 팀이 마시거나, 다른 팀을 먹이거나.',k:'eat'};
@@ -4128,7 +4128,7 @@ const EATX=(()=>{const R=a=>a[Math.floor(Math.random()*a.length)],I=o=>S.teams.i
   {e:'🙅',t:'안 먹고 안 먹이기',d:'이번엔 아무도 안 마셔요. 휴~ 물 한 모금!',f:()=>({hit:[]})},
   {e:'👉',t:'너만 먹어라',d:'우리 팀이 한 팀을 콕 찍어요! 그 팀만 마셔요.',f:()=>({hit:[],pick:1})},
   {e:'🙋',t:'나만 마시기',d:'우리 팀만 마셔요!',f:t=>({hit:[t]})},
-  {e:'🙌',t:'나 빼고 모두',d:'나(주사위 굴린 팀장)만 빼고 모두 원샷! 우리 팀원도 마셔요!',f:(t,al)=>SOLO()?{hit:others(t,al)}:{hit:al,ov:'all',exMe:1}},
+  {e:'🙌',t:'우리 빼고 모두',d:'우리 팀만 빼고 다른 팀 전원 원샷!',f:(t,al)=>SOLO()?{hit:others(t,al)}:{hit:others(t,al),ov:'all'}},
   {e:'👥',t:'각 팀 1명!',d:'모든 팀에서 1명씩 마셔요!',f:(t,al)=>({hit:al,ov:'one'})},
   {e:'🌊',t:'파도타기',d:'모든 팀이 차례로 한 잔씩, 파도처럼!',f:(t,al)=>({hit:al})},
   {e:'🎯',t:'1등 저격',d:'지금 가장 덜 마신 팀이 마셔요!',f:(t,al)=>({hit:[R(mn(al,o=>o.drinks||0))]})},
