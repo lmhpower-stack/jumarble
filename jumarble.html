@@ -831,6 +831,10 @@ body.bshake #board{animation:bshake .5s ease}
 .stvres{position:absolute;left:50%;bottom:-74px;transform:translateX(-50%);white-space:nowrap;font:400 clamp(26px,2.6vw,42px)/1 "Black Han Sans",sans-serif;color:#fff;padding:10px 26px;border-radius:999px;background:#1d1530;box-shadow:0 0 0 5px #ffd34d;animation:sbIn .45s cubic-bezier(.2,1.6,.4,1) both}
 .stv.jack .stvm{animation:jackShake .12s linear 8}@keyframes jackShake{50%{transform:translate(4px,-3px) rotate(.6deg)}}
 .stv.jack .stvres{background:#d62828}.stv.lose .stvm{filter:grayscale(.8) brightness(.8);transition:filter .6s}
+.rsig{position:fixed;inset:0;z-index:17;pointer-events:none;display:grid;place-items:center;font:400 clamp(60px,9vw,150px)/1 "Black Han Sans",sans-serif;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.25)}
+@media (min-width:1100px) and (min-aspect-ratio:5/4){body:has(#modal.on) .rsig{right:628px}}
+.rsig.wait{background:rgba(214,40,40,.82);animation:rsW 1s ease-in-out infinite alternate}@keyframes rsW{to{background:rgba(170,20,20,.9)}}
+.rsig.fake{background:rgba(43,108,224,.85)}.rsig.go{background:rgba(19,163,107,.9);font-size:clamp(90px,13vw,220px);animation:rsG .25s ease-out}@keyframes rsG{from{transform:scale(1.3);opacity:.4}}
 .d6call{position:fixed;left:0;right:0;top:110px;z-index:19;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:10px;animation:sbIn .5s cubic-bezier(.2,1.5,.4,1) both}
 @media (min-width:1100px) and (min-aspect-ratio:5/4){body:has(#modal.on) .d6call{right:628px}}
 .d6call .dc-em{font-size:clamp(70px,8vw,120px);line-height:1;animation:sbBob .6s ease-in-out infinite alternate}
@@ -2302,7 +2306,7 @@ if(dv0<=0.03&&!JURU()){toast(`🎯 칼박 신기록! ${pnm}(${t.name}) 오차 ${
     box.append(mk('p','cap','⚡ 폰이 있는 팀은 자기 폰 화면, 폰이 없는 팀은 게임판의 팀 색 버튼! 🟢초록이 되면 누르기'),sb,st,go,pads,log,res);renderPersonalBetBox(box,A,B);
     const draw=()=>{sb.innerHTML='';const a=mk('span',null,`${A.name} ${score[0]}`),b=mk('span',null,`${score[1]} ${B.name}`);a.style.color=inkOf(A.color);b.style.color=inkOf(B.color);sb.append(a,' : ',b)};draw();
     const fmt=v=>v<0?'🚫 부정출발':v>=9000?'⌛ 못 누름':`⚡ ${v}ms`;
-    const judge=()=>{if(phase==='idle'||done)return;clearTimeout(tm);clearTimeout(lim);phase='idle';delete box.dataset.react2;pd.forEach(b=>b.disabled=true);
+    const judge=()=>{if(phase==='idle'||done)return;clearTimeout(tm);clearTimeout(lim);phase='idle';rSigOff();delete box.dataset.react2;pd.forEach(b=>b.disabled=true);
       const v=[0,1].map(k=>got[k]==null?9999:got[k]);log.textContent=`${A.name} ${fmt(v[0])} · ${B.name} ${fmt(v[1])}`;
       const ok=v.map(x=>x>=0&&x<9000);let w=-1;
       if(v[0]<0&&v[1]>=0)w=1;else if(v[1]<0&&v[0]>=0)w=0;else if(v[0]<0&&v[1]<0){w=firstFalse===0?1:0;log.textContent+=` · 둘 다 부정출발! 먼저 누른 ${P[1-w].name} 패`} /* 🚫 둘 다 부정출발이면 먼저 누른 쪽이 져요 (무한 반복 방지) */
@@ -2318,14 +2322,14 @@ if(dv0<=0.03&&!JURU()){toast(`🎯 칼박 신기록! ${pnm}(${t.name}) 오차 ${
     // 폰에서 온 결과: {r: 판 번호, ms: 반응 시간(부정출발 -1)}
     box.__react2=(ti,r,ms,nk)=>{const k=ix(A)===ti?0:ix(B)===ti?1:-1;if(k<0||r!==round)return;const v=ms<0?-1:Math.max(0,Math.min(8999,Math.round(ms)));if(v>0){const tm=S.teams[ti];const pnm=nk||(recSel&&recSel.who&&recSel.who[ti])||tm.name;tm.pstats=tm.pstats||{};tm.pstats[pnm]=tm.pstats[pnm]||{};const prevBest=Math.min(9999,...S.teams.flatMap(x=>Object.values(x.pstats||{}).map(s=>s.react||9999)));
 if(!tm.pstats[pnm].react||v<tm.pstats[pnm].react)tm.pstats[pnm].react=v;
-if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) ${v}ms! 보너스 🧩 방패 조각 +1`);addShard(tm,1)}}put(k,v)};
+if(v<prevBest&&v<280&&!JURU()&&!SIMPLE()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) ${v}ms! 보너스 🧩 방패 조각 +1`);addShard(tm,1)}}put(k,v)};
     go.onclick=()=>{if(done||phase!=='idle'||MSEQ!==s0)return;round++;go.hidden=true;got={};firstFalse=-1;phase='wait';log.textContent='';
       const d=1500+Math.floor(Math.random()*3000);
       const fake=Math.random()<0.35?(1000+Math.floor(Math.random()*1200)):0;
       box.dataset.react2=JSON.stringify({r:round,d,fake,t:[ix(A),ix(B)],seq:MSEQ});
-      pd.forEach((b,k)=>b.disabled=hasPh(P[k]));st.textContent=`${round}판 · 🔴 기다리세요… (함정 주의!)`;st.className='react-st wait';
-      if(fake)setTimeout(()=>{if(MSEQ!==s0||phase!=='wait')return;st.textContent='🔵 파랑! 누르지 마세요!';st.className='react-st fake';try{sfx('tick');stagePop('🔵','파랑! 누르지 마!','#2b6ce0','flash',800)}catch(e){}},fake); /* 글씨는 파랑인데 배경이 빨강이던 것 */
-      tm=setTimeout(()=>{if(MSEQ!==s0)return;phase='go';t0=performance.now();st.textContent='🟢 지금!';st.className='react-st go';try{sfx('go')}catch(e){}},d);
+      pd.forEach((b,k)=>b.disabled=hasPh(P[k]));st.textContent=`${round}판 · 🔴 기다리세요… (함정 주의!)`;st.className='react-st wait';rSig('wait',`${round}판 · ✋ 기다려…`);
+      if(fake)setTimeout(()=>{if(MSEQ!==s0||phase!=='wait')return;st.textContent='🔵 파랑! 누르지 마세요!';st.className='react-st fake';rSig('fake','🔵 파랑! 누르지 마!');try{sfx('tick');stagePop('🔵','파랑! 누르지 마!','#2b6ce0','flash',800)}catch(e){}},fake); /* 글씨는 파랑인데 배경이 빨강이던 것 */
+      tm=setTimeout(()=>{if(MSEQ!==s0)return;phase='go';t0=performance.now();st.textContent='🟢 지금!';st.className='react-st go';rSig('go','🟢 지금!!');try{sfx('go')}catch(e){}},d);
       lim=setTimeout(()=>{if(MSEQ===s0)judge()},d+5000)};
   }};
   if(k==='joint')return{custom:box=>{
@@ -2710,12 +2714,12 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
     // 🎰 슬롯머신: 레버를 당기면 릴 3개가 하나씩 멈춰요 → ① 누가 ② 얼마나 (앱이 결정)
     const ti=S.teams.indexOf(t),alive=S.teams.filter(o=>!isleEx(o)&&!lostT(o)),pool0=alive.length?alive:S.teams.slice();
     const WHO=[{s:'🍻',w:20,n:'다 먹기',f:()=>pool0},{s:'💀',w:16,n:'독박! 우리 팀',f:()=>[t],dbl:1},{s:'7️⃣',w:14,n:'우리 빼고',f:()=>pool0.filter(o=>o!==t)},
-      {s:'🎯',w:16,n:'한 팀 먹이기',f:()=>[],choose:1},{s:'🎯',w:11,n:'1등 저격',f:()=>{const v=Math.min(...pool0.map(o=>o.drinks||0));const L=pool0.filter(o=>(o.drinks||0)===v);return [L[Math.floor(Math.random()*L.length)]]}},{s:'💑',w:11,n:'두 팀 먹이기',f:()=>[],choose:2},{s:'🍀',w:PARTY()?5:12,n:'꽝',f:()=>[]}];
+      {s:'🎯',w:16,n:'한 팀 먹이기',f:()=>[],choose:1},{s:'💣',w:11,n:'한 팀 몰빵',f:()=>[pool0[Math.floor(Math.random()*pool0.length)]],all:1},{s:'💑',w:11,n:'두 팀 먹이기',f:()=>[],choose:2},{s:'🍀',w:PARTY()?5:12,n:'꽝',f:()=>[]}];
     const AMT=[{s:'💥',n:'원샷',w:40},{s:'🍻',n:'두 잔',w:18,dbl:1},{s:'🤝',n:'러브샷',w:16,ov:'two'},{s:'🫂',n:'같이 마셔',w:14,join:1}]; /* 어떻게: 기록과 딱 맞는 것만 (두 잔=기록 2 · 러브샷=그 팀 2명 · 같이=레버 당긴 팀도) */
     const wpick=L=>{let tot=L.reduce((a,o)=>a+(o.w||1),0),x=Math.random()*tot;for(const o of L){if((x-=(o.w||1))<0)return o}return L[L.length-1]};
     const wrap=mk('div','slotm');const labs=['누가','어떻게'];
     const reels=[0,1].map(i=>{const c=mk('div','slotc');const r=mk('div','slotr','🎰');const l=mk('div','slotl',labs[i]);c.append(r,l);wrap.appendChild(c);return r});
-    const legend=mk('p','cap','누가: 🍻다 먹기 · 💀독박(두 번) · 7️⃣우리 빼고 · 🎯한 팀 먹이기 · 🎯1등 저격 · 💑두 팀 먹이기 · 🍀꽝 / 어떻게: 💥원샷 · 🍻두 잔 · 🤝러브샷(그 팀 2명) · 🫂같이 마셔(레버 당긴 우리 팀도)');
+    const legend=mk('p','cap','누가: 🍻다 먹기 · 💀독박(두 번) · 7️⃣우리 빼고 · 🎯한 팀 먹이기 · 💣한 팀 몰빵(전원) · 💑두 팀 먹이기 · 🍀꽝 / 어떻게: 💥원샷 · 🍻두 잔 · 🤝러브샷(그 팀 2명) · 🫂같이 마셔(레버 당긴 우리 팀도)');
     const go=mbtn('🎰 레버 당기기!',null,'btn fill');go.dataset.teams=String(ti);go.style.cssText='width:100%;font-size:22px';const rr=mk('div','res');rr.style.minHeight='2.4em';
     box.append(wrap,legend,go,rr);let TV=null;try{TV=slotTV(labs)}catch(e){}
     go.onclick=async()=>{go.onclick=null;go.classList.add('busy');go.disabled=true;go.textContent='🎰 돌아가는 중…';const s0=MSEQ;try{TV&&TV.pull();sfx('flip')}catch(e){}await sleep(reduce?0:450);if(MSEQ!==s0)return;
@@ -2727,12 +2731,12 @@ if(v<prevBest&&v<280&&!JURU()){toast(`⚡ 신기록 달성! ${pnm}(${tm.name}) $
       try{TV&&TV.show()}catch(e){}
       if(!hit.length){try{TV&&TV.spin(1,['🍀'],'🍀',300);TV&&TV.result('🍀 꽝! 아무도 안 마셔요','lose')}catch(e){}reels[1].textContent='🍀';mDone();go.disabled=true;go.textContent='🍀 꽝!';rr.textContent='🍀 꽝! 아무도 안 마셔요';try{stagePop('🍀','꽝! 통과','#13A36B','win',1600)}catch(e){}return}
       try{stagePop(who.s,who.n+'!',who.dbl?'#d62828':t.color,'flash',900)}catch(e){}
-      am=wpick(AMT.filter(a=>!(a.dbl&&who.dbl)&&!(a.ov&&SOLO())&&!(a.join&&hit.includes(t))));
+      am=who.all&&!SOLO()?{s:'💣',n:'전원',w:1,ov:'all'}:wpick(AMT.filter(a=>!(a.dbl&&who.dbl)&&!(a.ov&&SOLO())&&!(a.join&&hit.includes(t))));
       await spinOne(reels[1],AMT.map(o=>o.s),am.s,1700);if(MSEQ!==s0)return;
       if(am.join)hit=[...hit,t];
       const dbl=who.dbl||am.dbl;
-      const what=am.join?`같이 원샷! (레버 당긴 ${t.name}도)${who.dbl?' × 2번':''}`:am.ov?`러브샷 (팀마다 2명이 팔 걸고)${who.dbl?' × 2번':''}`:am.dbl?'두 잔!':`원샷${who.dbl?' × 2번':''}`;
-      if(dbl&&recSel)recSel.double=true;if(am.ov&&recSel)recSel.hitOv='two';
+      const what=am.ov==='all'?'전원 원샷!':am.join?`같이 원샷! (레버 당긴 ${t.name}도)${who.dbl?' × 2번':''}`:am.ov?`러브샷 (팀마다 2명이 팔 걸고)${who.dbl?' × 2번':''}`:am.dbl?'두 잔!':`원샷${who.dbl?' × 2번':''}`;
+      if(dbl&&recSel)recSel.double=true;if(am.ov&&recSel)recSel.hitOv=am.ov==='all'?'all':'two';
       if(recSel)recSel.slotNote=`🎰 ${am.s} ${what}`;
       hit.forEach(o=>markLuck(o));spotTeams(hit.map(o=>S.teams.indexOf(o)),true);
       const names=hit.length===pool0.length&&hit.length>1?'모두':hit.map(o=>o.name).join('·');
@@ -3589,7 +3593,7 @@ const seeIt=el=>{try{el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'c
     const mb=$('mBox');if(!mb||mb.hidden)return;const kids=[...mb.children].filter(e=>e.offsetParent&&(e.textContent.trim()||e.children.length));const last=kids.pop();
     if(last)last.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}catch(e){}};
   const start=()=>{const mb=$('mBox');if(!mb)return _ST(start,500);new MutationObserver(()=>{clearTimeout(tm);tm=_ST(follow,200)}).observe(mb,{childList:true,subtree:true,characterData:true})};start()})();
-function clrBox(mb){spotBarOff();coinTossOff();slotTVOff();d6CallOff();['sw','swh','react','react2','tap','tapLate','cheer','flick','minority','timebomb','relay','bets','eatpick'].forEach(k=>delete mb.dataset[k]);mb.__sw=mb.__react=mb.__react2=mb.__tap=mb.__swStart=mb.__minority=mb.__passBomb=mb.__relay=null;window.__betPick=null;document.querySelectorAll('.bigcd,.pourtv').forEach(e=>e.remove())}
+function clrBox(mb){spotBarOff();coinTossOff();slotTVOff();d6CallOff();rSigOff();['sw','swh','react','react2','tap','tapLate','cheer','flick','minority','timebomb','relay','bets','eatpick'].forEach(k=>delete mb.dataset[k]);mb.__sw=mb.__react=mb.__react2=mb.__tap=mb.__swStart=mb.__minority=mb.__passBomb=mb.__relay=null;window.__betPick=null;document.querySelectorAll('.bigcd,.pourtv').forEach(e=>e.remove())}
 function modal({who,e,t,d,x,gold,act,rec,free}){window.__mOpenAt=Date.now();PL_PENDING=null;window.__bets={};document.querySelectorAll('#card .pchips.auto').forEach(e=>e.remove());
 
   {const df=$('drinkFx');if(df)df.classList.add('mini')}
@@ -3762,7 +3766,7 @@ function helpHTML(){
 $('helpBtn').onclick=()=>{$('helpBody').innerHTML=helpHTML();$('help').classList.add('on');setTimeout(()=>$('helpClose').focus(),50)};
 $('helpClose').onclick=()=>$('help').classList.remove('on');
 $('help').onclick=e=>{if(e.target.id==='help')$('help').classList.remove('on')};
-const SIMPLE_CAT={vs:['1등 + 꼴찌','우리 빼고 모두','순발력 대결','선두 견제','너만 먹어라','지목','주사위 결투','술잔 채우기','1등 저격','나 빼고 전원','두 팀 저격','벌주 폭탄'],team:['복불복 컵','팀원 룰렛','우리끼리 러브샷','하이로우','우리 팀 원샷','독박','홀짝 운명','짝꿍 건배','운명의 주사위','거울','러브샷'],all:['경마','짝꿍 두 팀','건배사','주사위 던져','연타 레이스','꼴찌 위로주','숫자 팀','룰렛','다 같이','숫자 폭탄','반반 운','주사위 서바이벌','홀수 팀 / 짝수 팀']};
+const SIMPLE_CAT={vs:['1등 + 꼴찌','우리 빼고 모두','순발력 대결','선두 견제','너만 먹어라','지목','주사위 결투','술잔 채우기','1등 저격','나 빼고 전원','두 팀 저격','벌주 폭탄'],team:['복불복 컵','팀원 룰렛','우리끼리 러브샷','하이로우','우리 팀 원샷','독박','홀짝 운명','짝꿍 건배','운명의 주사위','거울','러브샷'],all:['경마','짝꿍 두 팀','한 팀 몰빵','랜덤 독박','건배사','주사위 던져','연타 레이스','꼴찌 위로주','숫자 팀','룰렛','다 같이','숫자 폭탄','반반 운','주사위 서바이벌','홀수 팀 / 짝수 팀']};
 function catOf(c){if(c.k==='gold')return 'gold';if(PARTY()&&c&&c.t){for(const k in SIMPLE_CAT)if(SIMPLE_CAT[k].includes(c.t))return k}if(PARTY()&&(c.k==='eatx'||['왼쪽','오른쪽','왼쪽 팀','오른쪽 팀','원샷','우리 팀 원샷','나 빼고 전원','짝꿍 건배','지목'].includes(c.t)))return c.t==='안 먹고 안 먹이기'?'rest':'drink';if(c.k==='eat'||c.k==='slot')return 'drink';
   if(JURU()){if(c.k==='start')return 'start';if(['무인도'].includes(c.t))return 'rest';
     if(['point1','buddy','taxi'].includes(c.k))return 'choose';if(c.r||c.k==='roulette')return 'drink';return 'game'}if(c.k==='start')return 'start';if(['무인도','체이서','한 번 더'].includes(c.t))return 'rest';return SC_ALL.includes(c.t)||c.t==='다 같이'?'all':SC_VS.includes(c.t)?'vs':'team'}
@@ -3863,6 +3867,9 @@ function slotTV(labs){slotTVOff();const ov=document.createElement('div');ov.clas
 function d6CallOff(){document.querySelectorAll('.d6call').forEach(e=>e.remove())}
 function d6Call(tp,f){d6CallOff();const o=document.createElement('div');o.className='d6call';const em=(tp.match(/^\S+/)||['🎲'])[0],nm=tp.replace(/^\S+\s/,'');
   o.innerHTML='<div class="dc-em"></div><div class="dc-q"></div><div class="dc-a"></div><div class="dc-go">🙋 해당하는 사람 손 들고 원샷!</div>';o.querySelector('.dc-em').textContent=em;o.querySelector('.dc-q').textContent=nm;o.querySelector('.dc-a').textContent=f;document.body.appendChild(o)}
+/* ⚡ 순발력 대결 신호: 게임판 전체가 빨강(기다려) → 파랑(함정) → 초록(지금!)으로 크게 바뀌어요 */
+function rSigOff(){document.querySelectorAll('.rsig').forEach(e=>e.remove())}
+function rSig(k,txt){let o=document.querySelector('.rsig');if(!o){o=document.createElement('div');document.body.appendChild(o)}o.className='rsig '+k;o.textContent=txt}
 function coinTossOff(){document.querySelectorAll('.ctoss').forEach(e=>e.remove())}
 function coinToss(coins,s0,face,FL,onTap){coinTossOff();if(!coins||!coins.length)return null;const ov=document.createElement('div');ov.className='ctoss';const row=document.createElement('div');row.className='ctrow';ov.appendChild(row);document.body.appendChild(ov);
   /* 🪙 먼저 앞면·뒷면이 어떻게 생겼는지 보여 주고, 마시는 쪽에 🍺 표시 → 그다음 던지기 */
@@ -4178,8 +4185,8 @@ const PARTY_CELLS=(()=>{const D=(e,t,d,k)=>k?{e,t,d,k}:{e,t,d};const C=t=>()=>CE
     ()=>({e:'🃏',t:'하이로우',d:'주사위 2개의 합을 찍어요: ⬆️8 이상 / 7 / ⬇️6 이하! 맞히면 통과, 7을 맞히면 우리 빼고 모두 원샷, 틀리면 우리 팀 걸린 사람 원샷.',k:'hilo'}),
     ()=>CELLS.find(c=>c.k==='roulette'),X('다 같이'),
     ()=>D('🎲','주사위 결투','{me} vs {them}! 두 팀 대표가 주사위를 굴려 높은 쪽이 승리! 진 쪽은 원샷 + 1칸 뒤로.','dicebattle'),
-    ()=>({e:'🥤',t:'복불복 컵',d:'컵 5개가 섞여요! 우리 팀이 하나 골라요: 💀 우리 팀 원샷 · 🎯 저격(먹일 팀을 직접 고르거나 랜덤) · 💧 꽝(통과) 3개',k:'cups'}),C('숫자 폭탄'),X('1등 저격'),X('독박'),
-    ()=>SLOT_CELL,X('주사위 던져'),()=>VS_DEFS.find(v=>v.k==='vs_pour'),X('운명의 주사위'),X('반반 운'),X('짝꿍 두 팀'), /* 17: '우리 빼고 모두'는 너무 큰 이득이라 고정 칸에서 빼고, 운명의 주사위 6·먹고 먹이기 카드로만 가끔 */
+    ()=>({e:'🥤',t:'복불복 컵',d:'컵 5개가 섞여요! 우리 팀이 하나 골라요: 💀 우리 팀 원샷 · 🎯 저격(먹일 팀을 직접 고르거나 랜덤) · 💧 꽝(통과) 3개',k:'cups'}),C('숫자 폭탄'),X('한 팀 몰빵'), /* 📈 차이 키우기: 1등 저격(따라잡기)은 빼고 랜덤 한 팀 전원 */X('독박'),
+    ()=>SLOT_CELL,X('주사위 던져'),()=>VS_DEFS.find(v=>v.k==='vs_pour'),X('운명의 주사위'),X('반반 운'),X('랜덤 독박'), /* 📈 차이 키우기: 랜덤 한 팀 두 잔 */ /* 17: '우리 빼고 모두'는 너무 큰 이득이라 고정 칸에서 빼고, 운명의 주사위 6·먹고 먹이기 카드로만 가끔 */
     ()=>D('🥤','체이서','물 한 잔 마시고 쉬어가요 💧'),()=>({e:'🐎',t:'경마',d:'팀마다 말 한 마리! 출발하면 팀 폰의 📣 응원 버튼을 마구 눌러요 — 누를수록 우리 말이 빨라져요! 꼴찌로 들어온 말의 팀이 원샷.',k:'horse'}),
     ()=>SOLO()?X('러브샷')():X('우리끼리 러브샷')(),X('벌주 폭탄'),()=>hasPersonalPhones()?C('순발력 대결')():X('두 팀 저격')(), /* 폰이 하나도 없으면 순발력 대결 대신 두 팀 저격 */()=>SOLO()?X('1등 + 꼴찌')():X('팀원 룰렛')() /* 👤 개인전은 팀 안에서 뽑을 사람이 없어서 다른 칸으로 */]})();
 const EAT_CELL={e:'🍺',t:'먹고 먹이기',d:'카드 한 장! 우리 팀이 마시거나, 다른 팀을 먹이거나.',k:'eat'};
@@ -4201,6 +4208,8 @@ const EATX=(()=>{const R=a=>a[Math.floor(Math.random()*a.length)],I=o=>S.teams.i
   {e:'🪞',t:'거울',d:'우리 팀과 맞은편 팀이 같이 마셔요!',f:(t,al)=>{const n=S.teams.length,o=S.teams[(I(t)+Math.floor(n/2))%n];return {hit:[t,o&&!lostT(o)&&!o.fin&&o!==t?o:R(others(t,al))].filter(Boolean)}}},
   {e:'🎲',t:'홀짝 운명',d:'앱이 주사위를 굴려요! 홀이면 우리 팀, 짝이면 나머지 모두 마셔요!',f:(t,al)=>{const v=d6();return v%2?{hit:[t],m:`🎲 ${v} 홀! 우리 팀`,die:v}:{hit:others(t,al),m:`🎲 ${v} 짝! 나머지 모두`,die:v}}},
   {e:'🎲',t:'운명의 주사위',d:'우리 팀 주사위 하나! 1·2 → 우리 팀 원샷 · 3·4·5 → 통과 · 6 → 우리 빼고 다른 팀 전원 원샷!!',f:(t,al)=>{const v=d6();return v<=2?{hit:[t],m:`🎲 ${v}! 우리 팀`,die:v}:v===6?{hit:others(t,al),m:`🎲 6!! 우리 빼고 모두 전원`,die:v,ov:SOLO()?undefined:'all'}:{hit:[],m:`🎲 ${v} 통과!`,die:v}}},
+  {e:'💣',t:'한 팀 몰빵',d:'앱이 한 팀을 뽑아요! 걸린 팀은 전원 원샷! (우리 팀도 걸릴 수 있어요)',f:(t,al)=>SOLO()?{hit:[R(al)]}:{hit:[R(al)],ov:'all'}},
+  {e:'💥',t:'랜덤 독박',d:'앱이 한 팀을 뽑아요! 걸린 사람은 두 잔! (우리 팀도 걸릴 수 있어요)',f:(t,al)=>({hit:[R(al)],dbl:1})},
   {e:'💑',t:'짝꿍 두 팀',d:'앱이 두 팀을 뽑아 같이 마셔요!',f:(t,al)=>({hit:shuffle(al.slice()).slice(0,2)})},
   {e:'💞',t:'러브샷',d:'우리 팀 1명과 앱이 뽑은 팀 1명이 러브샷!',f:(t,al)=>({hit:[t,R(others(t,al))].filter(Boolean),ov:'one'})},
   {e:'💀',t:'독박',d:'우리 팀이 두 번 마셔요!',f:t=>({hit:[t],dbl:1})},
