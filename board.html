@@ -3084,7 +3084,7 @@ function drawRec(){
     nm.textContent=tm.name+(!JURU()&&lostT(tm)?' 👻':'')+(!JURU()&&passAll(tm)?` · 🛡️${passAll(tm)}`:'');row.appendChild(nm);
     if(recSel.only&&!recSel.only.includes(i)){row.classList.add('off');const z=document.createElement('span');z.className='rz';z.textContent='이번 미션과 관련 없음';row.appendChild(z);bb.appendChild(row);return}
     const st=recSel.st[i]||0;
-    const opts=[[0,'패스~'],[1,JURU()?'🍻 마심':'🥃 마심']];
+    const opts=[[0,'🙅 안 마심'],[1,JURU()?'🍻 마심':'🥃 마심']];
     if(!JURU()&&passAll(tm)>=1)opts.push([2,'🛡️ 면제권']);
     if(!JURU()&&passAll(tm)>=2&&S.teams.some((o,j)=>j!==i&&!isleEx(o)&&!lostT(o)))opts.push([3,'🔁 반사']);
     opts.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.v=v;b.dataset.team=i;b.dataset.rid=`r${MSEQ}_${i}_${v}`;b.setAttribute('aria-pressed',String(st===v)); /* 📱 다시 그려도 같은 번호 → 그 순간 폰에서 누른 것도 안 사라져요 */
@@ -4198,7 +4198,7 @@ const EATX=(()=>{const R=a=>a[Math.floor(Math.random()*a.length)],I=o=>S.teams.i
   {e:'🔢',t:'숫자 팀',d:'앱이 주사위를 굴려 나온 번호의 팀이 마셔요!',f:(t,al)=>{const v=d6(),o=al[(v-1)%al.length];return {hit:[o],m:`🎲 ${v}번 → ${o.name}`,die:v}}},
   {e:'🌗',t:'홀수 팀 / 짝수 팀',d:'앱이 홀수 번째 팀 또는 짝수 번째 팀을 골라요. 걸린 쪽 모두 마셔요!',f:(t,al)=>{const odd=Math.random()<.5;const h=al.filter(o=>(I(o)%2===0)===odd);return {hit:h.length?h:al,m:odd?'홀수 번째 팀!':'짝수 번째 팀!'}}},
   {e:'🏃',t:'선두 견제',d:'지금 판에서 가장 앞선 팀이 마셔요!',f:(t,al)=>({hit:[R(mx(al,prog))]})},
-  {e:'🐢',t:'꼴찌 위로주',d:'지금 판에서 가장 뒤처진 팀이 위로주!',f:(t,al)=>({hit:[R(mn(al,prog))]})},
+  {e:'🐢',t:'꼴찌 위로주',d:'바퀴 수까지 따져서 가장 뒤처진 팀(진행이 가장 느린 팀)이 위로주!',f:(t,al)=>{const o=R(mn(al,prog));return {hit:[o],m:`🐢 가장 뒤: ${o.name} (${o.laps||0}바퀴 ${o.pos||0}칸째)`}}}, /* 판 위치만 보면 앞서 보여도 바퀴가 적으면 꼴찌라 이유를 보여줘요 */
   {e:'🥂',t:'건배사',d:'우리 팀 1명이 건배사 한마디! 끝나면 다 같이 짠!',f:(t,al)=>({hit:al})},
   {e:'🎯',t:'두 팀 저격',d:'앱이 우리 팀 빼고 두 팀을 뽑아요!',f:(t,al)=>({hit:shuffle(others(t,al)).slice(0,2)})},
   {e:'🙏',t:'구원',d:'우리 팀은 살고, 앱이 뽑은 팀이 대신 마셔요!',f:(t,al)=>({hit:[R(others(t,al))].filter(Boolean)})},
